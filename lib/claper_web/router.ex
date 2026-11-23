@@ -55,6 +55,12 @@ defmodule ClaperWeb.Router do
 
   # Saving the app to a phone's home screen: icon and manifest. No session
   # or CSRF: phones fetch these on their own (ClaperWeb.HomeScreen).
+  # Read-only event status for CC Remote (docs/INTRO.md, decision 17).
+  scope "/api", ClaperWeb do
+    pipe_through(:api)
+    get("/e/:code/state", EventStateController, :show)
+  end
+
   scope "/", ClaperWeb do
     get("/apple-touch-icon.png", HomeScreenController, :apple_touch_icon)
     get("/apple-touch-icon-precomposed.png", HomeScreenController, :apple_touch_icon)

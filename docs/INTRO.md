@@ -56,6 +56,14 @@ time and could not be changed.
     default), only how many people answered.
 16. **No separate results view** for the presenter: the big screen is it.
 
+### Starting from the puck (2026-11-23, Jose)
+
+17. **Start event / Back to intro can be pressed from the puck**, Jose's
+    Bluetooth remote, which acts as a keyboard on the presenting laptop. It
+    shows one button at a time, matching the top bar, and reads the real
+    state from the app rather than keeping its own. The puck's confirmation
+    is **tap twice**, in place of the alert dialog.
+
 ## Build plan
 
 1. Design (this record).
@@ -241,3 +249,19 @@ countdown runs to a sample start an hour away.
   interaction every 12 seconds (`IntroCarousel` hook) with dots; results
   drawn by `BreakoutLive.Components.results/1`, scaled up with the screen
   height; a form shows only its count unless its switch is on.
+
+## How the puck starts the event (2026-11-23)
+
+- **Keys on the manage screen** (`assets/js/manager.js`, outside text
+  fields): **Shift+G** sends `start-event`, **Shift+I** sends
+  `back-to-intro`. Both go to the same handlers as the top-bar button but
+  **skip the alert dialog**, because the confirmation happens on the
+  device that sends the key. A person typing a capital G or I on the manage
+  screen outside a text field also starts or rewinds the event.
+- **State for the puck**: `GET /api/e/<code>/state` →
+  `{"started": true|false}` (`ClaperWeb.EventStateController`). The code is
+  case-insensitive. An unknown or expired event gets a 404
+  `{"error": "not_found"}`. It is not cached and needs no sign-in (see
+  SECURITY.md, "Event state for the remote"). While its Event page is open,
+  the puck polls it every 3 seconds.
+- Tests: `test/claper_web/controllers/event_state_controller_test.exs`.

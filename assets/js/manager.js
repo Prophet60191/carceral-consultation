@@ -34,6 +34,16 @@ export class Manager {
     window.addEventListener("keydown", (e) => {
       if ((e.target.tagName || "").toLowerCase() != "input") {
 
+        // Start event / Back to intro (docs/INTRO.md, decision 17): Shift+G
+        // and Shift+I, for CC Remote. They act at once — the remote asks for a
+        // second tap first. Separate keys, not a toggle, so a remote that is
+        // out of date can only repeat what's already true.
+        if (e.shiftKey && (e.key === "G" || e.key === "I")) {
+          e.preventDefault();
+          this.context.pushEventTo(this.context.el, e.key === "G" ? "start-event" : "back-to-intro", {});
+          return;
+        }
+
         switch (e.key) {
           case "ArrowLeft":
           case "PageUp":

@@ -371,3 +371,14 @@ Added 2026-11-15 (`ClaperWeb.Component.PasswordReveal`, `assets/js/password_reve
   - On live pages it uses LiveView JS commands, so a shown password stays shown through the page's redraws while typing.
   - Sending a form hides its passwords again, so browsers still offer to save them.
 - **Browser suggestions:** fields where someone chooses a password carry `autocomplete="new-password"`, `minlength="15"` and Safari's `passwordrules="minlength: 15;"`, matching the password rules. A hidden `autocomplete="username"` field with the account's email tells the browser which account the password belongs to. Together these let Safari, Chrome and password managers suggest a strong password and save it under the right account. Sign-in fields use `autocomplete="current-password"`.
+
+## Event state for the remote
+
+`GET /api/e/<code>/state` is open to anyone. It tells whether an event has
+started (`{"started": true|false}`), or returns 404 if the code doesn't
+match a live event. It reveals nothing new: the join page already shows
+whether a code exists, and phones on the join page already see whether the
+event has started. It exposes no name, owner, slides or messages, and
+changes nothing (starting an event still needs the facilitator's signed-in
+manage screen). Responses are `no-store`. It is used by the puck remote
+(docs/INTRO.md, decision 17).

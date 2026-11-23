@@ -885,6 +885,7 @@ msgstr "連携済みアカウント"
 msgid "The account has been unlinked."
 msgstr "アカウントの連携を解除しました。"
 
+#: lib/claper_web/live/user_settings_live/security.html.heex
 #: lib/claper_web/live/user_settings_live/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "Unlink"
@@ -6216,11 +6217,6 @@ msgstr ""
 msgid "Where you're signed in"
 msgstr ""
 
-#: lib/claper_web/live/user_settings_live/show.html.heex
-#, elixir-autogen, elixir-format
-msgid "Where you're signed in, and recent sign-ins and changes"
-msgstr ""
-
 #: lib/claper_web/live/admin_live/brand_live.html.heex
 #, elixir-autogen, elixir-format
 msgid "Which side of the photo stays visible when the screen crops it."
@@ -7448,3 +7444,78 @@ msgstr "字幕の開始時にブラウザーがマイクの使用を確認し、
 #, elixir-autogen, elixir-format
 msgid "turns what the presenter says into live captions, while captions are on in an event"
 msgstr "イベントで字幕がオンのとき、発表者の話をライブ字幕に変換します"
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is linked. It follows your open event now."
+msgstr "%{name} をリンクしました。開いているイベントに追従します。"
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is unlinked."
+msgstr "%{name} のリンクを解除しました。"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "A remote, like the puck, shows a code. Type it here to link the remote to your account. A linked remote can see which event you have open on the manage screen, its code and whether it has started. Nothing else."
+msgstr "パックなどのリモコンにはコードが表示されます。ここに入力するとアカウントにリンクされます。リンクしたリモコンが見られるのは、管理画面で開いているイベント、そのコード、開始したかどうかだけです。"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Code shown on the remote"
+msgstr "リモコンに表示されたコード"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "It stops following your events until you link it again."
+msgstr "再びリンクするまで、イベントに追従しなくなります。"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Link remote"
+msgstr "リモコンをリンク"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Linked %{when}"
+msgstr "%{when} にリンク"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Remotes"
+msgstr "リモコン"
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "That code didn't match a remote. Check the code on the remote and try again."
+msgstr "そのコードに一致するリモコンがありません。リモコンのコードを確認して、もう一度お試しください。"
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "That remote was already unlinked."
+msgstr "そのリモコンはすでにリンク解除されています。"
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "Too many tries. Wait a few minutes, then try again."
+msgstr "試行回数が多すぎます。数分待ってから、もう一度お試しください。"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Unlink %{name}?"
+msgstr "%{name} のリンクを解除しますか？"
+
+#: lib/claper_web/live/user_settings_live/show.html.heex
+#, elixir-autogen, elixir-format
+msgid "Where you're signed in, linked remotes, and recent sign-ins and changes"
+msgstr "サインイン中の場所、リンクしたリモコン、最近のサインインと変更"
+
+#: lib/claper_web/activity_text.ex
+#, elixir-autogen, elixir-format
+msgid "You linked the remote %{name}"
+msgstr "リモコン %{name} をリンクしました"
+
+#: lib/claper_web/activity_text.ex
+#, elixir-autogen, elixir-format
+msgid "You unlinked the remote %{name}"
+msgstr "リモコン %{name} のリンクを解除しました"

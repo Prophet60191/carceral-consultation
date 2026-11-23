@@ -886,6 +886,7 @@ msgstr ""
 msgid "The account has been unlinked."
 msgstr ""
 
+#: lib/claper_web/live/user_settings_live/security.html.heex
 #: lib/claper_web/live/user_settings_live/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "Unlink"
@@ -6231,11 +6232,6 @@ msgstr ""
 msgid "Where you're signed in"
 msgstr ""
 
-#: lib/claper_web/live/user_settings_live/show.html.heex
-#, elixir-autogen, elixir-format
-msgid "Where you're signed in, and recent sign-ins and changes"
-msgstr ""
-
 #: lib/claper_web/live/admin_live/brand_live.html.heex
 #, elixir-autogen, elixir-format
 msgid "Which side of the photo stays visible when the screen crops it."
@@ -7463,4 +7459,79 @@ msgstr ""
 #: lib/claper_web/privacy.ex
 #, elixir-autogen, elixir-format
 msgid "turns what the presenter says into live captions, while captions are on in an event"
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is linked. It follows your open event now."
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is unlinked."
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "A remote, like the puck, shows a code. Type it here to link the remote to your account. A linked remote can see which event you have open on the manage screen, its code and whether it has started. Nothing else."
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Code shown on the remote"
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "It stops following your events until you link it again."
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Link remote"
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Linked %{when}"
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Remotes"
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "That code didn't match a remote. Check the code on the remote and try again."
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "That remote was already unlinked."
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "Too many tries. Wait a few minutes, then try again."
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Unlink %{name}?"
+msgstr ""
+
+#: lib/claper_web/live/user_settings_live/show.html.heex
+#, elixir-autogen, elixir-format
+msgid "Where you're signed in, linked remotes, and recent sign-ins and changes"
+msgstr ""
+
+#: lib/claper_web/activity_text.ex
+#, elixir-autogen, elixir-format
+msgid "You linked the remote %{name}"
+msgstr ""
+
+#: lib/claper_web/activity_text.ex
+#, elixir-autogen, elixir-format
+msgid "You unlinked the remote %{name}"
 msgstr ""

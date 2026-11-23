@@ -58,11 +58,16 @@ time and could not be changed.
 
 ### Starting from the puck (2026-11-23, Jose)
 
-17. **Start event / Back to intro can be pressed from the puck**, Jose's
-    Bluetooth remote, which acts as a keyboard on the presenting laptop. It
-    shows one button at a time, matching the top bar, and reads the real
-    state from the app rather than keeping its own. The puck's confirmation
-    is **tap twice**, in place of the alert dialog.
+17. **The puck follows the event open in the browser.** Jose's Bluetooth
+    remote (the puck, a keyboard to the presenting laptop) has a Meeting QR
+    page (the event's QR code and code, for people to scan) and an Event page
+    (one button: **Start event** or **Back to intro**, matching the top bar).
+    Both are for whatever event Jose has open on the manage screen: nothing
+    is typed on the puck, and switching events in the browser switches the
+    puck. The puck reads the real state from the app rather than keeping its
+    own. Its confirmation is **tap twice**, in place of the alert dialog. The
+    puck is linked to the account once, with a code (My account › Sessions
+    and activity › Remotes).
 
 ## Build plan
 
@@ -250,18 +255,39 @@ countdown runs to a sample start an hour away.
   drawn by `BreakoutLive.Components.results/1`, scaled up with the screen
   height; a form shows only its count unless its switch is on.
 
-## How the puck starts the event (2026-11-23)
+## How the puck follows the open event (2026-11-23)
 
+- **Which event is open** (`ClaperWeb.RemoteFocus`): every connected manage
+  screen is tracked with Presence under its person, with when it last came
+  to the front: when it opens, and when its window or tab gets focus
+  (`manager.js` sends `remote-focus`). The open event is the one most
+  recently in front. A closed page drops out by itself, so with none open
+  there is no open event. Expired events, and events the person can no
+  longer manage, are never shown.
+- **Linking the puck** (`Claper.Remotes`), the way a smart TV links to an
+  account (the OAuth device flow, RFC 8628): the puck asks for a link and
+  shows a short code (eight consonants, "BCDF-GHJK", valid 10 minutes); the
+  person types it under My account › Sessions and activity › Remotes, which
+  links it at once (listed there, with Unlink); the puck then collects its
+  key. Details and limits: SECURITY.md, "Remote controls".
+- **The API** (`ClaperWeb.RemoteController`):
+  - `POST /api/remote/links` `{"name": ...}` → `device_code`, `user_code`,
+    `expires_in`, `interval`
+  - `POST /api/remote/token` `{"device_code": ...}` → `access_token` once the
+    code is typed; until then `400 authorization_pending`; `expired_token`
+    for a code that ran out (the puck asks for a new one)
+  - `GET /api/remote/current` with `Authorization: Bearer <key>` →
+    `{"event": null}` or `{"event": {"code", "name", "started", "join_url"}}`;
+    `401 invalid_token` once the key no longer works (the puck links again)
+  - The puck asks for the open event every 3 seconds while CC Remote is open.
 - **Keys on the manage screen** (`assets/js/manager.js`, outside text
   fields): **Shift+G** sends `start-event`, **Shift+I** sends
   `back-to-intro`. Both go to the same handlers as the top-bar button but
-  **skip the alert dialog**, because the confirmation happens on the
-  device that sends the key. A person typing a capital G or I on the manage
-  screen outside a text field also starts or rewinds the event.
-- **State for the puck**: `GET /api/e/<code>/state` →
-  `{"started": true|false}` (`ClaperWeb.EventStateController`). The code is
-  case-insensitive. An unknown or expired event gets a 404
-  `{"error": "not_found"}`. It is not cached and needs no sign-in (see
-  SECURITY.md, "Event state for the remote"). While its Event page is open,
-  the puck polls it every 3 seconds.
-- Tests: `test/claper_web/controllers/event_state_controller_test.exs`.
+  **skip the alert dialog**, because the confirmation happens on the puck.
+  A person typing a capital G or I on the manage screen outside a text
+  field also starts or rewinds the event. Keys go to the window in front,
+  which is also the event the puck follows.
+- Tests: `test/claper/remotes_test.exs`,
+  `test/claper_web/controllers/remote_controller_test.exs`,
+  `test/claper_web/live/remote_focus_test.exs`, and "remotes" in
+  `test/claper_web/live/user_settings_live/security_test.exs`.

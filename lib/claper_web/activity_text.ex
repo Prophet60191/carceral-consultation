@@ -70,6 +70,12 @@ defmodule ClaperWeb.ActivityText do
       "user.other_sessions_signed_out" ->
         gettext("You signed out your other sessions")
 
+      "user.remote_linked" ->
+        gettext("You linked the remote %{name}", name: meta["name"] || "")
+
+      "user.remote_unlinked" ->
+        gettext("You unlinked the remote %{name}", name: meta["name"] || "")
+
       "user.account_deleted" ->
         gettext("You deleted your account")
 

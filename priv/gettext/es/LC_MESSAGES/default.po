@@ -886,6 +886,7 @@ msgstr "Cuentas vinculadas"
 msgid "The account has been unlinked."
 msgstr "La cuenta ha sido desvinculada."
 
+#: lib/claper_web/live/user_settings_live/security.html.heex
 #: lib/claper_web/live/user_settings_live/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "Unlink"
@@ -6231,11 +6232,6 @@ msgstr ""
 msgid "Where you're signed in"
 msgstr ""
 
-#: lib/claper_web/live/user_settings_live/show.html.heex
-#, elixir-autogen, elixir-format
-msgid "Where you're signed in, and recent sign-ins and changes"
-msgstr ""
-
 #: lib/claper_web/live/admin_live/brand_live.html.heex
 #, elixir-autogen, elixir-format
 msgid "Which side of the photo stays visible when the screen crops it."
@@ -7464,3 +7460,78 @@ msgstr "Tu navegador pide usar el micrófono cuando empiezan los subtítulos, y 
 #, elixir-autogen, elixir-format
 msgid "turns what the presenter says into live captions, while captions are on in an event"
 msgstr "convierte lo que dice quien presenta en subtítulos en directo, mientras los subtítulos están activados en un evento"
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is linked. It follows your open event now."
+msgstr "%{name} está vinculado. Ahora sigue tu evento abierto."
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is unlinked."
+msgstr "%{name} está desvinculado."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "A remote, like the puck, shows a code. Type it here to link the remote to your account. A linked remote can see which event you have open on the manage screen, its code and whether it has started. Nothing else."
+msgstr "Un control remoto, como el puck, muestra un código. Escríbelo aquí para vincularlo a tu cuenta. Un control vinculado puede ver qué evento tienes abierto en la pantalla de gestión, su código y si ha comenzado. Nada más."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Code shown on the remote"
+msgstr "Código que muestra el control remoto"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "It stops following your events until you link it again."
+msgstr "Dejará de seguir tus eventos hasta que lo vuelvas a vincular."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Link remote"
+msgstr "Vincular control"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Linked %{when}"
+msgstr "Vinculado el %{when}"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Remotes"
+msgstr "Controles remotos"
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "That code didn't match a remote. Check the code on the remote and try again."
+msgstr "Ese código no corresponde a ningún control. Revisa el código en el control y vuelve a intentarlo."
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "That remote was already unlinked."
+msgstr "Ese control ya estaba desvinculado."
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "Too many tries. Wait a few minutes, then try again."
+msgstr "Demasiados intentos. Espera unos minutos y vuelve a intentarlo."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Unlink %{name}?"
+msgstr "¿Desvincular %{name}?"
+
+#: lib/claper_web/live/user_settings_live/show.html.heex
+#, elixir-autogen, elixir-format
+msgid "Where you're signed in, linked remotes, and recent sign-ins and changes"
+msgstr "Dónde has iniciado sesión, controles vinculados e inicios de sesión y cambios recientes"
+
+#: lib/claper_web/activity_text.ex
+#, elixir-autogen, elixir-format
+msgid "You linked the remote %{name}"
+msgstr "Vinculaste el control %{name}"
+
+#: lib/claper_web/activity_text.ex
+#, elixir-autogen, elixir-format
+msgid "You unlinked the remote %{name}"
+msgstr "Desvinculaste el control %{name}"

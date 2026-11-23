@@ -40,6 +40,8 @@ defmodule ClaperWeb.EventLive.Manage do
       Claper.Materials.subscribe(event)
       Claper.Blocks.subscribe(event)
       Events.record_event_activity(event)
+      # The person's remote follows the manage screen they last had in front
+      ClaperWeb.RemoteFocus.track(self(), socket.assigns.current_user, event.id)
     end
 
     posts = list_all_posts(socket, event.uuid)
@@ -1275,6 +1277,14 @@ defmodule ClaperWeb.EventLive.Manage do
         %{assigns: %{interaction_modal: _interaction_modal}} = socket
       ) do
     {:noreply, socket |> assign(:interaction_modal, true)}
+  end
+
+  @impl true
+  # This window or tab came to the front: the remote follows it
+  # (ClaperWeb.RemoteFocus, docs/INTRO.md decision 17).
+  def handle_event("remote-focus", _params, socket) do
+    ClaperWeb.RemoteFocus.touch(self(), socket.assigns.current_user)
+    {:noreply, socket}
   end
 
   @impl true

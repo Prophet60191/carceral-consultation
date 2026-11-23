@@ -10,6 +10,16 @@ export class Manager {
   }
 
   init() {
+    // CC Remote follows the manage screen last in front (docs/INTRO.md,
+    // decision 17): say so when this window or tab gets focus.
+    this.onFront = () => {
+      if (document.visibilityState === "visible") {
+        this.context.pushEventTo(this.context.el, "remote-focus", {});
+      }
+    };
+    window.addEventListener("focus", this.onFront);
+    document.addEventListener("visibilitychange", this.onFront);
+
     this.context.handleEvent("page-manage", (data) => {
       var el = document.getElementById("slide-preview-" + data.current_page);
 
@@ -35,7 +45,7 @@ export class Manager {
       if ((e.target.tagName || "").toLowerCase() != "input") {
 
         // Start event / Back to intro (docs/INTRO.md, decision 17): Shift+G
-        // and Shift+I, for CC Remote. They act at once — the remote asks for a
+        // and Shift+I, for CC Remote. They act at once: the remote asks for a
         // second tap first. Separate keys, not a toggle, so a remote that is
         // out of date can only repeat what's already true.
         if (e.shiftKey && (e.key === "G" || e.key === "I")) {
@@ -149,6 +159,11 @@ export class Manager {
       document.addEventListener("mouseup", endDrag);
       document.addEventListener("touchend", endDrag);
     }
+  }
+
+  destroy() {
+    window.removeEventListener("focus", this.onFront);
+    document.removeEventListener("visibilitychange", this.onFront);
   }
 
   update() {

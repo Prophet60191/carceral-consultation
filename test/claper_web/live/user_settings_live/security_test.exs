@@ -158,4 +158,52 @@ defmodule ClaperWeb.UserSettingsLive.SecurityTest do
       end)
     end
   end
+
+  describe "remotes" do
+    test "link a remote with its code, see it listed, unlink it", %{conn: conn} do
+      user = user_fixture()
+      conn = log_in_user(conn, user)
+      {:ok, %{device_code: dc, user_code: uc}} = Claper.Remotes.start_link("John")
+
+      {:ok, view, html} = live(conn, ~p"/users/settings/security")
+      assert html =~ "Remotes"
+      refute has_element?(view, "#remotes")
+
+      html = view |> form("#link-remote", code: String.downcase(uc)) |> render_submit()
+      assert html =~ "John is linked"
+      assert has_element?(view, "#remotes li", "John")
+      assert {:ok, key} = Claper.Remotes.collect(dc)
+      assert Claper.Remotes.user_for_key(key).id == user.id
+
+      assert Enum.any?(
+               Claper.Audit.list_account_activity(user),
+               &(&1.action == "user.remote_linked")
+             )
+
+      assert render(view) =~ "You linked the remote John"
+
+      [%{id: id}] = Claper.Remotes.list(user)
+      view |> element("#remote-#{id} button", "Unlink") |> render_click()
+      refute has_element?(view, "#remotes")
+      assert Claper.Remotes.user_for_key(key) == nil
+      assert render(view) =~ "You unlinked the remote John"
+    end
+
+    test "a wrong code says so and keeps what was typed", %{conn: conn} do
+      conn = log_in_user(conn, user_fixture())
+      {:ok, view, _} = live(conn, ~p"/users/settings/security")
+      html = view |> form("#link-remote", code: "BCDF-GHJK") |> render_submit()
+      assert html =~ "That code didn&#39;t match a remote"
+      assert has_element?(view, "#remote-code[value='BCDF-GHJK']")
+    end
+
+    test "typing codes is limited per person", %{conn: conn} do
+      conn = log_in_user(conn, user_fixture())
+      {:ok, view, _} = live(conn, ~p"/users/settings/security")
+
+      for _ <- 1..10, do: view |> form("#link-remote", code: "BCDF-GHJK") |> render_submit()
+      html = view |> form("#link-remote", code: "BCDF-GHJK") |> render_submit()
+      assert html =~ "Too many tries"
+    end
+  end
 end

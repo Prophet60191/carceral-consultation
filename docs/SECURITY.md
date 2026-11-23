@@ -372,13 +372,32 @@ Added 2026-11-15 (`ClaperWeb.Component.PasswordReveal`, `assets/js/password_reve
   - Sending a form hides its passwords again, so browsers still offer to save them.
 - **Browser suggestions:** fields where someone chooses a password carry `autocomplete="new-password"`, `minlength="15"` and Safari's `passwordrules="minlength: 15;"`, matching the password rules. A hidden `autocomplete="username"` field with the account's email tells the browser which account the password belongs to. Together these let Safari, Chrome and password managers suggest a strong password and save it under the right account. Sign-in fields use `autocomplete="current-password"`.
 
-## Event state for the remote
+## Remote controls
 
-`GET /api/e/<code>/state` is open to anyone. It tells whether an event has
-started (`{"started": true|false}`), or returns 404 if the code doesn't
-match a live event. It reveals nothing new: the join page already shows
-whether a code exists, and phones on the join page already see whether the
-event has started. It exposes no name, owner, slides or messages, and
-changes nothing (starting an event still needs the facilitator's signed-in
-manage screen). Responses are `no-store`. It is used by the puck remote
-(docs/INTRO.md, decision 17).
+A remote, such as Jose's puck, can be linked to an account to follow the
+event its person has open (docs/INTRO.md, decision 17). Linking follows the
+OAuth device flow (RFC 8628), the way a smart TV links:
+
+- **The code.** The remote shows a short code: eight letters from 20
+  consonants (no vowels, so it never spells a word), good for 10 minutes.
+  The person types it under My account › Sessions and activity › Remotes,
+  signed in. A person may try 10 codes every 15 minutes, so codes can't be
+  guessed from an account. Starting a link is limited to 10 every 10 minutes
+  per address, and the remote's polling to 60 a minute per address.
+- **The key.** The remote holds a secret device code from the start; its key
+  is derived from it (an HMAC), so the server never stores the key, only its
+  hash, as an account token (`users_tokens`, context `remote`, written when
+  the person types the code). Typing the code is what links the remote: it
+  is listed at once, with **Unlink**.
+- **What a key can do.** Only read which event the person has open on the
+  manage screen: its code, name, whether it has started, and the join link
+  for its QR code. It can't change anything, and sees no messages, slides
+  or attendees. Starting an event is still done on the signed-in manage
+  screen (the puck sends a key press to that screen).
+- **When a key stops working.** When the person unlinks the remote, changes
+  their password or email (which ends all their tokens), after a year, or
+  under the record retention above. The remote then gets `401` and shows a
+  new code.
+- **Audit Log.** Linking and unlinking are recorded, with the remote's name,
+  and shown under Recent activity.
+- Answers are never cached (`Cache-Control: no-store`).

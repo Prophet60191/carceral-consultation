@@ -890,6 +890,7 @@ msgstr "Comptes liés"
 msgid "The account has been unlinked."
 msgstr "Le compte a été dissocié."
 
+#: lib/claper_web/live/user_settings_live/security.html.heex
 #: lib/claper_web/live/user_settings_live/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "Unlink"
@@ -6249,11 +6250,6 @@ msgstr ""
 msgid "Where you're signed in"
 msgstr ""
 
-#: lib/claper_web/live/user_settings_live/show.html.heex
-#, elixir-autogen, elixir-format
-msgid "Where you're signed in, and recent sign-ins and changes"
-msgstr ""
-
 #: lib/claper_web/live/admin_live/brand_live.html.heex
 #, elixir-autogen, elixir-format
 msgid "Which side of the photo stays visible when the screen crops it."
@@ -7483,3 +7479,78 @@ msgstr "Votre navigateur demande l'accès au micro au démarrage des sous-titres
 #, elixir-autogen, elixir-format
 msgid "turns what the presenter says into live captions, while captions are on in an event"
 msgstr "transforme ce que dit la personne qui présente en sous-titres en direct, quand les sous-titres sont activés dans un événement"
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is linked. It follows your open event now."
+msgstr "%{name} est associé. Il suit maintenant votre événement ouvert."
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is unlinked."
+msgstr "%{name} est dissocié."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "A remote, like the puck, shows a code. Type it here to link the remote to your account. A linked remote can see which event you have open on the manage screen, its code and whether it has started. Nothing else."
+msgstr "Une télécommande, comme le puck, affiche un code. Saisissez-le ici pour l'associer à votre compte. Une télécommande associée voit quel événement est ouvert sur l'écran de gestion, son code et s'il a commencé. Rien d'autre."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Code shown on the remote"
+msgstr "Code affiché sur la télécommande"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "It stops following your events until you link it again."
+msgstr "Elle ne suivra plus vos événements jusqu'à ce que vous l'associiez à nouveau."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Link remote"
+msgstr "Associer la télécommande"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Linked %{when}"
+msgstr "Associée le %{when}"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Remotes"
+msgstr "Télécommandes"
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "That code didn't match a remote. Check the code on the remote and try again."
+msgstr "Ce code ne correspond à aucune télécommande. Vérifiez le code affiché et réessayez."
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "That remote was already unlinked."
+msgstr "Cette télécommande était déjà dissociée."
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "Too many tries. Wait a few minutes, then try again."
+msgstr "Trop d'essais. Patientez quelques minutes, puis réessayez."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Unlink %{name}?"
+msgstr "Dissocier %{name} ?"
+
+#: lib/claper_web/live/user_settings_live/show.html.heex
+#, elixir-autogen, elixir-format
+msgid "Where you're signed in, linked remotes, and recent sign-ins and changes"
+msgstr "Où vous êtes connecté, les télécommandes associées, et les connexions et modifications récentes"
+
+#: lib/claper_web/activity_text.ex
+#, elixir-autogen, elixir-format
+msgid "You linked the remote %{name}"
+msgstr "Vous avez associé la télécommande %{name}"
+
+#: lib/claper_web/activity_text.ex
+#, elixir-autogen, elixir-format
+msgid "You unlinked the remote %{name}"
+msgstr "Vous avez dissocié la télécommande %{name}"

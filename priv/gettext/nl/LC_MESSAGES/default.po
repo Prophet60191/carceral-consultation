@@ -886,6 +886,7 @@ msgstr "Gekoppelde accounts"
 msgid "The account has been unlinked."
 msgstr "Het account is ontkoppeld."
 
+#: lib/claper_web/live/user_settings_live/security.html.heex
 #: lib/claper_web/live/user_settings_live/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "Unlink"
@@ -6231,11 +6232,6 @@ msgstr ""
 msgid "Where you're signed in"
 msgstr ""
 
-#: lib/claper_web/live/user_settings_live/show.html.heex
-#, elixir-autogen, elixir-format
-msgid "Where you're signed in, and recent sign-ins and changes"
-msgstr ""
-
 #: lib/claper_web/live/admin_live/brand_live.html.heex
 #, elixir-autogen, elixir-format
 msgid "Which side of the photo stays visible when the screen crops it."
@@ -7464,3 +7460,78 @@ msgstr "Je browser vraagt om de microfoon wanneer de ondertitels starten; daarna
 #, elixir-autogen, elixir-format
 msgid "turns what the presenter says into live captions, while captions are on in an event"
 msgstr "zet wat de presentator zegt om in live ondertitels, zolang ondertitels aan staan in een evenement"
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is linked. It follows your open event now."
+msgstr "%{name} is gekoppeld. Het volgt nu je geopende evenement."
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is unlinked."
+msgstr "%{name} is ontkoppeld."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "A remote, like the puck, shows a code. Type it here to link the remote to your account. A linked remote can see which event you have open on the manage screen, its code and whether it has started. Nothing else."
+msgstr "Een afstandsbediening, zoals de puck, toont een code. Typ die hier om de afstandsbediening aan je account te koppelen. Een gekoppelde afstandsbediening ziet welk evenement je open hebt in het beheerscherm, de code en of het begonnen is. Verder niets."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Code shown on the remote"
+msgstr "Code op de afstandsbediening"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "It stops following your events until you link it again."
+msgstr "Hij volgt je evenementen niet meer tot je hem opnieuw koppelt."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Link remote"
+msgstr "Afstandsbediening koppelen"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Linked %{when}"
+msgstr "Gekoppeld op %{when}"
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Remotes"
+msgstr "Afstandsbedieningen"
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "That code didn't match a remote. Check the code on the remote and try again."
+msgstr "Die code hoort bij geen afstandsbediening. Controleer de code op de afstandsbediening en probeer het opnieuw."
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "That remote was already unlinked."
+msgstr "Die afstandsbediening was al ontkoppeld."
+
+#: lib/claper_web/live/user_settings_live/security.ex
+#, elixir-autogen, elixir-format
+msgid "Too many tries. Wait a few minutes, then try again."
+msgstr "Te veel pogingen. Wacht een paar minuten en probeer het dan opnieuw."
+
+#: lib/claper_web/live/user_settings_live/security.html.heex
+#, elixir-autogen, elixir-format
+msgid "Unlink %{name}?"
+msgstr "%{name} ontkoppelen?"
+
+#: lib/claper_web/live/user_settings_live/show.html.heex
+#, elixir-autogen, elixir-format
+msgid "Where you're signed in, linked remotes, and recent sign-ins and changes"
+msgstr "Waar je bent ingelogd, gekoppelde afstandsbedieningen en recente aanmeldingen en wijzigingen"
+
+#: lib/claper_web/activity_text.ex
+#, elixir-autogen, elixir-format
+msgid "You linked the remote %{name}"
+msgstr "Je hebt afstandsbediening %{name} gekoppeld"
+
+#: lib/claper_web/activity_text.ex
+#, elixir-autogen, elixir-format
+msgid "You unlinked the remote %{name}"
+msgstr "Je hebt afstandsbediening %{name} ontkoppeld"

@@ -53,14 +53,37 @@ defmodule ClaperWeb.Router do
     plug(:attendee_identifier)
   end
 
-  # Saving the app to a phone's home screen: icon and manifest. No session
-  # or CSRF: phones fetch these on their own (ClaperWeb.HomeScreen).
-  # Read-only event status for CC Remote (docs/INTRO.md, decision 17).
-  scope "/api", ClaperWeb do
-    pipe_through(:api)
-    get("/e/:code/state", EventStateController, :show)
+  # Remote controls (the puck): linking to an account, and the event the
+  # person has open (ClaperWeb.RemoteController, docs/INTRO.md decision 17).
+  # Limits per address: starting a link, collecting the key (the remote asks
+  # every 5 seconds), and reading the open event (every 3 seconds).
+  pipeline :rate_limit_remote_link do
+    plug ClaperWeb.Plugs.RateLimitPlug,
+      max_requests: 10,
+      interval_ms: 600_000,
+      prefix: "remote_link"
   end
 
+  pipeline :rate_limit_remote_poll do
+    plug ClaperWeb.Plugs.RateLimitPlug,
+      max_requests: 60,
+      interval_ms: 60_000,
+      prefix: "remote_poll"
+  end
+
+  scope "/api/remote", ClaperWeb do
+    pipe_through([:api, :rate_limit_remote_link])
+    post("/links", RemoteController, :create_link)
+  end
+
+  scope "/api/remote", ClaperWeb do
+    pipe_through([:api, :rate_limit_remote_poll])
+    post("/token", RemoteController, :token)
+    get("/current", RemoteController, :current)
+  end
+
+  # Saving the app to a phone's home screen: icon and manifest. No session
+  # or CSRF: phones fetch these on their own (ClaperWeb.HomeScreen).
   scope "/", ClaperWeb do
     get("/apple-touch-icon.png", HomeScreenController, :apple_touch_icon)
     get("/apple-touch-icon-precomposed.png", HomeScreenController, :apple_touch_icon)

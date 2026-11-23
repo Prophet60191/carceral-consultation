@@ -64,6 +64,66 @@
       </div>
     </div>
 
+    <div class="card" id="remotes-card">
+      <div class="card-body space-y-4">
+        <div>
+          <h3 class="text-lg font-semibold text-base-content">{gettext("Remotes")}</h3>
+          <p class="text-sm text-muted">
+            {gettext(
+              "A remote, like the puck, shows a code. Type it here to link the remote to your account. A linked remote can see which event you have open on the manage screen, its code and whether it has started. Nothing else."
+            )}
+          </p>
+        </div>
+
+        <form id="link-remote" phx-submit="link_remote" class="space-y-3">
+          <div class="flex flex-wrap gap-3">
+            <input
+              id="remote-code"
+              name="code"
+              type="text"
+              value={@remote_code}
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              maxlength="12"
+              placeholder="BCDF-GHJK"
+              required
+              class="input min-w-0 flex-1 font-mono uppercase"
+              aria-label={gettext("Code shown on the remote")}
+            />
+            <button type="submit" class="btn btn-primary">{gettext("Link remote")}</button>
+          </div>
+          <p :if={@remote_error} class="text-sm text-error">{@remote_error}</p>
+        </form>
+
+        <ul :if={@remotes != []} id="remotes" class="space-y-2">
+          <li
+            :for={r <- @remotes}
+            id={"remote-#{r.id}"}
+            class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-base-200 px-4 py-3"
+          >
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-base-content">{r.name}</p>
+              <p class="mt-1 text-xs text-muted">
+                {gettext("Linked %{when}", when: when_text(r.linked_at))}
+              </p>
+            </div>
+            <button
+              type="button"
+              phx-click="unlink_remote"
+              phx-value-id={r.id}
+              data-confirm-title={gettext("Unlink %{name}?", name: r.name)}
+              data-confirm={gettext("It stops following your events until you link it again.")}
+              data-confirm-action={gettext("Unlink")}
+              class="btn btn-outline btn-sm"
+            >
+              {gettext("Unlink")}
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-body space-y-4">
         <div>

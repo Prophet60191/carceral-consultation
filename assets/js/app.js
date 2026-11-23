@@ -511,6 +511,9 @@ Hooks.Manager = {
   updated() {
     this.manager.update();
   },
+  destroyed() {
+    this.manager.destroy();
+  },
 };
 const INTERACTION_DRAG_TYPE = "application/x-claper-interaction";
 const isInteractionDrag = (e) =>

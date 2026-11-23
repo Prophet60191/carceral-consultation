@@ -38,7 +38,7 @@
             </svg>
           </div>
           <p class="ml-16 text-sm font-medium text-muted truncate">
-            {gettext("Audience peak")}
+            {gettext("Most attendees at once")}
           </p>
         </dt>
         <dd class="ml-16 flex items-baseline">
@@ -192,7 +192,7 @@
           phx-click="change_tab"
           phx-value-tab="web_content"
         >
-          {gettext("Web Content")}
+          {gettext("Web content")}
         </:tab>
         <:tab
           :if={:quizzes in @available_tabs}
@@ -208,7 +208,7 @@
           phx-click="change_tab"
           phx-value-tab="word_clouds"
         >
-          {gettext("Word Clouds")}
+          {gettext("Word clouds")}
         </:tab>
         <:tab
           :if={:breakouts in @available_tabs}
@@ -377,8 +377,8 @@
                       </p>
                       <p class="text-sm text-muted">
                         {ngettext(
-                          "%{count} participant",
-                          "%{count} participants",
+                          "%{count} attendee",
+                          "%{count} attendees",
                           report.participants
                         )}
                       </p>
@@ -545,7 +545,7 @@
             <% end %>
 
             <%= if length(@posts) == 0 do %>
-              <p class="italic text-muted">{gettext("No messages has been sent")}</p>
+              <p class="italic text-muted">{gettext("No messages have been sent")}</p>
             <% end %>
 
             <div>

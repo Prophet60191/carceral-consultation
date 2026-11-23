@@ -954,7 +954,6 @@ defmodule Claper.Events do
           |> Map.drop([:id, :inserted_at, :updated_at])
           |> Map.put(:presentation_file_id, changes.presentation_file.id)
           |> Map.put(:position, 0)
-          |> Map.put(:banned, [])
           # A copy is a new event: it starts on its intro page (docs/INTRO.md).
           |> Map.put(:started, false)
 

@@ -100,12 +100,6 @@ msgstr "Rejoindre"
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
-#: lib/claper_web/live/event_live/manageable_post_component.ex
-#: lib/claper_web/live/event_live/post_component.ex
-#, elixir-autogen, elixir-format
-msgid "Host"
-msgstr "Animateur"
-
 #: lib/claper_web/live/intro_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "seconds"
@@ -140,12 +134,6 @@ msgstr "Commence le"
 #, elixir-autogen, elixir-format
 msgid "Updated successfully"
 msgstr "Mis à jour avec succès"
-
-#: lib/claper_web/templates/error/404.html.heex
-#: lib/claper_web/templates/error/500.html.heex
-#, elixir-autogen, elixir-format
-msgid "Return to home"
-msgstr "Retourner à l'accueil"
 
 #: lib/claper_web/live/event_live/event_form_component.ex
 #, elixir-autogen, elixir-format
@@ -271,11 +259,6 @@ msgid "Upload failed"
 msgstr "Échec de l'importation"
 
 #: lib/claper_web/live/event_live/manage.html.heex
-#, elixir-autogen, elixir-format
-msgid "Add poll to know opinion of your public."
-msgstr "Ajoutez un sondage pour connaître l'opinion de votre public."
-
-#: lib/claper_web/live/event_live/manage.html.heex
 #: lib/claper_web/live/event_live/manage_floating_action_bar.ex
 #: lib/claper_web/live/event_live/manage_interaction_list_component.ex
 #: lib/claper_web/live/intro_live/components.ex
@@ -324,16 +307,6 @@ msgstr "Questionnez, commentez..."
 msgid "Messages"
 msgstr "Messages"
 
-#: lib/claper_web/templates/error/404.html.heex
-#, elixir-autogen, elixir-format
-msgid "Oops, page doesn't exist."
-msgstr "Oups, la page n'existe pas."
-
-#: lib/claper_web/templates/error/500.html.heex
-#, elixir-autogen, elixir-format
-msgid "The site is under maintenance, we'll be back very soon!"
-msgstr "Le site est en cours de maintenance, nous serons de retour très bientôt !"
-
 #: lib/claper_web/templates/event_notifier/recap.html.heex
 #: lib/claper_web/templates/leader_notifier/invitation.html.heex
 #: lib/claper_web/templates/user_notifier/change.html.heex
@@ -345,16 +318,6 @@ msgstr "Le site est en cours de maintenance, nous serons de retour très bientô
 #, elixir-autogen, elixir-format
 msgid "If you’re having trouble with the button above, copy and paste the URL below into your web browser"
 msgstr "Si vous rencontrez des difficultés avec le bouton ci-dessus, copiez et collez l'URL ci-dessous dans votre navigateur web"
-
-#: lib/claper_web/live/event_live/show.ex
-#, elixir-autogen, elixir-format
-msgid "You have been banned from this event"
-msgstr "Vous avez été banni de cet événement"
-
-#: lib/claper_web/live/event_live/manageable_post_component.ex
-#, elixir-autogen, elixir-format
-msgid "Ban"
-msgstr "Bannir"
 
 #: lib/claper_web/templates/user_registration/confirm.html.heex
 #, elixir-autogen, elixir-format
@@ -429,11 +392,6 @@ msgstr[2] "de %{count} personnes"
 msgid "Event"
 msgstr "Événement"
 
-#: lib/claper_web/live/stat_live/index.html.heex
-#, elixir-autogen, elixir-format
-msgid "No messages has been sent"
-msgstr "Aucun message n'a été envoyé"
-
 #: lib/claper_web/live/event_live/manage.ex
 #: lib/claper_web/live/stat_live/index.html.heex
 #, elixir-autogen, elixir-format
@@ -442,12 +400,6 @@ msgid_plural "attendees"
 msgstr[0] "participant"
 msgstr[1] "participants"
 msgstr[2] "participants"
-
-#: lib/claper_web/live/stat_live/index.html.heex
-#: lib/claper_web/templates/event_notifier/recap.html.heex
-#, elixir-autogen, elixir-format
-msgid "Audience peak"
-msgstr "Pic d'audience"
 
 #: lib/claper_web/live/stat_live/index.html.heex
 #: lib/claper_web/templates/event_notifier/recap.html.heex
@@ -515,11 +467,6 @@ msgid_plural "Field %{count}"
 msgstr[0] "Champ %{count}"
 msgstr[1] "Champ %{count}"
 msgstr[2] "Champ %{count}"
-
-#: lib/claper_web/live/event_live/manage.html.heex
-#, elixir-autogen, elixir-format
-msgid "Add form to collect data from your public."
-msgstr "Ajoutez un formulaire pour recueillir les données de votre public."
 
 #: lib/claper_web/live/event_live/form_component.ex
 #, elixir-autogen, elixir-format
@@ -625,6 +572,7 @@ msgstr "Anonyme"
 #: lib/claper_web/live/event_live/poll_component.ex
 #: lib/claper_web/live/event_live/quiz_component.ex
 #: lib/claper_web/live/intro_live/builder.html.heex
+#: lib/claper_web/live/modal_component.ex
 #: lib/claper_web/templates/lti/launch/error.html.heex
 #, elixir-autogen, elixir-format
 msgid "Close"
@@ -649,11 +597,6 @@ msgstr "désactivé"
 #, elixir-autogen, elixir-format
 msgid "Account creation is disabled"
 msgstr "La création de compte est désactivée"
-
-#: lib/claper_web/live/event_live/manage.html.heex
-#, elixir-autogen, elixir-format
-msgid "Add a Youtube video or any web content."
-msgstr "Ajoutez une vidéo Youtube ou tout autre contenu web."
 
 #: lib/claper_web/templates/user_reset_password/edit.html.heex
 #, elixir-autogen, elixir-format
@@ -725,8 +668,10 @@ msgid "Title"
 msgstr "Titre"
 
 #: lib/claper_web/live/event_live/manage.html.heex
+#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
 #: lib/claper_web/live/event_live/manage_interaction_list_component.ex
 #: lib/claper_web/live/intro_live/components.ex
+#: lib/claper_web/live/stat_live/index.html.heex
 #, elixir-autogen, elixir-format
 msgid "Web content"
 msgstr "Contenu web"
@@ -854,20 +799,6 @@ msgstr "Mes événements"
 #, elixir-autogen, elixir-format
 msgid "Return to your last event"
 msgstr "Retourner à votre dernier événement"
-
-#: lib/claper_web/live/event_live/show.ex
-#, elixir-autogen, elixir-format
-msgid "This event has been terminated"
-msgstr "Cet événement vient d'être terminé"
-
-#: lib/claper_web/live/event_live/index.ex
-#: lib/claper_web/live/event_live/manage.ex
-#: lib/claper_web/live/event_live/presenter.ex
-#: lib/claper_web/live/event_live/show.ex
-#: lib/claper_web/live/event_live/take_home.ex
-#, elixir-autogen, elixir-format
-msgid "Event doesn't exist"
-msgstr "L'événement n'existe pas"
 
 #: lib/claper_web/live/user_settings_live/show.html.heex
 #, elixir-autogen, elixir-format
@@ -1278,13 +1209,6 @@ msgstr "Rapport"
 msgid "Unique attendees"
 msgstr "Participants uniques"
 
-#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
-#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
-#: lib/claper_web/live/stat_live/index.html.heex
-#, elixir-autogen, elixir-format
-msgid "Web Content"
-msgstr "Contenu web"
-
 #: lib/claper_web/live/admin_live/dashboard_live.html.heex
 #: lib/claper_web/live/admin_live/oidc_provider_live.html.heex
 #: lib/claper_web/live/admin_live/oidc_provider_live/form_component.ex
@@ -1327,11 +1251,6 @@ msgstr "Total des soumissions"
 
 #: lib/claper_web/live/admin_live/event_live/form_component.ex
 #, elixir-autogen, elixir-format
-msgid "A unique code for participants to join this event"
-msgstr "Un code unique pour que les participants rejoignent cet événement"
-
-#: lib/claper_web/live/admin_live/event_live/form_component.ex
-#, elixir-autogen, elixir-format
 msgid "A unique name for this event"
 msgstr "Un nom unique pour cet événement"
 
@@ -1346,23 +1265,6 @@ msgstr "Un nom unique pour identifier ce fournisseur OIDC"
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Actions"
-
-#: lib/claper_web/live/admin_live/dashboard_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Active Events"
-msgstr "Événements actifs"
-
-#: lib/claper_web/live/admin_live/event_live/form_component.ex
-#, elixir-autogen, elixir-format
-msgid "Assigned User"
-msgstr "Utilisateur assigné"
-
-#: lib/claper_web/live/admin_live/dashboard_live.html.heex
-#: lib/claper_web/live/admin_live/event_live.html.heex
-#: lib/claper_web/live/admin_live/user_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Audience Peak"
-msgstr "Pic d'audience"
 
 #: lib/claper_web/components/alert_dialog.ex
 #: lib/claper_web/live/admin_live/brand_live.ex
@@ -1388,33 +1290,11 @@ msgstr "Choisir un fichier"
 msgid "Completed"
 msgstr "Terminé"
 
-#: lib/claper_web/live/admin_live/user_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Confirmed At"
-msgstr "Confirmé le"
-
-#: lib/claper_web/live/admin_live/event_live/form_component.ex
-#, elixir-autogen, elixir-format
-msgid "Create Event"
-msgstr "Créer un événement"
-
-#: lib/claper_web/live/admin_live/oidc_provider_live/form_component.ex
-#, elixir-autogen, elixir-format
-msgid "Create Provider"
-msgstr "Créer un fournisseur"
-
 #: lib/claper_web/live/admin_live/lti_platform_live.html.heex
 #: lib/claper_web/live/admin_live/oidc_provider_live.html.heex
 #, elixir-autogen, elixir-format
 msgid "Created"
 msgstr "Créé"
-
-#: lib/claper_web/live/admin_live/event_live.html.heex
-#: lib/claper_web/live/admin_live/oidc_provider_live.html.heex
-#: lib/claper_web/live/admin_live/user_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Created At"
-msgstr "Créé le"
 
 #: lib/claper_web/live/admin_live/dashboard_live.html.heex
 #, elixir-autogen, elixir-format
@@ -1491,11 +1371,6 @@ msgstr "Saisir le nom du fournisseur"
 msgid "Enter user email"
 msgstr "Saisir l'email de l'utilisateur"
 
-#: lib/claper_web/live/admin_live/dashboard_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Event Creation"
-msgstr "Création d'événement"
-
 #: lib/claper_web/live/admin_live/event_live/form_component.ex
 #, elixir-autogen, elixir-format
 msgid "Event created successfully"
@@ -1522,13 +1397,6 @@ msgstr "Événement mis à jour avec succès"
 msgid "Events"
 msgstr "Événements"
 
-#: lib/claper_web/live/admin_live/event_live.html.heex
-#: lib/claper_web/live/admin_live/event_live/form_component.ex
-#: lib/claper_web/live/admin_live/user_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Expired At"
-msgstr "Expiré le"
-
 #: lib/claper_web/live/admin_live/form_field_component.ex
 #, elixir-autogen, elixir-format
 msgid "File selected"
@@ -1548,13 +1416,6 @@ msgstr "Inactif"
 #, elixir-autogen, elixir-format
 msgid "Last 30 days"
 msgstr "30 derniers jours"
-
-#: lib/claper_web/live/admin_live/event_live.html.heex
-#: lib/claper_web/live/admin_live/oidc_provider_live.html.heex
-#: lib/claper_web/live/admin_live/user_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Last Updated"
-msgstr "Dernière mise à jour"
 
 #: lib/claper_web/live/admin_live/event_live.ex
 #: lib/claper_web/live/admin_live/event_live.html.heex
@@ -1642,11 +1503,6 @@ msgstr "Fournisseur créé avec succès"
 msgid "Provider updated successfully"
 msgstr "Fournisseur mis à jour avec succès"
 
-#: lib/claper_web/live/admin_live/dashboard_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Recent Events"
-msgstr "Événements récents"
-
 #: lib/claper_web/live/admin_live/user_live.html.heex
 #: lib/claper_web/live/admin_live/user_live/form_component.ex
 #, elixir-autogen, elixir-format
@@ -1699,18 +1555,6 @@ msgid "Select..."
 msgstr "Sélectionner..."
 
 #: lib/claper_web/live/admin_live/dashboard_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Start Date"
-msgstr "Date de début"
-
-#: lib/claper_web/live/admin_live/event_live.html.heex
-#: lib/claper_web/live/admin_live/event_live/form_component.ex
-#: lib/claper_web/live/admin_live/user_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Started At"
-msgstr "Démarré le"
-
-#: lib/claper_web/live/admin_live/dashboard_live.html.heex
 #: lib/claper_web/live/admin_live/lti_platform_live.html.heex
 #: lib/claper_web/live/admin_live/oidc_provider_live.html.heex
 #: lib/claper_web/live/admin_live/user_live.html.heex
@@ -1733,35 +1577,10 @@ msgstr "L'URL de rappel pour votre application (doit commencer par http:// ou ht
 msgid "The user who owns this event (required)"
 msgstr "L'utilisateur qui possède cet événement (requis)"
 
-#: lib/claper_web/live/admin_live/dashboard_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Total Events"
-msgstr "Total des événements"
-
-#: lib/claper_web/live/admin_live/dashboard_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Total Users"
-msgstr "Total des utilisateurs"
-
 #: lib/claper_web/live/admin_live/user_live.ex
 #, elixir-autogen, elixir-format
 msgid "Unconfirmed"
 msgstr "Non confirmé"
-
-#: lib/claper_web/live/admin_live/event_live/form_component.ex
-#, elixir-autogen, elixir-format
-msgid "Update Event"
-msgstr "Mettre à jour l'événement"
-
-#: lib/claper_web/live/admin_live/oidc_provider_live/form_component.ex
-#, elixir-autogen, elixir-format
-msgid "Update Provider"
-msgstr "Mettre à jour le fournisseur"
-
-#: lib/claper_web/live/admin_live/dashboard_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "User Growth"
-msgstr "Croissance des utilisateurs"
 
 #: lib/claper_web/controllers/user_registration_controller.ex
 #, elixir-autogen, elixir-format
@@ -1892,27 +1711,10 @@ msgstr "Obligatoire"
 msgid "(optional)"
 msgstr "(facultatif)"
 
-#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
-#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
-#, elixir-autogen, elixir-format
-msgid "Add a poll to gauge your audience's opinion."
-msgstr "Ajoutez un sondage pour évaluer l'opinion de votre audience."
-
-#: lib/claper_web/live/event_live/manage_audience_responses_component.ex
-#, elixir-autogen, elixir-format
-msgid "Audience Responses"
-msgstr "Réponses de l'audience"
-
 #: lib/claper_web/live/event_live/manage_slide_sidebar_component.ex
 #, elixir-autogen, elixir-format
 msgid "Content"
 msgstr "Contenu"
-
-#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
-#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
-#, elixir-autogen, elixir-format
-msgid "Create a form to collect feedback from your audience."
-msgstr "Créez un formulaire pour recueillir les retours de votre audience."
 
 #: lib/claper_web/live/event_live/index.html.heex
 #, elixir-autogen, elixir-format
@@ -2006,12 +1808,6 @@ msgstr "Afficher les questions les plus récentes en premier"
 msgid "Sort by:"
 msgstr "Trier par :"
 
-#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
-#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
-#, elixir-autogen, elixir-format
-msgid "Test your audience's knowledge with a quiz."
-msgstr "Testez les connaissances de votre audience avec un quiz."
-
 #: lib/claper_web/live/user_settings_live/show.html.heex
 #, elixir-autogen, elixir-format
 msgid "External accounts connected to your profile"
@@ -2064,11 +1860,6 @@ msgstr "Aucun résultat."
 msgid "Resource ID"
 msgstr "ID de la ressource"
 
-#: lib/claper_web/live/admin_live/audit_log_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Resource Type"
-msgstr "Type de ressource"
-
 #: lib/claper_web/live/event_live/manage.ex
 #: lib/claper_web/live/transcription_live/form_component.ex
 #, elixir-autogen, elixir-format
@@ -2103,6 +1894,7 @@ msgid "close"
 msgstr "Fermer"
 
 #: lib/claper_web/components/pagination.ex
+#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Next page"
 msgstr "Page suivante"
@@ -2113,6 +1905,7 @@ msgid "No audit logs for this user."
 msgstr "Aucun journal d'audit pour cet utilisateur."
 
 #: lib/claper_web/components/pagination.ex
+#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
 #, elixir-autogen, elixir-format
 msgid "Previous page"
 msgstr "Page précédente"
@@ -2135,23 +1928,8 @@ msgstr "Se connecter"
 
 #: lib/claper_web/templates/user_registration/new.html.heex
 #, elixir-autogen, elixir-format
-msgid "Privacy Policy"
-msgstr "Politique de confidentialité"
-
-#: lib/claper_web/templates/user_registration/new.html.heex
-#, elixir-autogen, elixir-format
-msgid "Upload a presentation, add live interactions, and share a code with your audience."
-msgstr "Importez une présentation, ajoutez des interactions en direct et partagez un code avec votre audience."
-
-#: lib/claper_web/templates/user_registration/new.html.heex
-#, elixir-autogen, elixir-format
 msgid "Create your account."
 msgstr "Créez votre compte."
-
-#: lib/claper_web/templates/user_registration/new.html.heex
-#, elixir-autogen, elixir-format
-msgid "Terms of Service"
-msgstr "Conditions d'utilisation"
 
 #: lib/claper_web/templates/user_registration/new.html.heex
 #, elixir-autogen, elixir-format
@@ -2312,11 +2090,6 @@ msgstr "Danois"
 
 #: lib/claper_web/live/admin_live/settings_live.html.heex
 #, elixir-autogen, elixir-format
-msgid "Default Language"
-msgstr "Langue par défaut"
-
-#: lib/claper_web/live/admin_live/settings_live.html.heex
-#, elixir-autogen, elixir-format
 msgid "Default language for new transcription sessions. Can be overridden per event."
 msgstr "Langue par défaut pour les nouvelles sessions de transcription. Peut être remplacée pour chaque événement."
 
@@ -2405,25 +2178,10 @@ msgstr "Coréen"
 msgid "Leave blank to keep current key"
 msgstr "Laissez vide pour conserver la clé actuelle"
 
-#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
-#, elixir-autogen, elixir-format
-msgid "Live transcribe presenter audio for your audience."
-msgstr "Transcrivez en direct l'audio du présentateur pour votre audience."
-
-#: lib/claper_web/live/transcription_live/form_component.html.heex
-#, elixir-autogen, elixir-format
-msgid "Loading microphones..."
-msgstr "Chargement des microphones..."
-
 #: lib/claper_web/live/transcription_live/form_component.html.heex
 #, elixir-autogen, elixir-format
 msgid "Microphone"
 msgstr "Microphone"
-
-#: lib/claper_web/live/transcription_live/form_component.html.heex
-#, elixir-autogen, elixir-format
-msgid "Microphone selection is saved locally in your browser."
-msgstr "La sélection du microphone est enregistrée localement dans votre navigateur."
 
 #: lib/claper_web/live/admin_live/settings_live.html.heex
 #, elixir-autogen, elixir-format
@@ -2523,11 +2281,6 @@ msgstr "Horodatage"
 #, elixir-autogen, elixir-format
 msgid "Transcription"
 msgstr "Transcription"
-
-#: lib/claper_web/live/admin_live/settings_live.html.heex
-#, elixir-autogen, elixir-format
-msgid "Transcription Settings"
-msgstr "Paramètres de transcription"
 
 #: lib/claper_web/live/admin_live/event_live.ex
 #, elixir-autogen, elixir-format
@@ -2864,16 +2617,6 @@ msgstr "Envoyer"
 msgid "Sent"
 msgstr "Envoyé"
 
-#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
-#, elixir-autogen, elixir-format
-msgid "Current Interaction Settings"
-msgstr "Paramètres de l’interaction actuelle"
-
-#: lib/claper_web/live/event_live/manage_presentation_options_component.ex
-#, elixir-autogen, elixir-format
-msgid "Presentation Settings"
-msgstr "Paramètres de présentation"
-
 #: lib/claper_web/live/user_settings_live/show.ex
 #, elixir-autogen, elixir-format
 msgid "Change the first and last name associated with your account."
@@ -2930,11 +2673,6 @@ msgstr "Masquer les sous-titres"
 msgid "Show captions"
 msgstr "Afficher les sous-titres"
 
-#: lib/claper_web/live/event_live/show.html.heex
-#, elixir-autogen, elixir-format
-msgid "Waiting for captions"
-msgstr "En attente de sous-titres"
-
 #: lib/claper_web/live/event_live/event_form_component.html.heex
 #, elixir-autogen, elixir-format
 msgid "Add a presentation"
@@ -2955,6 +2693,7 @@ msgstr "Les participants saisissent ce code pour rejoindre l'événement."
 msgid "Close event editor"
 msgstr "Fermer l'éditeur de l'événement"
 
+#: lib/claper_web/live/admin_live/event_live/form_component.ex
 #: lib/claper_web/live/event_live/event_form_component.html.heex
 #: lib/claper_web/live/event_live/index.ex
 #, elixir-autogen, elixir-format
@@ -2980,11 +2719,6 @@ msgstr "Nom de l'événement"
 #, elixir-autogen, elixir-format
 msgid "Facilitators"
 msgstr "Animateurs"
-
-#: lib/claper_web/live/event_live/event_form_component.html.heex
-#, elixir-autogen, elixir-format
-msgid "Invite people who can present and manage audience interactions."
-msgstr "Invitez des personnes qui pourront présenter et gérer les interactions avec le public."
 
 #: lib/claper_web/live/event_live/event_form_component.html.heex
 #, elixir-autogen, elixir-format
@@ -3207,14 +2941,6 @@ msgstr "Vous devez être administrateur pour accéder à cette page."
 msgid "You must log in to access this page."
 msgstr "Vous devez vous connecter pour accéder à cette page."
 
-#: lib/claper_web/live/stat_live/index.html.heex
-#, elixir-autogen, elixir-format
-msgid "%{count} participant"
-msgid_plural "%{count} participants"
-msgstr[0] "%{count} participant"
-msgstr[1] "%{count} participants"
-msgstr[2] "%{count} participants"
-
 #: lib/claper_web/live/word_cloud_live/form_component.html.heex
 #, elixir-autogen, elixir-format
 msgid "Create word cloud"
@@ -3239,13 +2965,6 @@ msgstr "Mots masqués"
 #, elixir-autogen, elixir-format
 msgid "Hide this word"
 msgstr "Masquer ce mot"
-
-#: lib/claper_web/live/event_live/manage.html.heex
-#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
-#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
-#, elixir-autogen, elixir-format
-msgid "Let your audience answer in their own words."
-msgstr "Laissez votre public répondre avec ses propres mots."
 
 #: lib/claper_web/live/event_live/manage.html.heex
 #, elixir-autogen, elixir-format
@@ -3297,18 +3016,6 @@ msgstr "Saisissez votre propre mot ou expression"
 #, elixir-autogen, elixir-format
 msgid "What comes to mind when you hear..."
 msgstr "Qu'est-ce qui vous vient à l'esprit quand vous entendez..."
-
-#: lib/claper_web/live/event_live/manage.html.heex
-#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
-#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
-#, elixir-autogen, elixir-format
-msgid "Word Cloud"
-msgstr "Nuage de mots"
-
-#: lib/claper_web/live/stat_live/index.html.heex
-#, elixir-autogen, elixir-format
-msgid "Word Clouds"
-msgstr "Nuages de mots"
 
 #: lib/claper_web/live/event_live/manage_interaction_options_component.ex
 #, elixir-autogen, elixir-format
@@ -3963,11 +3670,6 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: lib/claper_web/templates/layout/admin.html.heex
-#, elixir-autogen, elixir-format
-msgid "Admin Dashboard"
-msgstr ""
-
 #: lib/claper/accounts/administration.ex
 #, elixir-autogen, elixir-format
 msgid "Administrator"
@@ -4133,11 +3835,6 @@ msgstr ""
 #: lib/claper_web/live/user_settings_live/two_factor.html.heex
 #, elixir-autogen, elixir-format
 msgid "Any of these works: Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden, or your phone's password app."
-msgstr ""
-
-#: lib/claper_web/live/embed_live/form_component.html.heex
-#, elixir-autogen, elixir-format
-msgid "Any web page. It shows in a protected frame, with an \"Open in a new tab\" button for you and the audience."
 msgstr ""
 
 #: lib/claper_web/templates/lti/registration/success.html.heex
@@ -4551,6 +4248,7 @@ msgstr ""
 msgid "Delete this item?"
 msgstr ""
 
+#: lib/claper_web/live/event_live/manageable_post_component.ex
 #: lib/claper_web/live/event_live/post_component.ex
 #, elixir-autogen, elixir-format
 msgid "Delete this message?"
@@ -4765,6 +4463,8 @@ msgid "Exact number of groups"
 msgstr ""
 
 #: lib/claper/accounts/administration.ex
+#: lib/claper_web/live/event_live/manageable_post_component.ex
+#: lib/claper_web/live/event_live/post_component.ex
 #, elixir-autogen, elixir-format
 msgid "Facilitator"
 msgstr ""
@@ -5053,11 +4753,6 @@ msgstr ""
 msgid "It is taken off the intro page."
 msgstr ""
 
-#: lib/claper_web/live/breakout_live/builder.html.heex
-#, elixir-autogen, elixir-format
-msgid "It is taken out of this case."
-msgstr ""
-
 #: lib/claper_web/live/intro_live/builder.html.heex
 #, elixir-autogen, elixir-format
 msgid "Item"
@@ -5144,11 +4839,6 @@ msgstr ""
 msgid "List view"
 msgstr ""
 
-#: lib/claper/branding.ex
-#, elixir-autogen, elixir-format
-msgid "Live presentations and workshops: your audience joins from their phones."
-msgstr ""
-
 #: lib/claper_web/live/event_live/presenter.html.heex
 #, elixir-autogen, elixir-format
 msgid "Live results"
@@ -5182,11 +4872,6 @@ msgstr ""
 #: lib/claper_web/live/breakout_live/builder.html.heex
 #, elixir-autogen, elixir-format
 msgid "Material and questions"
-msgstr ""
-
-#: lib/claper_web/live/event_live/manage_messages_options_component.ex
-#, elixir-autogen, elixir-format
-msgid "Message Settings"
 msgstr ""
 
 #: lib/claper_web/live/breakout_live/control.ex
@@ -5450,11 +5135,6 @@ msgstr ""
 #: lib/claper_web/components/pagination.ex
 #, elixir-autogen, elixir-format
 msgid "Pagination"
-msgstr ""
-
-#: lib/claper_web/live/intro_live/builder.html.heex
-#, elixir-autogen, elixir-format
-msgid "Participants see this on their phones from the moment they join until you start the event. Add blocks in the order they should read them."
 msgstr ""
 
 #: lib/claper_web/live/admin_live/oidc_provider_live.html.heex
@@ -5992,11 +5672,6 @@ msgstr ""
 #: lib/claper_web/live/intro_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Starting soon"
-msgstr ""
-
-#: lib/claper_web/live/breakout_live/control.ex
-#, elixir-autogen, elixir-format
-msgid "Starting sorts the phones connected now into groups and gives each group its case. The groups are then locked: anyone who joins later is asked to see you for a group. Phones switch to their group's screen; the big screen shows the timer."
 msgstr ""
 
 #: lib/claper_web/live/event_live/presenter.html.heex
@@ -6584,10 +6259,13 @@ msgstr ""
 msgid "Which side of the photo stays visible when the screen crops it."
 msgstr ""
 
+#: lib/claper_web/live/event_live/manage.html.heex
+#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
+#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
 #: lib/claper_web/live/intro_live/components.ex
 #, elixir-autogen, elixir-format
 msgid "Word cloud"
-msgstr ""
+msgstr "Nuage de mots"
 
 #: lib/claper_web/live/breakout_live/builder.ex
 #, elixir-autogen, elixir-format
@@ -7373,3 +7051,435 @@ msgstr "Rien pour l'instant. Utilisez Ajouter ci-dessus pour ajouter le premier 
 #, elixir-autogen, elixir-format
 msgid "Nothing matches."
 msgstr "Aucun résultat."
+
+#: lib/claper_web/live/stat_live/index.html.heex
+#, elixir-autogen, elixir-format
+msgid "%{count} attendee"
+msgid_plural "%{count} attendees"
+msgstr[0] "%{count} participant"
+msgstr[1] "%{count} de participants"
+msgstr[2] "%{count} participants"
+
+#: lib/claper_web/live/admin_live/event_live/form_component.ex
+#, elixir-autogen, elixir-format
+msgid "A unique code attendees use to join this event"
+msgstr "Un code unique que les participants utilisent pour rejoindre cet événement"
+
+#: lib/claper_web/live/admin_live/dashboard_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Active events"
+msgstr "Événements actifs"
+
+#: lib/claper_web/live/event_live/manage.html.heex
+#, elixir-autogen, elixir-format
+msgid "Add a YouTube video or any web content."
+msgstr "Ajoutez une vidéo Youtube ou tout autre contenu web."
+
+#: lib/claper_web/live/event_live/manage.html.heex
+#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
+#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Add a form to collect information from attendees."
+msgstr "Ajoutez un formulaire pour recueillir des informations auprès des participants."
+
+#: lib/claper_web/live/event_live/manage.html.heex
+#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
+#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Add a poll to see what attendees think."
+msgstr "Ajoutez un sondage pour savoir ce que pensent les participants."
+
+#: lib/claper_web/templates/layout/admin.html.heex
+#, elixir-autogen, elixir-format
+msgid "Admin dashboard"
+msgstr "Tableau de bord d'administration"
+
+#: lib/claper_web/live/embed_live/form_component.html.heex
+#, elixir-autogen, elixir-format
+msgid "Any web page. It shows in a protected frame, with an \"Open in a new tab\" button for you and attendees."
+msgstr "N'importe quelle page web. Elle s'affiche dans un cadre protégé, avec un bouton « Ouvrir dans un nouvel onglet » pour vous et les participants."
+
+#: lib/claper_web/live/admin_live/event_live/form_component.ex
+#, elixir-autogen, elixir-format
+msgid "Assigned user"
+msgstr "Utilisateur assigné"
+
+#: lib/claper_web/live/event_live/manage_audience_responses_component.ex
+#, elixir-autogen, elixir-format
+msgid "Attendee responses"
+msgstr "Réponses des participants"
+
+#: lib/claper_web/live/intro_live/builder.html.heex
+#, elixir-autogen, elixir-format
+msgid "Attendees see this on their phones from the moment they join until you start the event. Add blocks in the order they should read them."
+msgstr "Les participants voient ceci sur leur téléphone dès qu'ils rejoignent, jusqu'au début de l'événement. Ajoutez les blocs dans l'ordre où ils doivent les lire."
+
+#: lib/claper_web/live/event_live/manage.html.heex
+#, elixir-autogen, elixir-format
+msgid "Back to My events"
+msgstr "Retour à Mes événements"
+
+#: lib/claper_web/live/event_live/manageable_post_component.ex
+#, elixir-autogen, elixir-format
+msgid "Block this person"
+msgstr "Bloquer cette personne"
+
+#: lib/claper_web/live/event_live/manage_messages_options_component.ex
+#, elixir-autogen, elixir-format
+msgid "Blocked"
+msgstr "Bloqués"
+
+#: lib/claper_web/live/event_live/manage.ex
+#, elixir-autogen, elixir-format
+msgid "Blocked. Their messages were deleted."
+msgstr "Bloqué. Ses messages ont été supprimés."
+
+#: lib/claper_web/live/admin_live/user_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Confirmed at"
+msgstr "Confirmé le"
+
+#: lib/claper_web/live/event_live/manage.ex
+#, elixir-autogen, elixir-format
+msgid "Could not block this person"
+msgstr "Impossible de bloquer cette personne"
+
+#: lib/claper_web/live/admin_live/oidc_provider_live/form_component.ex
+#, elixir-autogen, elixir-format
+msgid "Create provider"
+msgstr "Créer un fournisseur"
+
+#: lib/claper_web/live/admin_live/event_live.html.heex
+#: lib/claper_web/live/admin_live/oidc_provider_live.html.heex
+#: lib/claper_web/live/admin_live/user_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Created at"
+msgstr "Créé le"
+
+#: lib/claper_web/live/event_live/manage_interaction_options_component.ex
+#, elixir-autogen, elixir-format
+msgid "Current interaction settings"
+msgstr "Paramètres de l’interaction actuelle"
+
+#: lib/claper_web/live/admin_live/settings_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Default language"
+msgstr "Langue par défaut"
+
+#: lib/claper_web/live/transcription_live/form_component.html.heex
+#, elixir-autogen, elixir-format
+msgid "Default microphone"
+msgstr "Microphone par défaut"
+
+#: lib/claper_web/live/event_live/manageable_post_component.ex
+#, elixir-autogen, elixir-format
+msgid "Delete message"
+msgstr "Supprimer le message"
+
+#: lib/claper_web/live/admin_live/dashboard_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Event creation"
+msgstr "Création d'événement"
+
+#: lib/claper_web/live/admin_live/event_live.html.heex
+#: lib/claper_web/live/admin_live/event_live/form_component.ex
+#: lib/claper_web/live/admin_live/user_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Expired at"
+msgstr "Expiré le"
+
+#: lib/claper_web/templates/error/404.html.heex
+#: lib/claper_web/templates/error/500.html.heex
+#: lib/claper_web/templates/user_registration/confirm.html.heex
+#, elixir-autogen, elixir-format
+msgid "Go to the home page"
+msgstr "Aller à l'accueil"
+
+#: lib/claper_web/live/event_live/presenter.ex
+#, elixir-autogen, elixir-format
+msgid "Hearts"
+msgstr "Cœurs"
+
+#: lib/claper_web/templates/page/privacy.html.heex
+#, elixir-autogen, elixir-format
+msgid "If the app sees unusual activity from your device, such as many messages very fast, it notes your internet address and a scrambled form of your random code in the Audit Log, to stop abuse. Never what you wrote. These notes are deleted with the Audit Log."
+msgstr "Si l'application constate une activité inhabituelle depuis votre appareil, par exemple beaucoup de messages très vite, elle note dans le journal d'audit votre adresse internet et une forme brouillée de votre code aléatoire, pour arrêter les abus. Jamais ce que vous avez écrit. Ces notes sont supprimées avec le journal d'audit."
+
+#: lib/claper_web/live/event_live/event_form_component.html.heex
+#, elixir-autogen, elixir-format
+msgid "Invite people who can present and run interactions with attendees."
+msgstr "Invitez des personnes qui peuvent présenter et animer les interactions avec les participants."
+
+#: lib/claper_web/live/breakout_live/builder.html.heex
+#, elixir-autogen, elixir-format
+msgid "It is taken out of this set of material."
+msgstr "Elle est retirée de ce matériel."
+
+#: lib/claper_web/templates/error/500.html.heex
+#, elixir-autogen, elixir-format
+msgid "It wasn't anything you did. Try again in a moment, or go back to the home page."
+msgstr "Ce n'est pas de votre fait. Réessayez dans un instant ou revenez à l'accueil."
+
+#: lib/claper_web/live/admin_live/event_live.html.heex
+#: lib/claper_web/live/admin_live/oidc_provider_live.html.heex
+#: lib/claper_web/live/admin_live/user_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Last updated"
+msgstr "Dernière mise à jour"
+
+#: lib/claper_web/live/event_live/presenter.ex
+#, elixir-autogen, elixir-format
+msgid "Laughs"
+msgstr "Rires"
+
+#: lib/claper_web/live/event_live/manage.html.heex
+#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
+#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Let attendees answer in their own words."
+msgstr "Laissez les participants répondre avec leurs propres mots."
+
+#: lib/claper_web/live/event_live/presenter.ex
+#, elixir-autogen, elixir-format
+msgid "Likes"
+msgstr "J'aime"
+
+#: lib/claper_web/live/event_live/show.html.heex
+#, elixir-autogen, elixir-format
+msgid "Live captions are on. They appear here as the presenter speaks."
+msgstr "Les sous-titres en direct sont activés. Ils s'affichent ici pendant que la personne qui présente parle."
+
+#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Live captions of what the presenter says, for attendees."
+msgstr "Sous-titres en direct de ce que dit la personne qui présente, pour les participants."
+
+#: lib/claper_web/live/event_live/show.html.heex
+#, elixir-autogen, elixir-format
+msgid "Live captions, made by Mistral. About privacy"
+msgstr "Sous-titres en direct, produits par Mistral. À propos de la confidentialité"
+
+#: lib/claper/branding.ex
+#, elixir-autogen, elixir-format
+msgid "Live presentations and workshops: attendees join from their phones."
+msgstr "Présentations et ateliers en direct : les participants rejoignent depuis leur téléphone."
+
+#: lib/claper_web/live/event_live/show.html.heex
+#, elixir-autogen, elixir-format
+msgid "Made by Mistral from the presenter's speech"
+msgstr "Produits par Mistral à partir de la parole de la personne qui présente"
+
+#: lib/claper_web/live/event_live/manage.ex
+#, elixir-autogen, elixir-format
+msgid "Message deleted"
+msgstr "Message supprimé"
+
+#: lib/claper_web/live/event_live/manage_messages_options_component.ex
+#, elixir-autogen, elixir-format
+msgid "Message settings"
+msgstr "Paramètres des messages"
+
+#: lib/claper_web/live/admin_live/dashboard_live.html.heex
+#: lib/claper_web/live/admin_live/event_live.html.heex
+#: lib/claper_web/live/admin_live/user_live.html.heex
+#: lib/claper_web/live/stat_live/index.html.heex
+#: lib/claper_web/templates/event_notifier/recap.html.heex
+#, elixir-autogen, elixir-format
+msgid "Most attendees at once"
+msgstr "Maximum de participants en même temps"
+
+#: lib/claper_web/live/event_live/manage_slide_preview_component.ex
+#, elixir-autogen, elixir-format
+msgid "Next slide"
+msgstr "Diapositive suivante"
+
+#: lib/claper_web/live/stat_live/index.html.heex
+#, elixir-autogen, elixir-format
+msgid "No messages have been sent"
+msgstr "Aucun message n'a été envoyé"
+
+#: lib/claper_web/live/event_live/manage_messages_options_component.ex
+#, elixir-autogen, elixir-format
+msgid "No name given"
+msgstr "Aucun nom donné"
+
+#: lib/claper_web/templates/error/404.html.heex
+#, elixir-autogen, elixir-format
+msgid "Page not found"
+msgstr "Page introuvable"
+
+#: lib/claper_web/live/event_live/manage_presentation_options_component.ex
+#, elixir-autogen, elixir-format
+msgid "Presentation settings"
+msgstr "Paramètres de présentation"
+
+#: lib/claper_web/live/event_live/manage_slide_preview_component.ex
+#, elixir-autogen, elixir-format
+msgid "Previous slide"
+msgstr "Diapositive précédente"
+
+#: lib/claper_web/templates/user_registration/new.html.heex
+#, elixir-autogen, elixir-format
+msgid "Privacy policy"
+msgstr "Politique de confidentialité"
+
+#: lib/claper_web/live/admin_live/dashboard_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Recent events"
+msgstr "Événements récents"
+
+#: lib/claper_web/live/event_live/manage.ex
+#, elixir-autogen, elixir-format
+msgid "Reply deleted"
+msgstr "Réponse supprimée"
+
+#: lib/claper_web/live/admin_live/audit_log_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Resource type"
+msgstr "Type de ressource"
+
+#: lib/claper_web/live/event_live/manage.ex
+#, elixir-autogen, elixir-format
+msgid "Response deleted"
+msgstr "Réponse supprimée"
+
+#: lib/claper_web/live/event_live/presenter.html.heex
+#, elixir-autogen, elixir-format
+msgid "Slide %{number}"
+msgstr "Diapositive %{number}"
+
+#: lib/claper_web/templates/page/privacy.html.heex
+#, elixir-autogen, elixir-format
+msgid "Some events have live captions. Then what the presenter says is sent to Mistral to be turned into text, and the captions are kept with the event. Your phone never sends sound."
+msgstr "Certains événements ont des sous-titres en direct. Ce que dit la personne qui présente est alors envoyé à Mistral pour être transformé en texte, et les sous-titres sont conservés avec l'événement. Votre téléphone n'envoie jamais de son."
+
+#: lib/claper_web/templates/error/500.html.heex
+#, elixir-autogen, elixir-format
+msgid "Something went wrong"
+msgstr "Un problème est survenu"
+
+#: lib/claper_web/templates/error/500.html.heex
+#, elixir-autogen, elixir-format
+msgid "Something went wrong on our side."
+msgstr "Un problème est survenu de notre côté."
+
+#: lib/claper_web/live/admin_live/dashboard_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Start date"
+msgstr "Date de début"
+
+#: lib/claper_web/live/admin_live/event_live.html.heex
+#: lib/claper_web/live/admin_live/event_live/form_component.ex
+#: lib/claper_web/live/admin_live/user_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Started at"
+msgstr "Démarré le"
+
+#: lib/claper_web/live/breakout_live/control.ex
+#, elixir-autogen, elixir-format
+msgid "Starting sorts the phones connected now into groups and gives each group its material. The groups are then locked: anyone who joins later is asked to see you for a group. Phones switch to their group's screen; the big screen shows the timer."
+msgstr "Le démarrage répartit en groupes les téléphones connectés maintenant et donne à chaque groupe son matériel. Les groupes sont ensuite verrouillés : quiconque arrive plus tard est invité à venir vous voir pour un groupe. Les téléphones passent à l'écran de leur groupe ; le grand écran affiche le minuteur."
+
+#: lib/claper_web/templates/user_registration/new.html.heex
+#, elixir-autogen, elixir-format
+msgid "Terms of service"
+msgstr "Conditions d'utilisation"
+
+#: lib/claper_web/live/event_live/manage_floating_action_bar.ex
+#: lib/claper_web/live/event_live/manage_interaction_list_component.ex
+#, elixir-autogen, elixir-format
+msgid "Test what attendees know with a quiz."
+msgstr "Testez les connaissances des participants avec un quiz."
+
+#: lib/claper_web/templates/error/404.html.heex
+#, elixir-autogen, elixir-format
+msgid "The link may be old, or mistyped."
+msgstr "Le lien est peut-être ancien ou mal saisi."
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen, elixir-format
+msgid "This event has ended. Thank you for being here."
+msgstr "Cet événement est terminé. Merci d'avoir été là."
+
+#: lib/claper_web/live/admin_live/dashboard_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Total events"
+msgstr "Total des événements"
+
+#: lib/claper_web/live/admin_live/dashboard_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Total users"
+msgstr "Total des utilisateurs"
+
+#: lib/claper_web/live/admin_live/settings_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "Transcription settings"
+msgstr "Paramètres de transcription"
+
+#: lib/claper_web/live/event_live/manage_messages_options_component.ex
+#, elixir-autogen, elixir-format
+msgid "Unblock"
+msgstr "Débloquer"
+
+#: lib/claper_web/live/event_live/manage.ex
+#, elixir-autogen, elixir-format
+msgid "Unblocked. They can join again."
+msgstr "Débloqué. Cette personne peut rejoindre à nouveau."
+
+#: lib/claper_web/live/admin_live/event_live/form_component.ex
+#, elixir-autogen, elixir-format
+msgid "Update event"
+msgstr "Mettre à jour l'événement"
+
+#: lib/claper_web/live/admin_live/oidc_provider_live/form_component.ex
+#, elixir-autogen, elixir-format
+msgid "Update provider"
+msgstr "Mettre à jour le fournisseur"
+
+#: lib/claper_web/templates/user_registration/new.html.heex
+#, elixir-autogen, elixir-format
+msgid "Upload a presentation, add live interactions, and share a code with attendees."
+msgstr "Importez une présentation, ajoutez des interactions en direct et partagez un code avec les participants."
+
+#: lib/claper_web/live/admin_live/dashboard_live.html.heex
+#, elixir-autogen, elixir-format
+msgid "User growth"
+msgstr "Croissance des utilisateurs"
+
+#: lib/claper_web/live/event_live/show.ex
+#: lib/claper_web/live/event_live/take_home.ex
+#, elixir-autogen, elixir-format
+msgid "We couldn't find an event with that code. Check it and try again."
+msgstr "Nous n'avons trouvé aucun événement avec ce code. Vérifiez-le et réessayez."
+
+#: lib/claper_web/live/event_live/index.ex
+#: lib/claper_web/live/event_live/manage.ex
+#: lib/claper_web/live/event_live/presenter.ex
+#, elixir-autogen, elixir-format
+msgid "We couldn't find that event."
+msgstr "Nous n'avons pas trouvé cet événement."
+
+#: lib/claper_web/templates/error/404.html.heex
+#, elixir-autogen, elixir-format
+msgid "We couldn't find that page."
+msgstr "Nous n'avons pas trouvé cette page."
+
+#: lib/claper_web/live/stat_live/index.html.heex
+#, elixir-autogen, elixir-format
+msgid "Word clouds"
+msgstr "Nuages de mots"
+
+#: lib/claper_web/live/event_live/show.ex
+#, elixir-autogen, elixir-format
+msgid "You can no longer take part in this event."
+msgstr "Vous ne pouvez plus participer à cet événement."
+
+#: lib/claper_web/live/transcription_live/form_component.html.heex
+#, elixir-autogen, elixir-format
+msgid "Your browser asks to use the microphone when captions start, and the names of your microphones appear here after that. The choice is saved in this browser."
+msgstr "Votre navigateur demande l'accès au micro au démarrage des sous-titres ; les noms de vos micros apparaissent ensuite ici. Le choix est enregistré dans ce navigateur."
+
+#: lib/claper_web/privacy.ex
+#, elixir-autogen, elixir-format
+msgid "turns what the presenter says into live captions, while captions are on in an event"
+msgstr "transforme ce que dit la personne qui présente en sous-titres en direct, quand les sous-titres sont activés dans un événement"

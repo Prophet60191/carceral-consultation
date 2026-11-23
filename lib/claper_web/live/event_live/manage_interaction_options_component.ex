@@ -32,7 +32,7 @@ defmodule ClaperWeb.EventLive.ManageInteractionOptionsComponent do
           <path d="M20.733 20l1.3 .75" />
         </svg>
         <span class="font-bold text-sm text-base-content">
-          {gettext("Current Interaction Settings")}
+          {gettext("Current interaction settings")}
         </span>
       </div>
 

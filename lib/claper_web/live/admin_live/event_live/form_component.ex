@@ -34,7 +34,7 @@ defmodule ClaperWeb.AdminLive.EventLive.FormComponent do
             required={true}
             width_class="sm:col-span-3"
             field_class="uppercase"
-            description={gettext("A unique code for participants to join this event")}
+            description={gettext("A unique code attendees use to join this event")}
           />
 
           <.live_component
@@ -43,7 +43,7 @@ defmodule ClaperWeb.AdminLive.EventLive.FormComponent do
             form={@form}
             field={:started_at}
             type="datetime"
-            label={gettext("Started At")}
+            label={gettext("Started at")}
             required={true}
             width_class="sm:col-span-3"
           />
@@ -54,7 +54,7 @@ defmodule ClaperWeb.AdminLive.EventLive.FormComponent do
             form={@form}
             field={:expired_at}
             type="datetime"
-            label={gettext("Expired At")}
+            label={gettext("Expired at")}
             required={false}
             width_class="sm:col-span-3"
             description={gettext("When this event expires (optional)")}
@@ -66,7 +66,7 @@ defmodule ClaperWeb.AdminLive.EventLive.FormComponent do
             id="event-user-id"
             form={@form}
             field={:user_id}
-            label={gettext("Assigned User")}
+            label={gettext("Assigned user")}
             options={@user_options}
             placeholder={gettext("Search for a user...")}
             required={true}
@@ -81,7 +81,7 @@ defmodule ClaperWeb.AdminLive.EventLive.FormComponent do
               {gettext("Cancel")}
             </button>
             <button type="submit" phx-disable-with={gettext("Saving...")} class="btn btn-primary">
-              {if @action == :new, do: gettext("Create Event"), else: gettext("Update Event")}
+              {if @action == :new, do: gettext("Create event"), else: gettext("Update event")}
             </button>
           </div>
         </div>

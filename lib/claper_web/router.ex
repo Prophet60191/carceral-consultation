@@ -126,7 +126,7 @@ defmodule ClaperWeb.Router do
   end
 
   live_session :presenter,
-    on_mount: [ClaperWeb.UserLiveAuth, ClaperWeb.TwoFactorHook],
+    on_mount: [ClaperWeb.UserLiveAuth, ClaperWeb.TwoFactorHook, ClaperWeb.AuditContext],
     session: {ClaperWeb.ClientIp, :live_session, []} do
     scope "/", ClaperWeb do
       pipe_through([:browser, :require_authenticated_user])

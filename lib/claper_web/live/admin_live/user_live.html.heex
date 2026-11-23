@@ -171,13 +171,13 @@
           <.detail_row label={gettext("Open sessions")}>
             <span id="open-sessions">{@open_sessions}</span>
           </.detail_row>
-          <.detail_row label={gettext("Created At")}>
+          <.detail_row label={gettext("Created at")}>
             {format_admin_timestamp(@user.inserted_at)}
           </.detail_row>
-          <.detail_row label={gettext("Last Updated")}>
+          <.detail_row label={gettext("Last updated")}>
             {format_admin_timestamp(@user.updated_at)}
           </.detail_row>
-          <.detail_row label={gettext("Confirmed At")} show={!is_nil(@user.confirmed_at)}>
+          <.detail_row label={gettext("Confirmed at")} show={!is_nil(@user.confirmed_at)}>
             {format_admin_timestamp(@user.confirmed_at)}
           </.detail_row>
         </.detail_card>
@@ -304,15 +304,15 @@
           <:col :let={event} label={gettext("Code")} field={:code}>
             <ClaperWeb.Component.Badge.event_code code={event.code} />
           </:col>
-          <:col :let={event} label={gettext("Started At")} field={:started_at}>
+          <:col :let={event} label={gettext("Started at")} field={:started_at}>
             {format_admin_timestamp(event.started_at)}
           </:col>
-          <:col :let={event} label={gettext("Expired At")} field={:expired_at}>
+          <:col :let={event} label={gettext("Expired at")} field={:expired_at}>
             {if event.expired_at,
               do: format_admin_timestamp(event.expired_at),
               else: gettext("Not expired")}
           </:col>
-          <:col :let={event} label={gettext("Audience Peak")} field={:audience_peak}>
+          <:col :let={event} label={gettext("Most attendees at once")} field={:audience_peak}>
             <div class="badge badge-outline">{event.audience_peak || 0}</div>
           </:col>
         </Flop.Phoenix.table>

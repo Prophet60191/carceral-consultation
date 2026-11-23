@@ -99,7 +99,7 @@
     <.detail_row label={gettext("Timestamp")}>
       {format_admin_timestamp(@log.inserted_at)}
     </.detail_row>
-    <.detail_row label={gettext("Resource Type")} show={!is_nil(@log.resource_type)}>
+    <.detail_row label={gettext("Resource type")} show={!is_nil(@log.resource_type)}>
       {@log.resource_type}
     </.detail_row>
     <.detail_row label={gettext("Resource ID")} show={!is_nil(@log.resource_id)}>

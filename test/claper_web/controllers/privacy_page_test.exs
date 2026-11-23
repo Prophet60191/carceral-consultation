@@ -60,4 +60,21 @@ defmodule ClaperWeb.PrivacyPageTest do
     Application.put_env(:claper, :privacy_url, "https://northside.example/privacy")
     assert ClaperWeb.Privacy.url() == "https://northside.example/privacy"
   end
+
+  test "live captions: Mistral is named only when an administrator has switched them on", %{
+    conn: conn
+  } do
+    Claper.Settings.set("transcription_enabled", "false")
+    html = page(conn)
+    refute html =~ "Mistral"
+
+    Claper.Settings.set("transcription_enabled", "true")
+    html = page(conn)
+    assert html =~ "Mistral"
+    assert html =~ "Your phone never sends sound."
+  end
+
+  test "tells attendees what is noted about unusual activity", %{conn: conn} do
+    assert page(conn) =~ "notes your internet address and a scrambled form of your random code"
+  end
 end

@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {csrf_meta_tag()}
     <.live_title suffix={" · " <> brand_name() <> " " <> gettext("Admin")}>
-      {assigns[:page_title] || gettext("Admin Dashboard")}
+      {assigns[:page_title] || gettext("Admin dashboard")}
     </.live_title>
     <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
     <link phx-track-static rel="stylesheet" href={~p"/assets/admin.css"} />

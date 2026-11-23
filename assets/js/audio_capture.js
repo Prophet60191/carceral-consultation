@@ -19,6 +19,8 @@ export class AudioCapture {
       this.stream = await navigator.mediaDevices.getUserMedia({
         audio: audioConstraints,
       });
+      // The captions form can now name the microphones (Hooks.MicSelector)
+      window.dispatchEvent(new Event("cc:microphone-allowed"));
 
       this.socket = new Socket("/audio", {
         params: { token: this.audioToken },
@@ -44,11 +46,10 @@ export class AudioCapture {
     this.audioContext = new AudioContext({ sampleRate: 48000 });
     const source = this.audioContext.createMediaStreamSource(this.stream);
 
-    await this.audioContext.audioWorklet.addModule("/worklets/pcm-processor.js");
-    this.workletNode = new AudioWorkletNode(
-      this.audioContext,
-      "pcm-processor",
+    await this.audioContext.audioWorklet.addModule(
+      "/worklets/pcm-processor.js",
     );
+    this.workletNode = new AudioWorkletNode(this.audioContext, "pcm-processor");
 
     this.workletNode.port.onmessage = (event) => {
       if (this.channel) {

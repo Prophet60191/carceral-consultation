@@ -27,7 +27,7 @@ defmodule ClaperWeb.EventLive.SettingsPanelsTest do
         {title, labels}
       end)
 
-    assert panels["Message Settings"] == [
+    assert panels["Message settings"] == [
              "Allow messages",
              "Allow anonymous messages",
              "Allow reactions",
@@ -35,7 +35,7 @@ defmodule ClaperWeb.EventLive.SettingsPanelsTest do
              "Show only pinned messages"
            ]
 
-    assert panels["Presentation Settings"] == ["Show join instructions", "Show attendee count"]
+    assert panels["Presentation settings"] == ["Show join instructions", "Show attendee count"]
     refute Map.has_key?(panels, "Attendee Settings")
   end
 

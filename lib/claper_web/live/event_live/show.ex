@@ -46,11 +46,7 @@ defmodule ClaperWeb.EventLive.Show do
 
     cond do
       event ->
-        init(
-          socket,
-          event,
-          check_if_banned(event.presentation_file.presentation_state.banned, socket)
-        )
+        init(socket, event, Claper.Blocks.blocked?(event, room_person(socket)))
 
       # The event has ended: its take-home page, if it has one
       (ended = Claper.Materials.ended_event_with_code(code)) &&
@@ -60,27 +56,26 @@ defmodule ClaperWeb.EventLive.Show do
       true ->
         {:ok,
          socket
-         |> put_flash(:error, gettext("Event doesn't exist"))
+         |> put_flash(
+           :error,
+           gettext("We couldn't find an event with that code. Check it and try again.")
+         )
          |> redirect(to: "/")}
     end
   end
 
-  defp check_if_banned(banned, %{assigns: %{current_user: current_user} = _assigns} = _socket)
-       when is_map(current_user) do
-    Enum.member?(banned, "#{current_user.id}")
-  end
+  # Who the room knows this phone as (Claper.Blocks)
+  defp room_person(%{assigns: %{current_user: %{id: id}}}), do: {:user, id}
 
-  defp check_if_banned(
-         banned,
-         %{assigns: %{attendee_identifier: attendee_identifier} = _assigns} = _socket
-       ) do
-    Enum.member?(banned, attendee_identifier)
-  end
+  defp room_person(%{assigns: %{attendee_identifier: identifier}}) when is_binary(identifier),
+    do: {:attendee, identifier}
+
+  defp room_person(_socket), do: nil
 
   defp init(socket, _event, true) do
     {:ok,
      socket
-     |> put_flash(:error, gettext("You have been banned from this event"))
+     |> put_flash(:error, gettext("You can no longer take part in this event."))
      |> redirect(to: "/")}
   end
 
@@ -309,7 +304,7 @@ defmodule ClaperWeb.EventLive.Show do
     else
       {:noreply,
        socket
-       |> put_flash(:error, gettext("This event has been terminated"))
+       |> put_flash(:error, gettext("This event has ended. Thank you for being here."))
        |> push_navigate(to: ~p"/")}
     end
   end
@@ -323,7 +318,7 @@ defmodule ClaperWeb.EventLive.Show do
     if user_id == current_user.id do
       {:noreply,
        socket
-       |> put_flash(:error, gettext("You have been banned from this event"))
+       |> put_flash(:error, gettext("You can no longer take part in this event."))
        |> push_navigate(to: ~p"/")}
     else
       {:noreply, socket}
@@ -338,7 +333,7 @@ defmodule ClaperWeb.EventLive.Show do
     if attendee_identifier == current_attendee_identifier do
       {:noreply,
        socket
-       |> put_flash(:error, gettext("You have been banned from this event"))
+       |> put_flash(:error, gettext("You can no longer take part in this event."))
        |> push_navigate(to: ~p"/")}
     else
       {:noreply, socket}

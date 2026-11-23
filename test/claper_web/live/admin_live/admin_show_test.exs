@@ -55,7 +55,7 @@ defmodule ClaperWeb.AdminLive.AdminShowTest do
       # Preserved semantics: action badge, resource fields, metadata
       assert html =~ "badge"
       assert html =~ "user.login"
-      assert html =~ "Resource Type"
+      assert html =~ "Resource type"
       assert html =~ "user"
       assert html =~ "4242"
       assert html =~ "ip_address"
@@ -67,7 +67,7 @@ defmodule ClaperWeb.AdminLive.AdminShowTest do
 
       {:ok, _view, html} = live(conn, ~p"/admin/audit_logs/#{log.id}")
 
-      refute html =~ "Resource Type"
+      refute html =~ "Resource type"
       refute html =~ "Resource ID"
       # Empty metadata renders as the shared placeholder.
       assert html =~ "—"
@@ -87,7 +87,7 @@ defmodule ClaperWeb.AdminLive.AdminShowTest do
       assert has_element?(view, "dl.card dt", "Last name")
       assert has_element?(view, "dl.card dt", "Email")
       assert has_element?(view, "dl.card dt", "Status")
-      assert has_element?(view, "dl.card dt", "Confirmed At")
+      assert has_element?(view, "dl.card dt", "Confirmed at")
 
       assert html =~ user.email
       assert html =~ user.first_name
@@ -103,7 +103,7 @@ defmodule ClaperWeb.AdminLive.AdminShowTest do
 
       assert html =~ "badge badge-warning"
       assert html =~ "Unconfirmed"
-      refute html =~ "Confirmed At"
+      refute html =~ "Confirmed at"
     end
 
     test "renders the audit log section scoped to the user with row links", %{conn: conn} do
@@ -274,8 +274,8 @@ defmodule ClaperWeb.AdminLive.AdminShowTest do
 
       assert has_element?(view, "dl.card.card-body")
       assert has_element?(view, "dl.card dt", "Owner")
-      assert has_element?(view, "dl.card dt", "Started At")
-      assert has_element?(view, "dl.card dt", "Expired At")
+      assert has_element?(view, "dl.card dt", "Started at")
+      assert has_element?(view, "dl.card dt", "Expired at")
 
       assert html =~ "Admin Show Event"
       assert html =~ owner.email

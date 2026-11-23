@@ -445,7 +445,7 @@
             <%= for account <- @oidc_accounts do %>
               <div class="flex items-center justify-between py-3 px-4 bg-base-200 rounded-xl">
                 <div class="flex items-center gap-3">
-                  <img src="/images/icons/openid.png" class="w-5" />
+                  <img src="/images/icons/openid.png" alt="" class="w-5" />
                   <div>
                     <p class="text-sm font-medium text-base-content">{account.provider}</p>
                     <p
@@ -485,7 +485,7 @@
             <%= for account <- @lti_accounts do %>
               <div class="flex items-center justify-between py-3 px-4 bg-base-200 rounded-xl">
                 <div class="flex items-center gap-3">
-                  <img src="/images/icons/lms.png" class="w-8" />
+                  <img src="/images/icons/lms.png" alt="" class="w-8" />
                   <div>
                     <p class="text-sm font-medium text-base-content">LMS</p>
                     <p class="text-xs text-muted">{account.registration.issuer}</p>

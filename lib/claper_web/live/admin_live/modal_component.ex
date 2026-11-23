@@ -66,7 +66,7 @@ defmodule ClaperWeb.AdminLive.ModalComponent do
         </div>
       </div>
       <div class="modal-backdrop" phx-click="hide" phx-target={@myself}>
-        <button class="pressable">close</button>
+        <button class="pressable" tabindex="-1" aria-hidden="true">close</button>
       </div>
     </div>
     """

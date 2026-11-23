@@ -177,7 +177,7 @@ defmodule ClaperWeb.BreakoutLive.Control do
           <p class="text-lg text-base-content">{preview_text(@connected, @preview)}</p>
           <p class="text-sm text-muted">
             {gettext(
-              "Starting sorts the phones connected now into groups and gives each group its case. The groups are then locked: anyone who joins later is asked to see you for a group. Phones switch to their group's screen; the big screen shows the timer."
+              "Starting sorts the phones connected now into groups and gives each group its material. The groups are then locked: anyone who joins later is asked to see you for a group. Phones switch to their group's screen; the big screen shows the timer."
             )}
           </p>
           <p :if={@notice} role="alert" class="text-sm text-warning">{@notice}</p>

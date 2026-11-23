@@ -87,6 +87,7 @@ defmodule ClaperWeb.EventLive.ManageSlidePreviewComponent do
         <div class="preview-prev flex-shrink-0">
           <button
             :if={@current_position > 0}
+            aria-label={gettext("Previous slide")}
             phx-click="current-page"
             phx-value-page={@current_position - 1}
             class="btn btn-secondary btn-circle"
@@ -136,6 +137,7 @@ defmodule ClaperWeb.EventLive.ManageSlidePreviewComponent do
         <div class="preview-next flex-shrink-0">
           <button
             :if={@current_position < @total_slides - 1}
+            aria-label={gettext("Next slide")}
             phx-click="current-page"
             phx-value-page={@current_position + 1}
             class="btn btn-secondary btn-circle"

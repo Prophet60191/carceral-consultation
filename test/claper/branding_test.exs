@@ -32,7 +32,7 @@ defmodule Claper.BrandingTest do
       assert Branding.monogram(brand) == "YO"
       assert Branding.icon_src(brand) == "/images/default-icon.png"
       assert Branding.source_url(brand) == Branding.default_source_url()
-      assert Branding.description(brand) =~ "joins from their phones"
+      assert Branding.description(brand) =~ "join from their phones"
       assert brand.logo_src == nil and brand.photo_src == nil
     end
   end

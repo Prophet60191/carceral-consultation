@@ -43,7 +43,7 @@ defmodule ClaperWeb.EventLive.PostComponent do
           {@author_name}
         </span>
         <span :if={@host_message} class="badge badge-warning">
-          ★ {gettext("Host")}
+          ★ {gettext("Facilitator")}
         </span>
         <span :if={pinned?(@post)} class="badge badge-secondary">
           <svg
@@ -351,7 +351,7 @@ defmodule ClaperWeb.EventLive.PostComponent do
   defp author_name(_post), do: gettext("Anonymous")
 
   @doc "Who wrote a reply, as phones and the big screen show it."
-  def reply_author_name(%{author_role: :host}), do: gettext("Host")
+  def reply_author_name(%{author_role: :host}), do: gettext("Facilitator")
 
   def reply_author_name(%{author_name: name}) when is_binary(name) and name != "", do: name
 

@@ -194,7 +194,7 @@ defmodule Claper.Branding do
   def description(%Brand{description: d}) when is_binary(d) and d != "", do: d
 
   def description(%Brand{}),
-    do: gettext("Live presentations and workshops: your audience joins from their phones.")
+    do: gettext("Live presentations and workshops: attendees join from their phones.")
 
   @doc "The browser tab icon."
   def icon_src(%Brand{icon_src: src}) when is_binary(src), do: src

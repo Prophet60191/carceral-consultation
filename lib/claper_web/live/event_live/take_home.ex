@@ -38,7 +38,10 @@ defmodule ClaperWeb.EventLive.TakeHome do
       true ->
         {:ok,
          socket
-         |> put_flash(:error, gettext("Event doesn't exist"))
+         |> put_flash(
+           :error,
+           gettext("We couldn't find an event with that code. Check it and try again.")
+         )
          |> redirect(to: "/")}
     end
   end

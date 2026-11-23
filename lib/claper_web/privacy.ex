@@ -7,7 +7,8 @@ defmodule ClaperWeb.Privacy do
     organization has its own policy, otherwise the built-in `/privacy`.
   - `services/0`: the outside services that handle people's information,
     read from the server's settings (mail transport, the proxy header,
-    presentation storage, single sign-on).
+    presentation storage, single sign-on, live captions).
+  - `captions?/0`: whether live captions can be turned on in this copy.
   - `retention_days/0`: from `RECORD_RETENTION_DAYS` (`Claper.Retention`).
   """
   use Gettext, backend: ClaperWeb.Gettext
@@ -25,8 +26,20 @@ defmodule ClaperWeb.Privacy do
 
   @doc "`{name, what it does}` for each outside service this copy uses."
   def services do
-    [proxy(), mail(), storage(), sign_on()]
+    [proxy(), mail(), storage(), sign_on(), captions()]
     |> Enum.reject(&is_nil/1)
+  end
+
+  @doc "Whether an administrator has switched live captions on for this copy."
+  def captions?, do: Claper.Settings.transcription_globally_enabled?()
+
+  defp captions do
+    if captions?(),
+      do:
+        {"Mistral",
+         gettext(
+           "turns what the presenter says into live captions, while captions are on in an event"
+         )}
   end
 
   defp proxy do

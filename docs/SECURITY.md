@@ -287,6 +287,16 @@ and from which address (and, for page requests, which browser).
   - `admin.lti_platform_approved`, `admin.lti_platform_revoked`
   - `admin.event_created`, `admin.event_updated`, `admin.event_deleted`,
     `admin.transcription_deleted`
+- **Event owners' and staff actions** (2026-11-22), on the event, with its
+  name and code kept so entries still read after a deletion:
+  - `event.ended`, `event.deleted`: the owner ending or deleting the event
+    from My events
+  - `event.attendee_blocked`, `event.attendee_unblocked`, with the name the
+    person used (docs/BLOCKING.md)
+  - `event.message_deleted`, `event.reply_deleted`,
+    `event.form_response_deleted`, with the author's name. **Never what
+    they wrote**: it was deleted on purpose, and a copy in the log would
+    undo that.
 
 Live pages get the visitor's address from the page request
 (`ClaperWeb.AuditContext`), since their own connection only shows the proxy.

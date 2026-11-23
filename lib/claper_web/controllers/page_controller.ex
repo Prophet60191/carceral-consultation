@@ -16,7 +16,8 @@ defmodule ClaperWeb.PageController do
       name: Claper.Branding.name(brand),
       email: Claper.Branding.privacy_email(brand),
       retention_days: ClaperWeb.Privacy.retention_days(),
-      services: ClaperWeb.Privacy.services()
+      services: ClaperWeb.Privacy.services(),
+      captions: ClaperWeb.Privacy.captions?()
     )
   end
 

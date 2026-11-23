@@ -32,7 +32,7 @@ defmodule ClaperWeb.EventLive.ManagePresentationOptionsComponent do
           <path d="M15.97 17.25l1.3 .75" />
           <path d="M20.733 20l1.3 .75" />
         </svg>
-        <span class="font-bold text-sm text-base-content">{gettext("Presentation Settings")}</span>
+        <span class="font-bold text-sm text-base-content">{gettext("Presentation settings")}</span>
       </div>
 
       <div class="space-y-2 px-1">

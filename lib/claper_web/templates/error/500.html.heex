@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {csrf_meta_tag()}
-    <title>Something went wrong</title>
+    <title>{gettext("Something went wrong")}</title>
     <link rel="icon" type="image/png" href="/images/default-icon.png" />
     <link phx-track-static rel="stylesheet" href="/assets/app.css" />
     <link phx-track-static rel="stylesheet" href="/assets/custom.css" />
@@ -24,18 +24,23 @@
                 <div class="max-w-xl w-full space-y-4 mx-auto">
                   <div class="text-center">
                     <h2 class="mt-6 font-bold text-base-content">
-                      <a href="/">
+                      <a href="/" aria-label={gettext("Go to the home page")}>
                         <ClaperWeb.Icons.warning class="inline h-24 w-24 text-warning" />
                       </a>
                     </h2>
                     <p class="mt-6  text-xl md:text-3xl font-bold text-base-content">
-                      {gettext("The site is under maintenance, we'll be back very soon!")}
+                      {gettext("Something went wrong on our side.")}
+                    </p>
+                    <p class="mt-3 text-base text-muted">
+                      {gettext(
+                        "It wasn't anything you did. Try again in a moment, or go back to the home page."
+                      )}
                     </p>
 
                     <div class="mt-10">
                       <p class="mt-5">
                         <a href="/" class="text-sm text-base-content underline">
-                          {gettext("Return to home")}
+                          {gettext("Go to the home page")}
                         </a>
                       </p>
                     </div>

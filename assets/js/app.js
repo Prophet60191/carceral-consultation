@@ -38,22 +38,13 @@ import "./admin-charts.js";
 const supportedLocales = (() => {
   try {
     return JSON.parse(
-      document.querySelector('meta[name="supported-locales"]')?.content || "null",
+      document.querySelector('meta[name="supported-locales"]')?.content ||
+        "null",
     );
   } catch (e) {
     return null;
   }
-})() || [
-  "en",
-  "fr",
-  "de",
-  "es",
-  "nl",
-  "it",
-  "hu",
-  "lv",
-  "ja",
-];
+})() || ["en", "fr", "de", "es", "nl", "it", "hu", "lv", "ja"];
 
 var locale =
   document.querySelector("html").getAttribute("lang") ||
@@ -89,10 +80,14 @@ Hooks.LocalDate = {
     this.formatDate();
   },
   formatDate() {
-    const value = moment.utc(this.el.dataset.utc).local().format(this.el.dataset.format);
-    this.el.textContent = this.el.dataset.capitalize === "true"
-      ? value.charAt(0).toUpperCase() + value.slice(1)
-      : value;
+    const value = moment
+      .utc(this.el.dataset.utc)
+      .local()
+      .format(this.el.dataset.format);
+    this.el.textContent =
+      this.el.dataset.capitalize === "true"
+        ? value.charAt(0).toUpperCase() + value.slice(1)
+        : value;
   },
 };
 
@@ -241,7 +236,8 @@ Hooks.RoomFeed = {
     // Re-sorted (questions by date / by likes): to the newest, or the top
     if (this.follows() !== this.following) {
       this.following = this.follows();
-      if (this.following) requestAnimationFrame(() => this.scrollToBottom(true));
+      if (this.following)
+        requestAnimationFrame(() => this.scrollToBottom(true));
       else this.el.scrollTo({ top: 0 });
       return;
     }
@@ -398,11 +394,11 @@ Hooks.SearchableSelect = {
       if (payload.id === this.el.id) {
         this.el.value = payload.value;
         // Trigger a change event to update the form
-        const event = new Event('input', { bubbles: true });
+        const event = new Event("input", { bubbles: true });
         this.el.dispatchEvent(event);
       }
     });
-  }
+  },
 };
 
 Hooks.PostForm = {
@@ -492,7 +488,8 @@ Hooks.UpdateAttendees = {
       const label = labelId ? document.getElementById(labelId) : null;
 
       if (label) {
-        label.textContent = count === 1 ? this.el.dataset.singular : this.el.dataset.plural;
+        label.textContent =
+          count === 1 ? this.el.dataset.singular : this.el.dataset.plural;
       }
     });
   },
@@ -517,7 +514,8 @@ Hooks.Manager = {
 };
 const INTERACTION_DRAG_TYPE = "application/x-claper-interaction";
 const isInteractionDrag = (e) =>
-  e.dataTransfer && Array.from(e.dataTransfer.types).includes(INTERACTION_DRAG_TYPE);
+  e.dataTransfer &&
+  Array.from(e.dataTransfer.types).includes(INTERACTION_DRAG_TYPE);
 
 Hooks.SlideSortable = {
   mounted() {
@@ -555,7 +553,11 @@ Hooks.SlideSortable = {
         const data = JSON.parse(e.dataTransfer.getData(INTERACTION_DRAG_TYPE));
         const to = parseInt(item.dataset.index);
         if (to !== data.position) {
-          this.pushEvent("move-interaction", { id: data.id, type: data.type, to: to });
+          this.pushEvent("move-interaction", {
+            id: data.id,
+            type: data.type,
+            to: to,
+          });
         }
       }
       this.reset();
@@ -610,7 +612,11 @@ Hooks.InteractionDrag = {
       ghost.style.left = "-1000px";
       ghost.style.pointerEvents = "none";
       document.body.appendChild(ghost);
-      e.dataTransfer.setDragImage(ghost, e.clientX - rect.left, e.clientY - rect.top);
+      e.dataTransfer.setDragImage(
+        ghost,
+        e.clientX - rect.left,
+        e.clientY - rect.top,
+      );
       setTimeout(() => ghost.remove(), 0);
       setTimeout(() => item.classList.add("opacity-40"), 0);
     });
@@ -650,8 +656,10 @@ Hooks.OpenPresenter = {
 // e.g. iPhone) and "hide the slide" are kept as classes on <html>: LiveView
 // redraws #focus-slot whenever a message or reaction arrives, and would undo
 // anything set on it (2026-11-15, Jose's phone: the slide snapped back).
-const htmlClass = (name, on) => document.documentElement.classList.toggle(name, on);
-const hasHtmlClass = (name) => document.documentElement.classList.contains(name);
+const htmlClass = (name, on) =>
+  document.documentElement.classList.toggle(name, on);
+const hasHtmlClass = (name) =>
+  document.documentElement.classList.contains(name);
 
 Hooks.AttendeeFocus = {
   mounted() {
@@ -707,7 +715,6 @@ Hooks.AttendeeFocus = {
     });
   },
 };
-
 
 Hooks.AttendeeCaptions = {
   mounted() {
@@ -844,7 +851,9 @@ Hooks.GlobalReacts = {
       if (this.queue.length > 30) this.queue.shift();
       this.scheduleDrain(0);
     });
-    this.resetGlobalReactRef = this.handleEvent("reset-global-react", () => this.reset());
+    this.resetGlobalReactRef = this.handleEvent("reset-global-react", () =>
+      this.reset(),
+    );
   },
 
   destroyed() {
@@ -909,7 +918,9 @@ Hooks.GlobalReacts = {
     if (!svgElement) return;
 
     const animationClass =
-      this.sequence++ % 2 === 0 ? "react-animation--short" : "react-animation--long";
+      this.sequence++ % 2 === 0
+        ? "react-animation--short"
+        : "react-animation--long";
 
     svgElement.classList.add(
       "react-animation",
@@ -985,10 +996,15 @@ Hooks.ClickFeedback = {
 // dark theme, button text on the white button color; light theme, page text
 // on the white card color (the light theme's button color is near-black).
 function qrColors() {
-  const light = (document.documentElement.getAttribute("data-theme") || "").includes("light");
+  const light = (
+    document.documentElement.getAttribute("data-theme") || ""
+  ).includes("light");
   return light
     ? { dots: themeColor("base-content"), background: themeColor("base-200") }
-    : { dots: themeColor("primary-content"), background: themeColor("primary") };
+    : {
+        dots: themeColor("primary-content"),
+        background: themeColor("primary"),
+      };
 }
 
 Hooks.QRCode = {
@@ -1010,7 +1026,10 @@ Hooks.QRCode = {
       ? Math.max(
           120,
           Math.floor(
-            Math.min(this.el.getBoundingClientRect().width, this.el.getBoundingClientRect().height),
+            Math.min(
+              this.el.getBoundingClientRect().width,
+              this.el.getBoundingClientRect().height,
+            ),
           ),
         )
       : parseInt(this.el.dataset.size || "240", 10);
@@ -1137,44 +1156,44 @@ Hooks.Dropdown = {
 Hooks.AdminChart = {
   mounted() {
     const chartType = this.el.dataset.chartType;
-    const canvasId = this.el.querySelector('canvas').id;
+    const canvasId = this.el.querySelector("canvas").id;
     const data = JSON.parse(this.el.dataset.chartData);
-    
-    if (chartType === 'users') {
+
+    if (chartType === "users") {
       window.AdminCharts.createUsersChart(canvasId, data);
-    } else if (chartType === 'events') {
+    } else if (chartType === "events") {
       window.AdminCharts.createEventsChart(canvasId, data);
     }
-    
+
     this.handleEvent("update_chart", (newData) => {
       window.AdminCharts.updateChart(canvasId, newData);
     });
   },
-  
+
   updated() {
     const chartType = this.el.dataset.chartType;
-    const canvasId = this.el.querySelector('canvas').id;
+    const canvasId = this.el.querySelector("canvas").id;
     const data = JSON.parse(this.el.dataset.chartData);
-    
-    if (chartType === 'users') {
+
+    if (chartType === "users") {
       window.AdminCharts.createUsersChart(canvasId, data);
-    } else if (chartType === 'events') {
+    } else if (chartType === "events") {
       window.AdminCharts.createEventsChart(canvasId, data);
     }
   },
-  
+
   destroyed() {
-    const canvasId = this.el.querySelector('canvas').id;
+    const canvasId = this.el.querySelector("canvas").id;
     window.AdminCharts.destroyChart(canvasId);
-  }
+  },
 };
 
 Hooks.CSVDownloader = {
   mounted() {
     this.handleEvent("download_csv", ({ filename, content }) => {
-      const blob = new Blob([content], { type: 'text/csv' });
+      const blob = new Blob([content], { type: "text/csv" });
       const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
       a.download = filename;
       document.body.appendChild(a);
@@ -1182,7 +1201,7 @@ Hooks.CSVDownloader = {
       document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
     });
-  }
+  },
 };
 
 Hooks.TranscriptionCapture = {
@@ -1215,45 +1234,60 @@ Hooks.TranscriptionCapture = {
   },
 };
 
+// The captions form's microphone list. It never asks for the microphone
+// itself (Apple principles review, 2026-11-22): the browser asks once, when
+// captions are switched on (AudioCapture). Until then the list offers the
+// default microphone, plus the others by name when the browser already
+// allows the microphone. Once captions start, the names fill in.
 Hooks.MicSelector = {
   mounted() {
     if (!navigator.mediaDevices) {
       console.warn("MicSelector: mediaDevices unavailable (requires HTTPS)");
       return;
     }
+    this.key = `mic-${this.el.dataset.eventUuid}`;
+    this.onChange = () => {
+      try {
+        localStorage.setItem(this.key, this.el.value);
+      } catch (_e) {}
+    };
+    this.refresh = () => this.populateDevices();
+    this.el.addEventListener("change", this.onChange);
+    navigator.mediaDevices.addEventListener("devicechange", this.refresh);
+    window.addEventListener("cc:microphone-allowed", this.refresh);
     this.populateDevices();
-    navigator.mediaDevices.addEventListener("devicechange", () =>
-      this.populateDevices(),
-    );
+  },
+  destroyed() {
+    if (!navigator.mediaDevices) return;
+    navigator.mediaDevices.removeEventListener("devicechange", this.refresh);
+    window.removeEventListener("cc:microphone-allowed", this.refresh);
   },
   async populateDevices() {
+    let devices = [];
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      stream.getTracks().forEach((track) => track.stop());
-    } catch (e) {
-      // Permission denied - populate with what we can
-    }
-    const devices = await navigator.mediaDevices.enumerateDevices();
-    const audioInputs = devices.filter((d) => d.kind === "audioinput");
+      devices = await navigator.mediaDevices.enumerateDevices();
+    } catch (_e) {}
+    // Without permission, browsers list no ids or names
+    const named = devices.filter(
+      (d) => d.kind === "audioinput" && d.deviceId && d.deviceId !== "default",
+    );
     const select = this.el;
     select.innerHTML = "";
-    audioInputs.forEach((device) => {
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = select.dataset.defaultLabel;
+    select.appendChild(first);
+    named.forEach((device, i) => {
       const opt = document.createElement("option");
       opt.value = device.deviceId;
-      opt.textContent =
-        device.label || `Microphone ${device.deviceId.slice(0, 8)}`;
+      opt.textContent = device.label || `${select.dataset.otherLabel} ${i + 1}`;
       select.appendChild(opt);
     });
-    const saved = localStorage.getItem(
-      `mic-${this.el.dataset.eventUuid}`,
-    );
-    if (saved) select.value = saved;
-    select.addEventListener("change", () => {
-      localStorage.setItem(
-        `mic-${this.el.dataset.eventUuid}`,
-        select.value,
-      );
-    });
+    let saved = null;
+    try {
+      saved = localStorage.getItem(this.key);
+    } catch (_e) {}
+    if (saved && named.some((d) => d.deviceId === saved)) select.value = saved;
   },
 };
 
@@ -1281,7 +1315,10 @@ let liveSocket = new LiveSocket("/live", Socket, {
 
 // Show progress bar on live navigation and form submits
 let topBarScheduled = undefined;
-topbar.config({ barColors: { 0: themeColor("primary") }, shadowColor: themeColor("scrim", 0.3) });
+topbar.config({
+  barColors: { 0: themeColor("primary") },
+  shadowColor: themeColor("scrim", 0.3),
+});
 window.addEventListener("phx:page-loading-start", (info) => {
   if (!topBarScheduled) {
     topBarScheduled = setTimeout(() => topbar.show(), 500);

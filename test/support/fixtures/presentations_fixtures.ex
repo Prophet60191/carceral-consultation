@@ -38,7 +38,6 @@ defmodule Claper.PresentationsFixtures do
       |> Enum.into(%{
         presentation_file_id: assoc.presentation_file.id,
         position: 0,
-        banned: [],
         chat_visible: false,
         poll_visible: false,
         join_screen_visible: false,

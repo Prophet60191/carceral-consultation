@@ -13,7 +13,7 @@
   <!-- Stats Cards -->
   <div class="card stats w-full stats-horizontal mb-8 p-0">
     <div class="stat">
-      <div class="stat-title">{gettext("Total Users")}</div>
+      <div class="stat-title">{gettext("Total users")}</div>
       <div class="stat-value">{@stats.total_users}</div>
       <div class="stat-desc">
         <span class={
@@ -35,7 +35,7 @@
     </div>
 
     <div class="stat">
-      <div class="stat-title">{gettext("Total Events")}</div>
+      <div class="stat-title">{gettext("Total events")}</div>
       <div class="stat-value">{@stats.total_events}</div>
       <div class="stat-desc">
         <span class={
@@ -57,7 +57,7 @@
     </div>
 
     <div class="stat">
-      <div class="stat-title">{gettext("Active Events")}</div>
+      <div class="stat-title">{gettext("Active events")}</div>
       <div class="stat-value">{@stats.active_events}</div>
       <div class="stat-desc">{gettext("Currently running")}</div>
     </div>
@@ -67,7 +67,7 @@
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
     <div class="card">
       <div class="card-body">
-        <h2 class="card-title">{gettext("User Growth")}</h2>
+        <h2 class="card-title">{gettext("User growth")}</h2>
         <p class="text-sm text-muted">{gettext("Last 30 days")}</p>
         <div class="h-72 relative mt-4">
           <canvas
@@ -83,7 +83,7 @@
 
     <div class="card">
       <div class="card-body">
-        <h2 class="card-title">{gettext("Event Creation")}</h2>
+        <h2 class="card-title">{gettext("Event creation")}</h2>
         <p class="text-sm text-muted">{gettext("Last 30 days")}</p>
         <div class="h-72 relative mt-4">
           <canvas
@@ -103,7 +103,7 @@
     <div class="card">
       <div class="card-body">
         <div class="mb-2 flex items-center justify-between gap-3">
-          <h2 class="card-title">{gettext("Recent Events")}</h2>
+          <h2 class="card-title">{gettext("Recent events")}</h2>
           <.link navigate={~p"/admin/events"} class="btn btn-outline btn-sm">
             {gettext("View all events")}
           </.link>
@@ -116,8 +116,8 @@
                 <th>{gettext("Name")}</th>
                 <th>{gettext("Code")}</th>
                 <th>{gettext("Owner")}</th>
-                <th>{gettext("Start Date")}</th>
-                <th>{gettext("Audience Peak")}</th>
+                <th>{gettext("Start date")}</th>
+                <th>{gettext("Most attendees at once")}</th>
                 <th>{gettext("Status")}</th>
                 <th></th>
               </tr>
@@ -158,6 +158,7 @@
                   <td>
                     <div class="flex gap-2">
                       <.link
+                        aria-label={gettext("Edit event")}
                         navigate={~p"/admin/events/#{event}/edit"}
                         class="btn btn-link btn-xs text-primary"
                         data-tooltip={gettext("Edit event")}

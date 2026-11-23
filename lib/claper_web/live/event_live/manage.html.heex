@@ -16,6 +16,7 @@
       <button
         phx-click="toggle-settings-modal"
         class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+        aria-label={gettext("Close")}
       >
         &times;
       </button>
@@ -24,6 +25,7 @@
           id="settings-modal-pane"
           module={ClaperWeb.EventLive.ManagerSettingsComponent}
           event={@event}
+          blocks={@blocks}
           create={@create}
           state={@state}
           show_shortcut={false}
@@ -33,7 +35,7 @@
       </div>
     </div>
     <div class="modal-backdrop" phx-click="toggle-settings-modal">
-      <button class="pressable">close</button>
+      <button class="pressable" tabindex="-1" aria-hidden="true">close</button>
     </div>
   </div>
 
@@ -120,7 +122,7 @@
       </div>
     </div>
     <div class="modal-backdrop" phx-click="reorder-cancel">
-      <button class="pressable">close</button>
+      <button class="pressable" tabindex="-1" aria-hidden="true">close</button>
     </div>
   </div>
   
@@ -136,6 +138,7 @@
       <button
         phx-click="toggle-interaction-modal"
         class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 z-10"
+        aria-label={gettext("Close")}
       >
         &times;
       </button>
@@ -168,7 +171,7 @@
                 <div class="ml-4 flex-auto text-left">
                   <p class="font-medium text-base-content">{gettext("Poll")}</p>
                   <p class="text-muted">
-                    {gettext("Add poll to know opinion of your public.")}
+                    {gettext("Add a poll to see what attendees think.")}
                   </p>
                 </div>
               </a>
@@ -199,7 +202,7 @@
                 <div class="ml-4 flex-auto text-left">
                   <p class="font-medium text-base-content">{gettext("Form")}</p>
                   <p class="text-muted">
-                    {gettext("Add form to collect data from your public.")}
+                    {gettext("Add a form to collect information from attendees.")}
                   </p>
                 </div>
               </a>
@@ -230,7 +233,7 @@
                 <div class="ml-4 flex-auto text-left">
                   <p class="font-medium text-base-content">{gettext("Web content")}</p>
                   <p class="text-muted">
-                    {gettext("Add a Youtube video or any web content.")}
+                    {gettext("Add a YouTube video or any web content.")}
                   </p>
                 </div>
               </a>
@@ -306,9 +309,9 @@
                   </svg>
                 </div>
                 <div class="ml-4 flex-auto text-left">
-                  <p class="font-medium text-base-content">{gettext("Word Cloud")}</p>
+                  <p class="font-medium text-base-content">{gettext("Word cloud")}</p>
                   <p class="text-muted">
-                    {gettext("Let your audience answer in their own words.")}
+                    {gettext("Let attendees answer in their own words.")}
                   </p>
                 </div>
               </a>
@@ -534,7 +537,7 @@
       </div>
     </div>
     <div class="modal-backdrop" phx-click="toggle-interaction-modal">
-      <button class="pressable">close</button>
+      <button class="pressable" tabindex="-1" aria-hidden="true">close</button>
     </div>
   </div>
   
@@ -543,6 +546,7 @@
     <!-- Left: Back button, Title, link and code (the title shrinks to fit) -->
     <div class="flex min-w-0 flex-1 items-center gap-x-2">
       <a
+        aria-label={gettext("Back to My events")}
         data-phx-link="patch"
         data-phx-link-state="push"
         href={~p"/events"}
@@ -690,6 +694,7 @@
           id="settings-pane"
           module={ClaperWeb.EventLive.ManagerSettingsComponent}
           event={@event}
+          blocks={@blocks}
           create={@create}
           state={@state}
           current_interaction={@current_interaction}

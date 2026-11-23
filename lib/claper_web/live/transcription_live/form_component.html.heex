@@ -31,13 +31,18 @@
         <select
           id="mic-select"
           phx-hook="MicSelector"
+          phx-update="ignore"
           data-event-uuid={@event_uuid}
+          data-default-label={gettext("Default microphone")}
+          data-other-label={gettext("Microphone")}
           class="select w-full"
         >
-          <option>{gettext("Loading microphones...")}</option>
+          <option value="">{gettext("Default microphone")}</option>
         </select>
         <p class="text-xs text-muted">
-          {gettext("Microphone selection is saved locally in your browser.")}
+          {gettext(
+            "Your browser asks to use the microphone when captions start, and the names of your microphones appear here after that. The choice is saved in this browser."
+          )}
         </p>
       </div>
     </div>

@@ -279,8 +279,11 @@
         phx-update="ignore"
       >
         <img
-          :for={src <- Presentations.get_slide_urls(@event.presentation_file)}
+          :for={
+            {src, i} <- Enum.with_index(Presentations.get_slide_urls(@event.presentation_file), 1)
+          }
           src={src}
+          alt={gettext("Slide %{number}", number: i)}
           class="max-h-screen w-auto!"
         />
       </div>

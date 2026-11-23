@@ -103,7 +103,7 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
           <:option
             patch={~p"/e/#{@event_code}/manage/add/poll"}
             label={gettext("Poll")}
-            description={gettext("Add a poll to gauge your audience's opinion.")}
+            description={gettext("Add a poll to see what attendees think.")}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -123,7 +123,7 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
           <:option
             patch={~p"/e/#{@event_code}/manage/add/form"}
             label={gettext("Form")}
-            description={gettext("Create a form to collect feedback from your audience.")}
+            description={gettext("Add a form to collect information from attendees.")}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -142,7 +142,7 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
           </:option>
           <:option
             patch={~p"/e/#{@event_code}/manage/add/embed"}
-            label={gettext("Web Content")}
+            label={gettext("Web content")}
             description={gettext("Embed external web content into your presentation.")}
           >
             <svg
@@ -163,7 +163,7 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
           <:option
             patch={~p"/e/#{@event_code}/manage/add/quiz"}
             label={gettext("Quiz")}
-            description={gettext("Test your audience's knowledge with a quiz.")}
+            description={gettext("Test what attendees know with a quiz.")}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -191,8 +191,8 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
           </:option>
           <:option
             patch={~p"/e/#{@event_code}/manage/add/word_cloud"}
-            label={gettext("Word Cloud")}
-            description={gettext("Let your audience answer in their own words.")}
+            label={gettext("Word cloud")}
+            description={gettext("Let attendees answer in their own words.")}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -218,7 +218,7 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
             description={
               if transcription_persisted?(@transcription_config),
                 do: gettext("Already added to this presentation."),
-                else: gettext("Live transcribe presenter audio for your audience.")
+                else: gettext("Live captions of what the presenter says, for attendees.")
             }
           >
             <svg
@@ -406,6 +406,7 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
 
       <div :if={@total_pages > 1} class="flex items-center justify-between pt-1">
         <button
+          aria-label={gettext("Previous page")}
           phx-click="prev-page"
           phx-target={@myself}
           disabled={@page == 0}
@@ -426,6 +427,7 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
           {@page + 1} / {@total_pages}
         </span>
         <button
+          aria-label={gettext("Next page")}
           phx-click="next-page"
           phx-target={@myself}
           disabled={@page >= @total_pages - 1}
@@ -457,7 +459,7 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
   def type_label(%Claper.Forms.Form{}), do: gettext("Form")
   def type_label(%Claper.Embeds.Embed{}), do: gettext("Web content")
   def type_label(%Claper.Quizzes.Quiz{}), do: gettext("Quiz")
-  def type_label(%Claper.WordClouds.WordCloud{}), do: gettext("Word Cloud")
+  def type_label(%Claper.WordClouds.WordCloud{}), do: gettext("Word cloud")
   def type_label(%Claper.Breakouts.Breakout{}), do: gettext("Breakout")
   def type_label(_), do: ""
 

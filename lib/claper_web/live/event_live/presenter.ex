@@ -28,7 +28,7 @@ defmodule ClaperWeb.EventLive.Presenter do
     if is_nil(event) || not leader?(socket, event) do
       {:ok,
        socket
-       |> put_flash(:error, gettext("Event doesn't exist"))
+       |> put_flash(:error, gettext("We couldn't find that event."))
        |> redirect(to: "/")}
     else
       if connected?(socket) do
@@ -157,15 +157,27 @@ defmodule ClaperWeb.EventLive.Presenter do
           class="flex h-6 space-x-2 text-lg text-muted pb-3 items-center mt-5"
         >
           <div :if={@post.like_count > 0} class="flex items-center">
-            <img src="/images/icons/thumb.svg" class={"#{if @iframe, do: "h-4", else: "h-7"}"} />
+            <img
+              src="/images/icons/thumb.svg"
+              alt={gettext("Likes")}
+              class={"#{if @iframe, do: "h-4", else: "h-7"}"}
+            />
             <span class="ml-1">{@post.like_count}</span>
           </div>
           <div :if={@post.love_count > 0} class="flex items-center">
-            <img src="/images/icons/heart.svg" class={"#{if @iframe, do: "h-4", else: "h-7"}"} />
+            <img
+              src="/images/icons/heart.svg"
+              alt={gettext("Hearts")}
+              class={"#{if @iframe, do: "h-4", else: "h-7"}"}
+            />
             <span class="ml-1">{@post.love_count}</span>
           </div>
           <div :if={@post.lol_count > 0} class="flex items-center">
-            <img src="/images/icons/laugh.svg" class={"#{if @iframe, do: "h-4", else: "h-7"}"} />
+            <img
+              src="/images/icons/laugh.svg"
+              alt={gettext("Laughs")}
+              class={"#{if @iframe, do: "h-4", else: "h-7"}"}
+            />
             <span class="ml-1">{@post.lol_count}</span>
           </div>
         </div>

@@ -56,17 +56,17 @@
         <:col :let={event} label={gettext("Owner")}>
           {if event.user, do: event.user.email, else: gettext("No owner")}
         </:col>
-        <:col :let={event} label={gettext("Started At")} field={:started_at}>
+        <:col :let={event} label={gettext("Started at")} field={:started_at}>
           {if event.started_at,
             do: Calendar.strftime(event.started_at, "%Y-%m-%d %H:%M"),
             else: gettext("Not started")}
         </:col>
-        <:col :let={event} label={gettext("Expired At")} field={:expired_at}>
+        <:col :let={event} label={gettext("Expired at")} field={:expired_at}>
           {if event.expired_at,
             do: Calendar.strftime(event.expired_at, "%Y-%m-%d %H:%M"),
             else: gettext("Not expired")}
         </:col>
-        <:col :let={event} label={gettext("Audience Peak")} field={:audience_peak}>
+        <:col :let={event} label={gettext("Most attendees at once")} field={:audience_peak}>
           <div class="badge badge-outline">{event.audience_peak || 0}</div>
         </:col>
         <%!-- Administrators run any event (Events.can_manage?/2, 2026-11-15) --%>
@@ -145,23 +145,23 @@
               {gettext("No owner")}
             <% end %>
           </.detail_row>
-          <.detail_row label={gettext("Started At")}>
+          <.detail_row label={gettext("Started at")}>
             {if @event.started_at,
               do: format_admin_timestamp(@event.started_at),
               else: gettext("Not started")}
           </.detail_row>
-          <.detail_row label={gettext("Expired At")}>
+          <.detail_row label={gettext("Expired at")}>
             {if @event.expired_at,
               do: format_admin_timestamp(@event.expired_at),
               else: gettext("Not expired")}
           </.detail_row>
-          <.detail_row label={gettext("Audience Peak")}>
+          <.detail_row label={gettext("Most attendees at once")}>
             {@event.audience_peak || 0} {gettext("attendees")}
           </.detail_row>
-          <.detail_row label={gettext("Created At")}>
+          <.detail_row label={gettext("Created at")}>
             {format_admin_timestamp(@event.inserted_at)}
           </.detail_row>
-          <.detail_row label={gettext("Last Updated")}>
+          <.detail_row label={gettext("Last updated")}>
             {format_admin_timestamp(@event.updated_at)}
           </.detail_row>
         </.detail_card>
@@ -220,6 +220,7 @@
                     <td>{t.text}</td>
                     <td class="text-right">
                       <a
+                        aria-label={gettext("Delete transcription")}
                         href="#"
                         phx-click="delete_transcription"
                         phx-value-id={t.id}

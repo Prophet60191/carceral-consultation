@@ -16,13 +16,13 @@ defmodule ClaperWeb.GettextCompletenessTest do
   @locales ~w(de es fr hu it ja lv nl sv)
 
   @msgids [
-    "%{count} participant",
+    "%{count} attendee",
     "Create word cloud",
     "Current word cloud",
     "Edit word cloud",
     "Hidden words",
     "Hide this word",
-    "Let your audience answer in their own words.",
+    "Let attendees answer in their own words.",
     "New word cloud",
     "No word cloud has been created",
     "No words have been sent",
@@ -36,8 +36,8 @@ defmodule ClaperWeb.GettextCompletenessTest do
     "Type one word or a short phrase...",
     "Type your own word or phrase",
     "What comes to mind when you hear...",
-    "Word Cloud",
-    "Word Clouds",
+    "Word cloud",
+    "Word clouds",
     "Words",
     "Words per attendee",
     "You can send one more word.",

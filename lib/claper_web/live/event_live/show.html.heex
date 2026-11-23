@@ -224,7 +224,18 @@
           data-caption-content
           class="flex min-h-12 max-h-32 items-start gap-3 overflow-y-auto px-4 py-3 pr-16"
         >
-          <span class="badge badge-outline mt-0.5">CC</span>
+          <%!-- Captions are made by an outside service: the badge says so and
+               links to the privacy page (Apple principles review, 2026-11-22) --%>
+          <a
+            href={ClaperWeb.Privacy.url()}
+            target="_blank"
+            rel="noopener"
+            class="badge badge-outline mt-0.5 shrink-0"
+            aria-label={gettext("Live captions, made by Mistral. About privacy")}
+            data-tooltip={gettext("Made by Mistral from the presenter's speech")}
+          >
+            CC
+          </a>
           <p
             data-caption-text
             class={[
@@ -233,7 +244,7 @@
             ]}
           >
             {if @transcription_text == "",
-              do: gettext("Waiting for captions"),
+              do: gettext("Live captions are on. They appear here as the presenter speaks."),
               else: @transcription_text}
           </p>
         </div>
@@ -334,6 +345,7 @@
           >
             <img
               src="/images/icons/heart.svg"
+              alt=""
               draggable="false"
               class="pointer-events-none h-6 w-6 select-none"
             />
@@ -347,6 +359,7 @@
           >
             <img
               src="/images/icons/clap.svg"
+              alt=""
               draggable="false"
               class="pointer-events-none h-6 w-6 select-none"
             />
@@ -360,6 +373,7 @@
           >
             <img
               src="/images/icons/hundred.svg"
+              alt=""
               draggable="false"
               class="pointer-events-none h-6 w-6 select-none"
             />
@@ -373,6 +387,7 @@
           >
             <img
               src="/images/icons/raisehand.svg"
+              alt=""
               draggable="false"
               class="pointer-events-none h-6 w-6 select-none"
             />
@@ -389,6 +404,7 @@
           <img
             data-reaction-icon
             src="/images/icons/heart.svg"
+            alt=""
             draggable="false"
             class="pointer-events-none h-7 w-7 select-none"
           />

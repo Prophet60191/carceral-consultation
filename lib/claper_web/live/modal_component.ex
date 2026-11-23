@@ -20,6 +20,7 @@ defmodule ClaperWeb.ModalComponent do
           class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
           phx-click={hide_modal()}
           phx-target={@myself}
+          aria-label={gettext("Close")}
         >
           &times;
         </button>
@@ -35,7 +36,7 @@ defmodule ClaperWeb.ModalComponent do
         </div>
       </div>
       <div class="modal-backdrop" phx-click={hide_modal()} phx-target={@myself}>
-        <button class="pressable">close</button>
+        <button class="pressable" tabindex="-1" aria-hidden="true">close</button>
       </div>
     </div>
     """

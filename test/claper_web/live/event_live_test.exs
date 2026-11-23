@@ -2,6 +2,7 @@ defmodule ClaperWeb.EventLiveTest do
   use ClaperWeb.ConnCase
 
   import Phoenix.LiveViewTest
+  import Ecto.Query, only: [from: 2]
 
   import Claper.{
     EventsFixtures,
@@ -290,6 +291,28 @@ defmodule ClaperWeb.EventLiveTest do
       assert_patch(index_live, ~p"/events")
       assert render(index_live) =~ "Event deleted"
       refute has_element?(index_live, "#event-#{presentation_file.event.id}")
+    end
+
+    test "deleting and ending an event are written to the Audit Log", %{conn: conn, user: user} do
+      ended = event_fixture(%{user: user, expired_at: nil, name: "Ended one"})
+      deleted = event_fixture(%{user: user, expired_at: nil, name: "Deleted one"})
+      for e <- [ended, deleted], do: presentation_file_fixture(%{event: e})
+
+      {:ok, index_live, _html} = live(conn, ~p"/events")
+      render_click(index_live, "terminate", %{"id" => ended.uuid})
+      render_click(index_live, "delete", %{"id" => deleted.uuid})
+
+      for {action, event} <- [{"event.ended", ended}, {"event.deleted", deleted}] do
+        assert [log] =
+                 Claper.Repo.all(
+                   from l in Claper.Audit.Log,
+                     where: l.action == ^action and l.user_id == ^user.id
+                 )
+
+        assert log.resource_type == "event" and log.resource_id == event.id
+        assert log.metadata["event_name"] == event.name
+        assert log.metadata["code"] == event.code
+      end
     end
 
     test "deleting from the Done tab stays on the Done tab", %{conn: conn, user: user} do
@@ -1096,10 +1119,10 @@ defmodule ClaperWeb.EventLiveTest do
         {:ok, _} = Claper.Posts.create_post_reply(presentation_file.event, post.uuid, actor, body)
       end
 
-      # A host reply is signed "Host"; an attendee's carries their name.
+      # A staff reply is signed "Facilitator"; an attendee's carries their name.
       reply.({:user, user, nil}, "First answer")
       assert has_element?(presenter_live, "##{post.id}-post", "First answer")
-      assert has_element?(presenter_live, "##{post.id}-post", "Host")
+      assert has_element?(presenter_live, "##{post.id}-post", "Facilitator")
 
       reply.({:attendee, post.attendee_identifier, "Dana"}, "Second answer")
       reply.({:user, user, nil}, "Third answer")
@@ -1206,7 +1229,7 @@ defmodule ClaperWeb.EventLiveTest do
       report = "#word-cloud-report-#{word_cloud.id}"
 
       assert has_element?(stats_live, report, "Mood")
-      assert has_element?(stats_live, report, "3 participants")
+      assert has_element?(stats_live, report, "3 attendees")
 
       assert [%{"id" => "elixir", "name" => "Elixir", "count" => 2}] =
                stats_live |> element(report) |> render() |> word_cloud_words()

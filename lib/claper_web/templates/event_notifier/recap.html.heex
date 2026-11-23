@@ -41,7 +41,7 @@
               <td
                 :for={
                   {label, value} <- [
-                    {gettext("Audience peak"), @summary.audience_peak},
+                    {gettext("Most attendees at once"), @summary.audience_peak},
                     {gettext("Unique attendees"), @summary.unique_attendees},
                     {gettext("Messages"), @summary.messages},
                     {gettext("Engagement rate"), "#{@summary.engagement_rate}%"}

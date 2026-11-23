@@ -19,6 +19,8 @@ defmodule ClaperWeb.EventLive.ManagerSettingsComponent do
         show_shortcut={@show_shortcut}
       />
       <ClaperWeb.EventLive.ManageMessagesOptionsComponent.render
+        id={"#{@id}-messages"}
+        blocks={assigns[:blocks] || []}
         state={@state}
         create={@create}
         show_shortcut={@show_shortcut}

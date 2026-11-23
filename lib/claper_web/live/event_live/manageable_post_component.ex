@@ -84,6 +84,7 @@ defmodule ClaperWeb.EventLive.ManageablePostComponent do
               <button
                 class="btn btn-ghost btn-square btn-xs"
                 phx-click="pin"
+                aria-label={if @post.pinned, do: gettext("Unpin"), else: gettext("Pin")}
                 phx-value-id={@post.uuid}
                 phx-value-event_id={@event.uuid}
               >
@@ -107,10 +108,11 @@ defmodule ClaperWeb.EventLive.ManageablePostComponent do
               </button>
             </div>
             <%= if @post.attendee_identifier do %>
-              <div data-tooltip-side="bottom" data-tooltip={gettext("Ban")}>
+              <div data-tooltip-side="bottom" data-tooltip={gettext("Block")}>
                 <button
                   class="btn btn-ghost btn-square btn-xs"
-                  phx-click="ban"
+                  phx-click="block"
+                  aria-label={gettext("Block this person")}
                   phx-value-attendee_identifier={@post.attendee_identifier}
                   data-confirm-title={gettext("Block this person?")}
                   data-confirm={gettext("All their messages are deleted and they cannot join again.")}
@@ -137,10 +139,11 @@ defmodule ClaperWeb.EventLive.ManageablePostComponent do
                 </button>
               </div>
             <% else %>
-              <div data-tooltip-side="bottom" data-tooltip={gettext("Ban")}>
+              <div data-tooltip-side="bottom" data-tooltip={gettext("Block")}>
                 <button
                   class="btn btn-ghost btn-square btn-xs"
-                  phx-click="ban"
+                  phx-click="block"
+                  aria-label={gettext("Block this person")}
                   phx-value-user_id={@post.user_id}
                   data-confirm-title={gettext("Block this person?")}
                   data-confirm={gettext("All their messages are deleted and they cannot join again.")}
@@ -173,6 +176,11 @@ defmodule ClaperWeb.EventLive.ManageablePostComponent do
                 phx-click="delete"
                 phx-value-id={@post.uuid}
                 phx-value-event_id={@event.uuid}
+                aria-label={gettext("Delete message")}
+                data-confirm-title={gettext("Delete this message?")}
+                data-confirm={gettext("This cannot be undone.")}
+                data-confirm-action={gettext("Delete")}
+                data-confirm-variant="destructive"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -366,7 +374,7 @@ defmodule ClaperWeb.EventLive.ManageablePostComponent do
     Enum.at(@avatars, index)
   end
 
-  defp reply_author_name(%{author_role: :host}), do: gettext("Host")
+  defp reply_author_name(%{author_role: :host}), do: gettext("Facilitator")
 
   defp reply_author_name(%{author_name: name}) when is_binary(name) and name != "", do: name
 

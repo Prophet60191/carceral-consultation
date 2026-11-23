@@ -150,6 +150,7 @@
                           <td class="text-right">
                             <div class="flex justify-end gap-2">
                               <.link
+                                aria-label={gettext("Edit provider")}
                                 navigate={~p"/admin/oidc_providers/#{provider}/edit"}
                                 class="btn btn-link btn-sm text-primary"
                                 data-tooltip={gettext("Edit provider")}
@@ -170,6 +171,7 @@
                                 </svg>
                               </.link>
                               <a
+                                aria-label={gettext("Delete provider")}
                                 href="#"
                                 phx-click="delete"
                                 phx-value-id={provider.id}
@@ -285,13 +287,13 @@
                 </dd>
               </div>
               <div class="grid grid-cols-3 gap-4">
-                <dt class="font-medium">{gettext("Created At")}</dt>
+                <dt class="font-medium">{gettext("Created at")}</dt>
                 <dd class="col-span-2">
                   {Calendar.strftime(@provider.inserted_at, "%Y-%m-%d %H:%M")}
                 </dd>
               </div>
               <div class="grid grid-cols-3 gap-4">
-                <dt class="font-medium">{gettext("Last Updated")}</dt>
+                <dt class="font-medium">{gettext("Last updated")}</dt>
                 <dd class="col-span-2">
                   {Calendar.strftime(@provider.updated_at, "%Y-%m-%d %H:%M")}
                 </dd>

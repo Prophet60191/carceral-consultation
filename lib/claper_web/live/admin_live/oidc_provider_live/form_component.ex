@@ -147,7 +147,7 @@ defmodule ClaperWeb.AdminLive.OidcProviderLive.FormComponent do
               {gettext("Cancel")}
             </button>
             <button type="submit" phx-disable-with={gettext("Saving...")} class="btn btn-primary">
-              {if @action == :new, do: gettext("Create Provider"), else: gettext("Update Provider")}
+              {if @action == :new, do: gettext("Create provider"), else: gettext("Update provider")}
             </button>
           </div>
         </div>

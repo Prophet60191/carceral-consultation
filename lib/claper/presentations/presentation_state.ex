@@ -11,7 +11,6 @@ defmodule Claper.Presentations.PresentationState do
           chat_enabled: boolean() | nil,
           anonymous_chat_enabled: boolean() | nil,
           message_reaction_enabled: boolean() | nil,
-          banned: [String.t()] | nil,
           show_only_pinned: boolean() | nil,
           show_attendee_count: boolean() | nil,
           started: boolean(),
@@ -28,7 +27,6 @@ defmodule Claper.Presentations.PresentationState do
     field :chat_enabled, :boolean
     field :anonymous_chat_enabled, :boolean
     field :message_reaction_enabled, :boolean, default: true
-    field :banned, {:array, :string}, default: []
     field :show_only_pinned, :boolean, default: false
     field :show_attendee_count, :boolean, default: true
     # Start Event (docs/INTRO.md): false shows participants the intro page.
@@ -47,7 +45,6 @@ defmodule Claper.Presentations.PresentationState do
       :chat_visible,
       :poll_visible,
       :join_screen_visible,
-      :banned,
       :presentation_file_id,
       :chat_enabled,
       :anonymous_chat_enabled,

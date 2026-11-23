@@ -64,6 +64,7 @@ defmodule ClaperWeb.EventLive.Index do
   def handle_event("delete", %{"id" => id}, %{assigns: %{current_user: current_user}} = socket) do
     event = Events.get_owned_event!(current_user, id)
     {:ok, _} = Events.delete_event(event)
+    audit(socket, "event.deleted", event)
 
     {:noreply,
      socket
@@ -88,6 +89,7 @@ defmodule ClaperWeb.EventLive.Index do
   def handle_event("terminate", %{"id" => id}, %{assigns: %{current_user: current_user}} = socket) do
     event = Events.get_owned_event!(current_user, id)
     {:ok, _} = Events.terminate_event(event)
+    audit(socket, "event.ended", event)
 
     {:noreply,
      socket
@@ -196,7 +198,7 @@ defmodule ClaperWeb.EventLive.Index do
   rescue
     Ecto.NoResultsError ->
       socket
-      |> put_flash(:error, gettext("Event doesn't exist"))
+      |> put_flash(:error, gettext("We couldn't find that event."))
       |> redirect(to: ~p"/events")
   end
 
@@ -265,5 +267,13 @@ defmodule ClaperWeb.EventLive.Index do
     |> assign(:events, [])
     |> assign(:page, 1)
     |> load_events()
+  end
+
+  # Audit Log (docs/SECURITY.md): an owner deleting or ending their event
+  defp audit(socket, action, event) do
+    ClaperWeb.AuditContext.record(socket, action,
+      resource: {"event", event.id},
+      metadata: %{event_name: event.name, code: event.code}
+    )
   end
 end

@@ -45,6 +45,16 @@
             "Some forms ask for contact details. Whatever you enter there is kept and seen by the event's facilitators."
           )}
         </li>
+        <li :if={@captions}>
+          {gettext(
+            "Some events have live captions. Then what the presenter says is sent to Mistral to be turned into text, and the captions are kept with the event. Your phone never sends sound."
+          )}
+        </li>
+        <li>
+          {gettext(
+            "If the app sees unusual activity from your device, such as many messages very fast, it notes your internet address and a scrambled form of your random code in the Audit Log, to stop abuse. Never what you wrote. These notes are deleted with the Audit Log."
+          )}
+        </li>
       </ul>
       <p class="text-base-content">
         {gettext(

@@ -9,7 +9,7 @@ defmodule ClaperWeb.EventLive.ManageFloatingActionBar do
           patch={~p"/e/#{@event_code}/manage/add/poll"}
           title={gettext("Poll")}
           label={gettext("Polls")}
-          description={gettext("Add a poll to gauge your audience's opinion.")}
+          description={gettext("Add a poll to see what attendees think.")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -31,7 +31,7 @@ defmodule ClaperWeb.EventLive.ManageFloatingActionBar do
           patch={~p"/e/#{@event_code}/manage/add/form"}
           title={gettext("Form")}
           label={gettext("Forms")}
-          description={gettext("Create a form to collect feedback from your audience.")}
+          description={gettext("Add a form to collect information from attendees.")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -51,8 +51,8 @@ defmodule ClaperWeb.EventLive.ManageFloatingActionBar do
 
         <.action_item
           patch={~p"/e/#{@event_code}/manage/add/embed"}
-          title={gettext("Web Content")}
-          label={gettext("Web Content")}
+          title={gettext("Web content")}
+          label={gettext("Web content")}
           description={gettext("Embed external web content into your presentation.")}
         >
           <svg
@@ -75,7 +75,7 @@ defmodule ClaperWeb.EventLive.ManageFloatingActionBar do
           patch={~p"/e/#{@event_code}/manage/add/quiz"}
           title={gettext("Quiz")}
           label={gettext("Quiz")}
-          description={gettext("Test your audience's knowledge with a quiz.")}
+          description={gettext("Test what attendees know with a quiz.")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -104,9 +104,9 @@ defmodule ClaperWeb.EventLive.ManageFloatingActionBar do
 
         <.action_item
           patch={~p"/e/#{@event_code}/manage/add/word_cloud"}
-          title={gettext("Word Cloud")}
-          label={gettext("Word Cloud")}
-          description={gettext("Let your audience answer in their own words.")}
+          title={gettext("Word cloud")}
+          label={gettext("Word cloud")}
+          description={gettext("Let attendees answer in their own words.")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

@@ -23,7 +23,7 @@ defmodule ClaperWeb.EventLive.Manage do
     if is_nil(event) || not leader?(socket, event) do
       {:ok,
        socket
-       |> put_flash(:error, gettext("Event doesn't exist"))
+       |> put_flash(:error, gettext("We couldn't find that event."))
        |> redirect(to: "/")}
     else
       socket
@@ -38,6 +38,7 @@ defmodule ClaperWeb.EventLive.Manage do
       Presentations.subscribe(event.presentation_file.id)
       Events.subscribe_user_events(socket.assigns.current_user.id)
       Claper.Materials.subscribe(event)
+      Claper.Blocks.subscribe(event)
       Events.record_event_activity(event)
     end
 
@@ -77,6 +78,7 @@ defmodule ClaperWeb.EventLive.Manage do
       |> assign(:event, event)
       |> assign(:sort_questions_by, "date")
       |> assign(:state, event.presentation_file.presentation_state)
+      |> assign(:blocks, Claper.Blocks.list_blocks(event))
       |> assign(:audio_token, audio_token)
       |> assign(:transcription_config, transcription_config)
       |> assign(:transcription_globally_enabled, transcription_globally_enabled)
@@ -199,6 +201,10 @@ defmodule ClaperWeb.EventLive.Manage do
        end
      end)}
   end
+
+  @impl true
+  def handle_info(:blocks_changed, %{assigns: %{event: event}} = socket),
+    do: {:noreply, assign(socket, :blocks, Claper.Blocks.list_blocks(event))}
 
   @impl true
   def handle_info({:post_deleted, deleted_post}, socket) do
@@ -774,14 +780,9 @@ defmodule ClaperWeb.EventLive.Manage do
   end
 
   @impl true
-  def handle_event(
-        "ban",
-        %{"attendee_identifier" => attendee_identifier},
-        %{assigns: %{event: event}} = socket
-      ) do
-    Claper.Posts.delete_all_posts(:attendee_identifier, attendee_identifier, event)
-
-    ban(attendee_identifier, socket)
+  def handle_event("block", %{"attendee_identifier" => attendee_identifier}, socket)
+      when is_binary(attendee_identifier) and attendee_identifier != "" do
+    block({:attendee, attendee_identifier}, socket)
   end
 
   @impl true
@@ -808,8 +809,9 @@ defmodule ClaperWeb.EventLive.Manage do
     actor = {:user, socket.assigns.current_user, nil}
 
     case Claper.Posts.delete_post_reply(socket.assigns.event, id, actor) do
-      {:ok, _reply} ->
-        {:noreply, socket}
+      {:ok, reply} ->
+        audit(socket, "event.reply_deleted", %{author: reply.author_name})
+        {:noreply, put_flash(socket, :info, gettext("Reply deleted"))}
 
       {:error, :not_found} ->
         {:noreply, put_flash(socket, :error, gettext("Resource not found"))}
@@ -823,14 +825,27 @@ defmodule ClaperWeb.EventLive.Manage do
   end
 
   @impl true
-  def handle_event(
-        "ban",
-        %{"user_id" => user_id},
-        %{assigns: %{event: event}} = socket
-      ) do
-    Claper.Posts.delete_all_posts(:user_id, user_id, event)
+  def handle_event("block", %{"user_id" => user_id}, socket) do
+    case Integer.parse(user_id) do
+      {id, ""} -> block({:user, id}, socket)
+      _ -> {:noreply, socket}
+    end
+  end
 
-    ban(String.to_integer(user_id), socket)
+  @impl true
+  def handle_event("unblock", %{"id" => id}, %{assigns: %{event: event}} = socket) do
+    case Claper.Blocks.unblock(event, id) do
+      {:ok, block} ->
+        audit(socket, "event.attendee_unblocked", %{name: block.name})
+
+        {:noreply,
+         socket
+         |> assign(:blocks, Claper.Blocks.list_blocks(event))
+         |> put_flash(:info, gettext("Unblocked. They can join again."))}
+
+      {:error, _} ->
+        {:noreply, socket |> assign(:blocks, Claper.Blocks.list_blocks(event))}
+    end
   end
 
   @impl true
@@ -1127,19 +1142,20 @@ defmodule ClaperWeb.EventLive.Manage do
 
       post ->
         {:ok, _} = Claper.Posts.delete_post(post)
+        audit(socket, "event.message_deleted", %{author: post.name})
 
-        updated_socket =
-          if post.pinned do
-            stream(socket, :pinned_posts, list_pinned_posts(socket, socket.assigns.event.uuid),
-              reset: true
-            )
+        socket =
+          if post.pinned,
+            do:
+              stream(socket, :pinned_posts, list_pinned_posts(socket, socket.assigns.event.uuid),
+                reset: true
+              ),
+            else: socket
 
-            stream(socket, :posts, list_all_posts(socket, socket.assigns.event.uuid), reset: true)
-          else
-            stream(socket, :posts, list_all_posts(socket, socket.assigns.event.uuid), reset: true)
-          end
-
-        {:noreply, updated_socket}
+        {:noreply,
+         socket
+         |> stream(:posts, list_all_posts(socket, socket.assigns.event.uuid), reset: true)
+         |> put_flash(:info, gettext("Message deleted"))}
     end
   end
 
@@ -1161,13 +1177,10 @@ defmodule ClaperWeb.EventLive.Manage do
 
       form_submit ->
         {:ok, _} = Claper.Forms.delete_form_submit(socket.assigns.event.uuid, form_submit)
+        audit(socket, "event.form_response_deleted", %{})
 
-        {:noreply,
-         assign(
-           socket,
-           :form_submits,
-           list_form_submits(socket, socket.assigns.event.presentation_file.id)
-         )}
+        # The list updates from the broadcast ({:form_submit_deleted, _})
+        {:noreply, put_flash(socket, :info, gettext("Response deleted"))}
     end
   end
 
@@ -1575,19 +1588,30 @@ defmodule ClaperWeb.EventLive.Manage do
     end
   end
 
-  defp ban(user, %{assigns: %{event: event, state: state}} = socket) do
-    {:ok, new_state} =
-      Claper.Presentations.update_presentation_state(state, %{
-        "banned" => state.banned ++ ["#{user}"]
-      })
+  # Blocking (docs/BLOCKING.md): deletes their messages and keeps them out,
+  # until someone unblocks them from Message Settings
+  defp block(person, %{assigns: %{event: event, current_user: current_user}} = socket) do
+    case Claper.Blocks.block(event, person, current_user) do
+      {:ok, block} ->
+        audit(socket, "event.attendee_blocked", %{name: block.name})
 
-    Phoenix.PubSub.broadcast(
-      Claper.PubSub,
-      "event:#{event.uuid}",
-      {:banned, user}
+        {:noreply,
+         socket
+         |> assign(:blocks, Claper.Blocks.list_blocks(event))
+         |> put_flash(:info, gettext("Blocked. Their messages were deleted."))}
+
+      {:error, _} ->
+        {:noreply, put_flash(socket, :error, gettext("Could not block this person"))}
+    end
+  end
+
+  # Audit Log (docs/SECURITY.md): staff actions that remove what attendees
+  # wrote, or keep them out. Names only, never what the message said.
+  defp audit(%{assigns: %{event: event}} = socket, action, metadata) do
+    ClaperWeb.AuditContext.record(socket, action,
+      resource: {"event", event.id},
+      metadata: Map.merge(%{event_name: event.name, code: event.code}, metadata)
     )
-
-    {:noreply, socket |> assign(:state, new_state)}
   end
 
   defp interactions_at_position(

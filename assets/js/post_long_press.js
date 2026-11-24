@@ -1,7 +1,8 @@
 // Staff messages on phones and tablets (Jose, 2026-11-16): a long press on
 // a message bubble opens the same actions as hovering on a computer (reply,
-// pin, block, delete). Tapping elsewhere, or using one of the actions,
-// closes them.
+// pin, block, delete). A long press on a reply under it opens only that
+// reply's delete (2026-11-24), so a press on a reply never offers to delete
+// the message. Tapping elsewhere, or using one of the actions, closes them.
 //
 // The message list is redrawn whenever a message arrives, which undoes
 // classes a script adds. So the menu is opened and closed with LiveView JS
@@ -9,19 +10,20 @@
 // keeps through its redraws.
 
 const PRESS_MS = 450;
+// What a long press can land on: the message bubble or one of its replies
+const TARGETS = "[data-post-bubble], [data-reply-press]";
 const MOVE_PX = 10;
 
 export const PostLongPress = {
   mounted() {
     this.touch = window.matchMedia("(pointer: coarse)");
-    this.bubble = () => this.el.querySelector("[data-post-bubble]");
 
     this.onStart = (event) => {
-      if (!this.touch.matches || !event.target.closest("[data-post-bubble]"))
-        return;
+      const target = event.target.closest(TARGETS);
+      if (!this.touch.matches || !target) return;
       const point = event.touches[0];
       this.start = { x: point.clientX, y: point.clientY };
-      this.timer = setTimeout(() => this.open(), PRESS_MS);
+      this.timer = setTimeout(() => this.open(target), PRESS_MS);
     };
     this.onMove = (event) => {
       if (!this.start) return;
@@ -36,7 +38,7 @@ export const PostLongPress = {
     this.onEnd = () => this.cancel();
     // The browser's own long-press menu (copy, look up) would cover ours
     this.onContextMenu = (event) => {
-      if (this.touch.matches && event.target.closest("[data-post-bubble]")) {
+      if (this.touch.matches && event.target.closest(TARGETS)) {
         event.preventDefault();
       }
     };
@@ -58,17 +60,19 @@ export const PostLongPress = {
     this.start = null;
   },
 
-  open() {
+  open(target) {
     this.start = null;
     const { liveSocket } = window;
+    // A reply carries its own data-open-menu; the bubble uses the row's
+    const menu = target.closest("[data-open-menu]");
     liveSocket.execJS(this.el, this.el.dataset.closeMenus);
-    liveSocket.execJS(this.el, this.el.dataset.openMenu);
+    liveSocket.execJS(menu, menu.dataset.openMenu);
     navigator.vibrate?.(10);
 
     // Closes on the next tap anywhere: outside, or on one of the actions
     // (after it has done its job)
     this.onOutside = (event) => {
-      if (event.target.closest(".post-actions")) {
+      if (event.target.closest(".post-actions, .reply-actions")) {
         setTimeout(() => this.close(), 300);
       } else {
         this.close();

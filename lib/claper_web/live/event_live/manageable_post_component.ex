@@ -15,13 +15,17 @@ defmodule ClaperWeb.EventLive.ManageablePostComponent do
 
     ~H"""
     <%!-- Phones and tablets: a long press on the bubble opens the actions
-         that hovering shows on a computer (PostLongPress hook) --%>
+         that hovering shows on a computer, and a long press on a reply opens
+         that reply's delete (PostLongPress hook) --%>
     <div
       id={"#{@id}"}
       class="flex items-end gap-2 group"
       phx-hook={if !@readonly, do: "PostLongPress"}
       data-open-menu={JS.add_class("post-menu-open", to: "##{@id}")}
-      data-close-menus={JS.remove_class("post-menu-open", to: ".post-menu-open")}
+      data-close-menus={
+        JS.remove_class("post-menu-open", to: ".post-menu-open")
+        |> JS.remove_class("reply-menu-open", to: ".reply-menu-open")
+      }
     >
       <!-- Left: time + avatar -->
       <div class="flex flex-col items-center gap-2 shrink-0">
@@ -292,6 +296,8 @@ defmodule ClaperWeb.EventLive.ManageablePostComponent do
         <div
           :for={reply <- @post.replies}
           id={"reply-#{reply.uuid}"}
+          data-reply-press={!@readonly}
+          data-open-menu={JS.add_class("reply-menu-open", to: "#reply-#{reply.uuid}")}
           class="group/reply mt-2 ml-2 border-l-2 border-primary py-1 pl-3 pr-2 text-sm text-base-content"
         >
           <div class="mb-0.5 flex min-h-5 items-center gap-2">
@@ -311,7 +317,7 @@ defmodule ClaperWeb.EventLive.ManageablePostComponent do
               data-confirm-action={gettext("Delete")}
               data-confirm-variant="destructive"
               aria-label={gettext("Delete reply")}
-              class="btn btn-ghost btn-circle btn-sm ml-auto opacity-0 group-hover/reply:opacity-100 group-focus-within/reply:opacity-100"
+              class="reply-actions btn btn-ghost btn-circle btn-sm ml-auto opacity-0 group-hover/reply:opacity-100 group-focus-within/reply:opacity-100"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

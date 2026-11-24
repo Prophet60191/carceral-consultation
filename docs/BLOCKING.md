@@ -57,7 +57,10 @@ into the new list without a name, so they show as "No name given".
 
 ## Other deletes on the manage screen
 
-Deleting a message, a reply or a form response asks first ("This cannot be
+On a computer, a reply's delete button appears on hover. On a phone or
+tablet, a long press on the reply shows it (only the reply's own delete,
+never the message's actions, so a press on a reply can't delete the message
+above it). Deleting a message, a reply or a form response asks first ("This cannot be
 undone."), says so afterwards ("Message deleted", "Reply deleted",
 "Response deleted"), and is written to the Audit Log
 (`event.message_deleted`, `event.reply_deleted`,

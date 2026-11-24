@@ -121,18 +121,22 @@
 
 /* Staff messages on touch screens (Jose, 2026-11-16): a long press on the
    bubble opens the actions hovering shows on a computer (PostLongPress
-   hook). The browser's own long-press callout and text selection would get
-   in the way, so the bubble doesn't offer them on touch screens. */
-.post-menu-open .post-actions {
+   hook); a long press on a reply opens that reply's delete (2026-11-24).
+   The browser's own long-press callout and text selection would get in the
+   way, so the bubble and replies don't offer them on touch screens. */
+.post-menu-open .post-actions,
+.reply-menu-open .reply-actions {
   opacity: 1;
 }
 @media (pointer: coarse) {
-  .post-bubble {
+  .post-bubble,
+  [data-reply-press] {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
   }
-  .post-menu-open .post-bubble {
+  .post-menu-open .post-bubble,
+  .reply-menu-open {
     outline: 2px solid var(--color-line-strong);
     outline-offset: 2px;
   }

@@ -173,5 +173,31 @@ defmodule ClaperWeb.BlockingTest do
       assert render(view) =~ "Facilitator"
       refute render(view) =~ ">Host<"
     end
+
+    test "on touch screens a reply opens its own delete with a long press", %{
+      conn: conn,
+      event: event,
+      user: user
+    } do
+      post = attendee_post(event, "phone-a", "Dana", "A question?")
+
+      {:ok, reply} =
+        Claper.Posts.create_post_reply(event, post.uuid, {:user, user, nil}, "An answer")
+
+      {:ok, view, _html} = live(conn, ~p"/e/#{event.code}/manage")
+      row = "#post-list #reply-#{reply.uuid}"
+
+      # The PostLongPress hook opens the menu named by the reply's own
+      # data-open-menu, which shows only that reply's delete
+      assert has_element?(view, row <> "[data-reply-press][data-open-menu*='reply-menu-open']")
+      refute has_element?(view, row <> "[data-open-menu*='post-menu-open']")
+
+      assert has_element?(
+               view,
+               row <>
+                 " button.reply-actions[phx-click=delete-reply][aria-label='Delete reply']" <>
+                 "[data-confirm-title='Delete this reply?']"
+             )
+    end
   end
 end

@@ -57,7 +57,7 @@ cp .env.sample .env
 
 Edit `.env`. At least:
 
-- `SECRET_KEY_BASE`: a new random value, for example from `openssl rand -base64 48`. **Keep it.** Two-step sign-in secrets and stored settings are locked with it, and changing it later breaks them.
+- `SECRET_KEY_BASE` (required; the sample leaves it empty and the app will not start without it): a new random value of at least 64 bytes, for example from `openssl rand -base64 48`. **Keep it.** Two-step sign-in secrets and stored settings are locked with it, and changing it later breaks them.
 - `BASE_URL`: the address people will use, e.g. `https://workshops.example.org`. With `https`, the app turns on secure cookies and HSTS.
 - `MAIL_TRANSPORT` and its settings (`resend`, `smtp` or `postmark`), so invitations and password emails can be sent.
 
@@ -67,7 +67,7 @@ Then:
 docker compose up -d --build
 ```
 
-The app listens on port **4100** (set in `docker-compose.override.yml`; `APP_BIND=127.0.0.1` keeps it to the machine itself). Database migrations run on start. There is no default account. Invite the first administrator from the command line:
+The app listens on port **4100**, on this machine only (`APP_BIND` defaults to `127.0.0.1` in `docker-compose.override.yml`). To let phones and laptops on your network join, set `APP_BIND=0.0.0.0` in `.env` deliberately. Database migrations run on start. There is no default account. Invite the first administrator from the command line:
 
 ```sh
 docker compose exec app bin/claper rpc 'Claper.Release.create_admin("you@example.org")'

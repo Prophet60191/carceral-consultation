@@ -35,8 +35,10 @@ if System.get_env("MIX_ENV") == "prod" or Application.get_env(:claper, :server, 
     nil ->
       raise "SECRET_KEY_BASE configuration option is required. See https://docs.claper.co/configuration.html#production-docker"
 
-    key when byte_size(key) < 32 ->
-      raise "SECRET_KEY_BASE must be at least 32 bytes long. See https://docs.claper.co/configuration.html#production-docker"
+    # Phoenix's cookie session store rejects keys under 64 bytes on every request,
+    # so fail at startup with a clear message instead of serving 500s.
+    key when byte_size(key) < 64 ->
+      raise "SECRET_KEY_BASE must be at least 64 bytes long. Generate one with `openssl rand -base64 48`."
 
     _ ->
       nil

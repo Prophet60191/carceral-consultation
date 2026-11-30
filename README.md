@@ -4,6 +4,22 @@
 
 It was built for workshops on incarceration, parole and clemency led by formerly incarcerated people, and it works for any workshop or training. It is a fork of [Claper](https://github.com/ClaperCo/Claper) (AGPL-3.0), reworked in November 2026. Every copy sets its own name, logo, photo and colors on the Brand page, without code.
 
+## What this fork adds to Claper
+
+[Claper](https://github.com/ClaperCo/Claper) provides the core: joining by code, slides, messages, polls, quizzes, forms, word clouds, live captions, reactions, the manager and presenter views, and statistics and CSV exports. This fork starts from Claper's `dev` branch at [`30b5a08`](https://github.com/ClaperCo/Claper/commit/30b5a081c1ada3873212f1da6c8cc09acc519219) (2026-11-10; see [NOTICE.md](NOTICE.md)) and adds:
+
+- **Breakout groups**: a builder, a reusable library, a control room while groups work, a phone view for each group, and results with CSV export ([BREAKOUT.md](docs/BREAKOUT.md)).
+- **Intro page before the start**: a page builder with a live phone preview, a library of reusable pages and a pre-start messenger ([INTRO.md](docs/INTRO.md)).
+- **Materials**: handouts during a workshop and PDFs to take home afterward, with download counts ([MATERIALS.md](docs/MATERIALS.md)).
+- **Room layouts for phones, tablets and laptops**, and a phone-friendly manage screen ([ROOM.md](docs/ROOM.md)).
+- **Blocking that can be undone**, and confirmations before deleting ([BLOCKING.md](docs/BLOCKING.md)).
+- **Account security**: email invitations instead of admin-set passwords, two-step sign-in, breached-password checks, sign-in limits, new-device emails, an Audit Log and automatic deletion of old sign-in records ([SECURITY.md](docs/SECURITY.md)).
+- **A Brand page** so each copy sets its own name, logo and colors without code, plus dark and warm light themes ([BRAND.md](docs/BRAND.md), [THEME.md](docs/THEME.md)).
+- **A presenter remote**: a Bluetooth "puck" pairs through a device code and follows the event open in the browser ([INTRO.md](docs/INTRO.md#starting-from-the-puck-2026-11-23-jose)).
+- **Administrators can open and run any event** while the owner stays the owner.
+
+The full list of features, original and added, follows.
+
 ## What it does
 
 **For the people in the room**
@@ -44,6 +60,9 @@ The design and the reasons behind it are in [`docs/`](docs/):
 - [BREAKOUT.md](docs/BREAKOUT.md): breakout groups
 - [INTRO.md](docs/INTRO.md): the intro page
 - [INTERACTIONS.md](docs/INTERACTIONS.md): interactions
+- [MATERIALS.md](docs/MATERIALS.md): handouts and take-home PDFs
+- [ROOM.md](docs/ROOM.md): the live room on each device
+- [BLOCKING.md](docs/BLOCKING.md): keeping someone out of an event, and letting them back in
 
 ## Run your own copy
 

@@ -5,9 +5,10 @@ services:
   app:
     image: carceral-consultation:local
     build: .
-    # APP_BIND (in .env): 0.0.0.0 on the Mac (the home network can reach it);
-    # 127.0.0.1 on Dynames, where only the Cloudflare tunnel reaches it.
+    # APP_BIND (in .env) defaults to 127.0.0.1: only this machine can reach the app.
+    # Set APP_BIND=0.0.0.0 deliberately to let other devices on your network join
+    # (e.g. phones in the room). Behind a tunnel or reverse proxy, keep 127.0.0.1.
     ports: !override
-      - "${APP_BIND:-0.0.0.0}:4100:4000"
+      - "${APP_BIND:-127.0.0.1}:4100:4000"
     healthcheck:
       test: curl --fail http://localhost:4000 || exit 1

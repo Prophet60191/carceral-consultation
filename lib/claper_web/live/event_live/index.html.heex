@@ -391,7 +391,12 @@
         "Upload a .zip file exported from Carceral Consultation to rebuild the slides, handouts, intro page, settings, and all interactions."
       )}
     </p>
-    <form phx-submit="import-bundle" phx-change="validate-import" class="space-y-4">
+    <form
+      id="import-bundle-form"
+      phx-submit="import-bundle"
+      phx-change="validate-import"
+      class="group space-y-4"
+    >
       <div class="rounded-lg border border-dashed border-line-strong bg-base-200/40 p-4 text-center">
         <.live_file_input
           upload={@uploads.bundle}
@@ -399,17 +404,43 @@
         />
       </div>
       <%= for entry <- @uploads.bundle.entries do %>
-        <div class="text-xs text-base-content">
-          {entry.client_name} ({entry.progress}%)
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-xs text-base-content">
+            <span class="truncate font-medium">{entry.client_name}</span>
+            <span class="shrink-0 tabular-nums text-muted">{entry.progress}%</span>
+          </div>
+          <progress class="progress w-full" value={entry.progress} max="100"></progress>
+          <%= for err <- upload_errors(@uploads.bundle, entry) do %>
+            <p class="text-xs text-error">{inspect(err)}</p>
+          <% end %>
         </div>
       <% end %>
+      <div
+        role="status"
+        aria-live="polite"
+        class="hidden group-[.phx-submit-loading]:flex items-center gap-2.5 rounded-lg border border-line bg-base-200/60 px-3 py-2.5 text-sm text-base-content"
+      >
+        <span class="loading loading-spinner loading-sm shrink-0" aria-hidden="true"></span>
+        <span>
+          <%= if Enum.any?(@uploads.bundle.entries, &(&1.progress < 100)) do %>
+            {gettext("Uploading workshop bundle...")}
+          <% else %>
+            {gettext("Importing slides, handouts, and interactions...")}
+          <% end %>
+        </span>
+      </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button type="button" phx-click="close-import-modal" class="btn btn-ghost">
+        <button
+          type="button"
+          phx-click="close-import-modal"
+          class="btn btn-ghost group-[.phx-submit-loading]:pointer-events-none group-[.phx-submit-loading]:opacity-50"
+        >
           {gettext("Cancel")}
         </button>
         <button
           type="submit"
           class="btn btn-primary"
+          phx-disable-with={gettext("Importing...")}
           disabled={Enum.empty?(@uploads.bundle.entries)}
         >
           {gettext("Import")}

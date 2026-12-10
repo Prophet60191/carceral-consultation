@@ -102,6 +102,8 @@ defmodule ClaperWeb.EventLive.Manage do
       |> assign(:create, nil)
       |> assign(:list_tab, :posts)
       |> assign(:create_action, :new)
+      |> assign(:show_all_interactions, true)
+      |> assign(:all_interactions, Claper.Interactions.list_all_interactions(event))
       |> assign(
         :missing_slide_thumbnails,
         Presentations.missing_slide_thumbnails?(event.presentation_file)
@@ -503,6 +505,30 @@ defmodule ClaperWeb.EventLive.Manage do
 
   def handle_info(_, socket) do
     {:noreply, socket}
+  end
+
+  @impl true
+  def handle_event(
+        "jump-to-slide",
+        %{"page" => page},
+        %{assigns: %{state: state}} = socket
+      ) do
+    page = String.to_integer(page)
+
+    {:ok, new_state} =
+      Claper.Presentations.update_presentation_state(state, %{position: page})
+
+    Phoenix.PubSub.broadcast(
+      Claper.PubSub,
+      "event:#{socket.assigns.event.uuid}",
+      {:page_changed, page}
+    )
+
+    {:noreply,
+     socket
+     |> assign(:state, new_state)
+     |> push_event("page-manage", %{current_page: page, timeout: 0})
+     |> interactions_at_position(page)}
   end
 
   @impl true
@@ -1312,6 +1338,58 @@ defmodule ClaperWeb.EventLive.Manage do
     {:noreply, update(socket, :settings_modal, &(!&1))}
   end
 
+  def handle_event("toggle-all-interactions", _params, socket) do
+    show_all = !socket.assigns.show_all_interactions
+
+    socket =
+      socket
+      |> assign(:show_all_interactions, show_all)
+      |> push_event("save-all-interactions", %{show_all: show_all})
+      |> then(fn s ->
+        if show_all do
+          assign(s, :all_interactions, Claper.Interactions.list_all_interactions(s.assigns.event))
+        else
+          s
+        end
+      end)
+
+    {:noreply, socket}
+  end
+
+  def handle_event("set-all-interactions", %{"show_all" => show_all}, socket)
+      when is_boolean(show_all) do
+    socket =
+      socket
+      |> assign(:show_all_interactions, show_all)
+      |> then(fn s ->
+        if show_all do
+          assign(s, :all_interactions, Claper.Interactions.list_all_interactions(s.assigns.event))
+        else
+          s
+        end
+      end)
+
+    {:noreply, socket}
+  end
+
+  def handle_event(
+        "reorder-interactions",
+        %{"position" => pos, "keys" => keys},
+        %{assigns: %{event: event, state: state}} = socket
+      )
+      when is_integer(pos) and is_list(keys) do
+    tuples =
+      Enum.map(keys, fn %{"type" => type, "id" => id} -> {type, id} end)
+
+    case Claper.Interactions.reorder(event, pos, tuples) do
+      {:ok, _interactions} ->
+        {:noreply, socket |> interactions_at_position(state.position)}
+
+      {:error, _reason} ->
+        {:noreply, socket |> interactions_at_position(state.position)}
+    end
+  end
+
   # Reorder (Jose, 2026-11-14): a dialog listing this slide's interactions.
   # The new order lives in `:reorder` until Save; Cancel drops it.
   @impl true
@@ -1637,6 +1715,13 @@ defmodule ClaperWeb.EventLive.Manage do
       |> assign(:interactions, interactions)
       |> assign(:current_interaction, active)
       |> assign(:word_cloud_words, word_cloud_words(active))
+      |> then(fn s ->
+        if Map.get(s.assigns, :show_all_interactions, false) do
+          assign(s, :all_interactions, Claper.Interactions.list_all_interactions(event))
+        else
+          s
+        end
+      end)
     end
   end
 

@@ -583,6 +583,19 @@ Hooks.SlideSortable = {
 };
 Hooks.InteractionDrag = {
   mounted() {
+    try {
+      const saved = localStorage.getItem("cc_show_all_interactions");
+      if (saved === "false") {
+        this.pushEvent("set-all-interactions", { show_all: false });
+      }
+    } catch (_) {}
+
+    this.handleEvent("save-all-interactions", ({ show_all }) => {
+      try {
+        localStorage.setItem("cc_show_all_interactions", String(!!show_all));
+      } catch (_) {}
+    });
+
     this.lastInteractionListHeight = null;
     this.interactionListResizeObserver = new ResizeObserver(([entry]) => {
       const height = window.matchMedia("(min-width: 1024px)").matches
@@ -595,17 +608,26 @@ Hooks.InteractionDrag = {
     });
     this.interactionListResizeObserver.observe(this.el);
 
+    this.dragged = null;
+
+    const clearDropIndicators = () => {
+      this.el.querySelectorAll("[data-interaction-id]").forEach((n) => {
+        n.style.boxShadow = "";
+      });
+    };
+
     this.el.addEventListener("dragstart", (e) => {
       const item = e.target.closest("[data-interaction-id]");
       if (!item) return;
+      this.dragged = {
+        id: parseInt(item.dataset.interactionId),
+        type: item.dataset.interactionType,
+        position: parseInt(item.dataset.interactionPosition),
+      };
       e.dataTransfer.effectAllowed = "move";
       e.dataTransfer.setData(
         INTERACTION_DRAG_TYPE,
-        JSON.stringify({
-          id: parseInt(item.dataset.interactionId),
-          type: item.dataset.interactionType,
-          position: parseInt(item.dataset.interactionPosition),
-        }),
+        JSON.stringify(this.dragged),
       );
       const rect = item.getBoundingClientRect();
       const ghost = item.cloneNode(true);
@@ -624,7 +646,67 @@ Hooks.InteractionDrag = {
       setTimeout(() => item.classList.add("opacity-40"), 0);
     });
 
+    this.el.addEventListener("dragover", (e) => {
+      if (!this.dragged) return;
+      const target = e.target.closest("[data-interaction-id]");
+      clearDropIndicators();
+      if (!target) return;
+      const targetPos = parseInt(target.dataset.interactionPosition);
+      const targetId = parseInt(target.dataset.interactionId);
+      const targetType = target.dataset.interactionType;
+      if (targetPos !== this.dragged.position) return;
+      if (targetId === this.dragged.id && targetType === this.dragged.type) return;
+
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      const rect = target.getBoundingClientRect();
+      const before = e.clientY < rect.top + rect.height / 2;
+      target.style.boxShadow = before
+        ? "0 -2px 0 0 #3b82f6"
+        : "0 2px 0 0 #3b82f6";
+    });
+
+    this.el.addEventListener("drop", (e) => {
+      if (!this.dragged) return;
+      const target = e.target.closest("[data-interaction-id]");
+      clearDropIndicators();
+      if (!target) return;
+      const targetPos = parseInt(target.dataset.interactionPosition);
+      const targetId = parseInt(target.dataset.interactionId);
+      const targetType = target.dataset.interactionType;
+      if (targetPos !== this.dragged.position) return;
+      if (targetId === this.dragged.id && targetType === this.dragged.type) return;
+
+      e.preventDefault();
+      const rect = target.getBoundingClientRect();
+      const before = e.clientY < rect.top + rect.height / 2;
+
+      const siblings = Array.from(
+        this.el.querySelectorAll(`[data-interaction-position="${targetPos}"]`),
+      ).map((el) => ({
+        type: el.dataset.interactionType,
+        id: parseInt(el.dataset.interactionId),
+      }));
+
+      const draggedKey = { type: this.dragged.type, id: this.dragged.id };
+      const remaining = siblings.filter(
+        (s) => !(s.type === draggedKey.type && s.id === draggedKey.id),
+      );
+      const idx = remaining.findIndex(
+        (s) => s.type === targetType && s.id === targetId,
+      );
+      if (idx === -1) return;
+      remaining.splice(before ? idx : idx + 1, 0, draggedKey);
+
+      this.pushEvent("reorder-interactions", {
+        position: targetPos,
+        keys: remaining,
+      });
+    });
+
     this.el.addEventListener("dragend", () => {
+      this.dragged = null;
+      clearDropIndicators();
       this.el
         .querySelectorAll("[data-interaction-id]")
         .forEach((n) => n.classList.remove("opacity-40"));

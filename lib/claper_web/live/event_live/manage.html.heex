@@ -658,7 +658,10 @@
           <.live_component
             id="interaction-list"
             module={ClaperWeb.EventLive.ManageInteractionListComponent}
-            interactions={@interactions}
+            interactions={if @show_all_interactions, do: @all_interactions, else: @interactions}
+            show_all_interactions={@show_all_interactions}
+            current_position={@state.position}
+            has_slides={@event.presentation_file.length > 0}
             event_code={@event.code}
             transcription_config={@transcription_config}
             transcription_globally_enabled={@transcription_globally_enabled}

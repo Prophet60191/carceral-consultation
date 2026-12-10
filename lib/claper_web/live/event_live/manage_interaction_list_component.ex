@@ -90,6 +90,19 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
           <path d="M7.5 16.5l9 -9" />
         </svg>
         <span class="font-bold text-sm text-base-content">{gettext("Interactions")}</span>
+        <label
+          :if={@has_slides}
+          class="ml-auto flex items-center gap-1.5 cursor-pointer select-none"
+          title={gettext("Show all interactions across every slide in order")}
+        >
+          <span class="text-xs font-medium text-muted">{gettext("All")}</span>
+          <input
+            type="checkbox"
+            class="switch switch-sm"
+            checked={@show_all_interactions}
+            phx-click="toggle-all-interactions"
+          />
+        </label>
       </div>
 
       <%!-- One "Add" combobox in place of the Poll / Form / Quiz / More chips,
@@ -237,37 +250,6 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
             </svg>
           </:option>
         </ClaperWeb.Component.Combobox.combobox>
-        <%!-- Reorder this slide's interactions (Jose, 2026-11-14); handled by
-             the manage page, which owns the dialog --%>
-        <button
-          type="button"
-          id="open-reorder"
-          phx-click="open-reorder"
-          disabled={length(@interactions) < 2}
-          aria-label={gettext("Reorder")}
-          data-tooltip={
-            if length(@interactions) < 2,
-              do: gettext("Add a second interaction to this slide to reorder."),
-              else: gettext("Change the order of this slide's interactions.")
-          }
-          class="btn btn-outline btn-square shrink-0"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="size-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M3 7.5 7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5"
-            />
-          </svg>
-        </button>
       </div>
 
       <div
@@ -339,7 +321,9 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
           <path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 12h6l-6 8h6" /><path d="M14 4h6l-6 8h6" />
         </svg>
         <p class="text-sm text-center">
-          {gettext("No interactions on this slide")}
+          {if @show_all_interactions,
+            do: gettext("No interactions yet"),
+            else: gettext("No interactions on this slide")}
         </p>
       </div>
 
@@ -349,11 +333,35 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
           data-interaction-id={interaction.id}
           data-interaction-type={type_key(interaction)}
           data-interaction-position={interaction.position}
-          class="switch-card overflow-hidden cursor-grab active:cursor-grabbing"
+          class={[
+            "switch-card overflow-hidden cursor-grab active:cursor-grabbing",
+            @show_all_interactions && interaction.position == @current_position &&
+              "ring-2 ring-primary !border-primary"
+          ]}
         >
           <div class="flex min-w-0 flex-1 flex-col gap-0.5 leading-snug">
-            <span class="truncate text-sm font-medium text-base-content">{interaction.title}</span>
-            <span class="truncate text-xs text-muted">{type_label(interaction)}</span>
+            <button
+              :if={@has_slides}
+              type="button"
+              phx-click="jump-to-slide"
+              phx-value-page={interaction.position}
+              draggable="false"
+              title={"#{gettext("Jump to Slide")} #{interaction.position + 1}"}
+              class="truncate text-left text-sm font-medium text-base-content hover:underline cursor-pointer"
+            >
+              {interaction.title}
+            </button>
+            <span
+              :if={!@has_slides}
+              class="truncate text-sm font-medium text-base-content"
+            >
+              {interaction.title}
+            </span>
+            <span class="truncate text-xs text-muted">
+              {if @show_all_interactions and @has_slides,
+                do: "#{gettext("Slide")} #{interaction.position + 1} · #{type_label(interaction)}",
+                else: type_label(interaction)}
+            </span>
           </div>
 
           <.link

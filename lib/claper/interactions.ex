@@ -97,6 +97,27 @@ defmodule Claper.Interactions do
   end
 
   @doc """
+  Returns every interaction in the presentation, ordered by slide position
+  and then by each slide's display order.
+  """
+  def list_all_interactions(%Events.Event{
+        presentation_file: %Presentations.PresentationFile{id: presentation_file_id}
+      }) do
+    polls = Polls.list_polls(presentation_file_id)
+    forms = Forms.list_forms(presentation_file_id)
+    embeds = Embeds.list_embeds(presentation_file_id)
+    quizzes = Quizzes.list_quizzes(presentation_file_id)
+    word_clouds = WordClouds.list_word_clouds(presentation_file_id)
+    breakouts = Claper.Breakouts.list_breakouts(presentation_file_id)
+
+    (polls ++ forms ++ embeds ++ quizzes ++ word_clouds ++ breakouts)
+    |> Enum.sort_by(fn %{position: pos, slide_order: order, inserted_at: at} ->
+      {pos || 0, if(is_nil(order), do: 1, else: 0), order || 0,
+       NaiveDateTime.to_gregorian_seconds(at)}
+    end)
+  end
+
+  @doc """
   Orders a slide's interactions: the presenter's order first (`slide_order`),
   then any not ordered yet, oldest first.
   """

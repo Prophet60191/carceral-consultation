@@ -62,6 +62,25 @@ defmodule ClaperWeb.StatController do
   end
 
   @doc """
+  Exports a complete, portable workshop bundle (.zip) containing slides,
+  materials, intro page, settings, and all interactions.
+  """
+  def export_bundle(%{assigns: %{current_user: current_user}} = conn, %{"event_id" => event_id}) do
+    case Claper.WorkshopBundle.export_zip(current_user, event_id) do
+      {:ok, filename, zip_binary} ->
+        send_download(conn, {:binary, zip_binary},
+          filename: filename,
+          content_type: "application/zip"
+        )
+
+      {:error, _reason} ->
+        conn
+        |> put_flash(:error, gettext("Could not export workshop bundle."))
+        |> redirect(to: ~p"/events")
+    end
+  end
+
+  @doc """
   Exports all messages from an event as a CSV file.
   Requires user to be either an event leader or the event owner.
   """

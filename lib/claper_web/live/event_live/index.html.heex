@@ -139,6 +139,23 @@
         </svg>
       </button>
     </div>
+    <button
+      type="button"
+      phx-click="open-import-modal"
+      class="btn btn-outline btn-lg"
+      aria-label={gettext("Import workshop")}
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+      >
+        <path d="M9.25 13.25a.75.75 0 0 0 1.5 0V4.636l2.955 3.129a.75.75 0 0 0 1.09-1.03l-4.25-4.5a.75.75 0 0 0-1.09 0l-4.25 4.5a.75.75 0 1 0 1.09 1.03L9.25 4.636v8.614Z" />
+        <path d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z" />
+      </svg>
+      <span class="hidden xl:inline">{gettext("Import")}</span>
+    </button>
     <.link
       patch={~p"/events/new"}
       class="btn btn-primary btn-lg"
@@ -348,4 +365,56 @@
       />
     </div>
   <% end %>
+</div>
+
+<!-- Import Workshop Bundle Modal -->
+<div
+  :if={@show_import_modal}
+  class="fixed inset-0 z-50 flex items-center justify-center bg-stage/60 p-4"
+  phx-window-keydown="close-import-modal"
+  phx-key="Escape"
+>
+  <div class="w-full max-w-md rounded-xl border border-line-strong bg-base-100 p-6 shadow-xl">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-bold text-base-content">{gettext("Import workshop bundle")}</h2>
+      <button
+        type="button"
+        phx-click="close-import-modal"
+        class="btn btn-ghost btn-square btn-sm"
+        aria-label={gettext("Close")}
+      >
+        ✕
+      </button>
+    </div>
+    <p class="text-sm text-muted mb-4">
+      {gettext(
+        "Upload a .zip file exported from Carceral Consultation to rebuild the slides, handouts, intro page, settings, and all interactions."
+      )}
+    </p>
+    <form phx-submit="import-bundle" phx-change="validate-import" class="space-y-4">
+      <div class="rounded-lg border border-dashed border-line-strong bg-base-200/40 p-4 text-center">
+        <.live_file_input
+          upload={@uploads.bundle}
+          class="file-input file-input-bordered w-full text-sm"
+        />
+      </div>
+      <%= for entry <- @uploads.bundle.entries do %>
+        <div class="text-xs text-base-content">
+          {entry.client_name} ({entry.progress}%)
+        </div>
+      <% end %>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" phx-click="close-import-modal" class="btn btn-ghost">
+          {gettext("Cancel")}
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          disabled={Enum.empty?(@uploads.bundle.entries)}
+        >
+          {gettext("Import")}
+        </button>
+      </div>
+    </form>
+  </div>
 </div>

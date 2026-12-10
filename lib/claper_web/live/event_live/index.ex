@@ -30,6 +30,8 @@ defmodule ClaperWeb.EventLive.Index do
       |> assign(:events, [])
       |> assign(:search_query, "")
       |> assign(:view_mode, valid_view_mode(session["event_view_mode"]))
+      |> assign(:show_import_modal, false)
+      |> allow_upload(:bundle, accept: ~w(.zip), max_entries: 1, max_file_size: 52_428_800)
       |> assign(:temporary_assigns, events: [])
       |> load_events()
 
@@ -58,6 +60,51 @@ defmodule ClaperWeb.EventLive.Index do
     IO.puts("Received unknown message `#{inspect(message)}` in #{__MODULE__} #{inspect(self())}")
 
     {:noreply, socket}
+  end
+
+  @impl true
+  def handle_event("open-import-modal", _params, socket) do
+    {:noreply, assign(socket, :show_import_modal, true)}
+  end
+
+  @impl true
+  def handle_event("close-import-modal", _params, socket) do
+    {:noreply, assign(socket, :show_import_modal, false)}
+  end
+
+  @impl true
+  def handle_event("validate-import", _params, socket) do
+    {:noreply, socket}
+  end
+
+  @impl true
+  def handle_event("import-bundle", _params, %{assigns: %{current_user: current_user}} = socket) do
+    results =
+      consume_uploaded_entries(socket, :bundle, fn %{path: path}, _entry ->
+        {:ok, Claper.WorkshopBundle.import_zip(current_user, path)}
+      end)
+
+    case results do
+      [{:ok, event}] ->
+        {:noreply,
+         socket
+         |> assign(:show_import_modal, false)
+         |> put_flash(:info, gettext("Imported \"%{name}\"", name: event.name))
+         |> refresh_events()}
+
+      [{:error, reason}] ->
+        {:noreply,
+         socket
+         |> assign(:show_import_modal, false)
+         |> put_flash(
+           :error,
+           gettext("Could not import bundle: %{reason}", reason: inspect(reason))
+         )}
+
+      _ ->
+        {:noreply,
+         put_flash(socket, :error, gettext("Please choose a .zip workshop bundle first."))}
+    end
   end
 
   @impl true

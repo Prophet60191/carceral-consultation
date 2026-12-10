@@ -123,6 +123,7 @@ defmodule ClaperWeb.Router do
       post "/export/breakouts/runs/:run_id", StatController, :export_breakout_run
       post "/export/:event_id/messages", StatController, :export_all_messages
       post "/export/:event_id/transcriptions", StatController, :export_transcriptions
+      get "/export/:event_id/bundle", StatController, :export_bundle
 
       live("/events", EventLive.Index, :index)
       live("/events/new", EventLive.Index, :new)

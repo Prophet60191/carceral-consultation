@@ -401,3 +401,15 @@ OAuth device flow (RFC 8628), the way a smart TV links:
 - **Audit Log.** Linking and unlinking are recorded, with the remote's name,
   and shown under Recent activity.
 - Answers are never cached (`Cache-Control: no-store`).
+
+## Workshop bundle import and export
+
+Presenters can export an event as a portable `.zip` bundle (`Claper.WorkshopBundle`) and import it on another copy of Carceral Consultation. Attendee responses, chat messages and user accounts are never included in an export.
+
+Because an uploaded `.zip` is untrusted input, imports pass through six gates before any record or file is written:
+
+- **Pre-unzip inspection (ZIP-bomb & file allowlist):** Before decompressing a single byte, `:zip.table/1` inspects the archive directory. Only `workshop.json`, `slides.pdf`, and `materials/<0-999>.pdf` are permitted; any other entry (scripts, HTML, hidden files, path traversal) is rejected immediately. Archives are capped at 40 entries, 2 MB for `workshop.json`, 25 MB per PDF, and 80 MB total uncompressed (re-checked after decompression against actual byte sizes).
+- **Strict PDF verification:** Every PDF (`slides.pdf` and each material) must carry a valid `%PDF-` header and `%%EOF` trailer, stay within 25 MB, and contain no active PDF script/action tokens (`/JavaScript`, `/JS`, `/Launch`, `/OpenAction`, `/AA`).
+- **SHA-256 checksums & HMAC-SHA256 signature:** Exports record a SHA-256 hash for every bundled PDF inside `workshop.json` and sign the canonical manifest with an HMAC-SHA256 key derived from `SECRET_KEY_BASE`. Imports verify every checksum and reject any tampered or forged signature. Copies sharing `SECRET_KEY_BASE` (such as a local staging copy and production) automatically verify each other's exports; setting `REQUIRE_SIGNED_BUNDLES=true` rejects unsigned third-party bundles outright.
+- **Manifest & URL limits:** Each interaction type is capped (100 polls/forms/embeds/quizzes/word clouds, 30 breakouts, 30 materials). Imported embed links must use `http://` or `https://` and cannot point to `localhost`, `.local`/`.internal`, or private/link-local IP ranges.
+- **Rate limit & Audit Log:** Imports are limited to 10 per hour per signed-in account (`Claper.RateLimit`) and recorded in the Audit Log as `event.imported`.

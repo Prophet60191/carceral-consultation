@@ -31,7 +31,16 @@ defmodule Claper.WorkshopBundle do
   }
 
   @format_version "carceral-consultation-workshop-v1"
+  @signature_domain "carceral-consultation-workshop-bundle-v1"
   @max_uncompressed_bytes 80_000_000
+  @max_manifest_bytes 2_000_000
+  @max_pdf_bytes 25_000_000
+  @max_zip_entries 40
+  @max_interactions_per_type 100
+  @max_breakouts 30
+  @max_materials 30
+  @allowed_entry_regex ~r/^(workshop\.json|slides\.pdf|materials\/[0-9]{1,3}\.pdf)$/
+  @dangerous_pdf_regex ~r/\/(JavaScript|JS|Launch|OpenAction|AA)\b/i
 
   ## Export
 
@@ -183,10 +192,21 @@ defmodule Claper.WorkshopBundle do
       "materials" => material_specs
     }
 
+    binary_entries =
+      if(slides_entry, do: [slides_entry], else: []) ++ material_entries
+
+    checksums =
+      Map.new(binary_entries, fn {name_charlist, bin} ->
+        {to_string(name_charlist), sha256_hex(bin)}
+      end)
+
+    manifest =
+      manifest
+      |> Map.put("checksums", checksums)
+      |> then(fn m -> Map.put(m, "signature", sign_manifest(m)) end)
+
     entries =
-      [{~c"workshop.json", Jason.encode!(manifest, pretty: true)}] ++
-        if(slides_entry, do: [slides_entry], else: []) ++
-        material_entries
+      [{~c"workshop.json", Jason.encode!(manifest, pretty: true)}] ++ binary_entries
 
     case :zip.create(~c"workshop.zip", entries, [:memory]) do
       {:ok, {_name, zip_binary}} ->
@@ -333,38 +353,241 @@ defmodule Claper.WorkshopBundle do
   ## Import
 
   def import_zip(user, zip_path) do
-    with {:ok, raw_entries} <- :zip.unzip(String.to_charlist(zip_path), [:memory]),
+    zip_charlist = String.to_charlist(zip_path)
+
+    with :ok <- inspect_zip_table(zip_charlist),
+         {:ok, raw_entries} <- :zip.unzip(zip_charlist, [:memory]),
          {:ok, file_map} <- validate_zip_entries(raw_entries),
          {:ok, manifest_json} <- fetch_entry(file_map, "workshop.json"),
-         {:ok, manifest} <- Jason.decode(manifest_json),
-         :ok <- validate_format(manifest) do
-      do_import(user, manifest, file_map)
+         {:ok, manifest} <- decode_manifest(manifest_json),
+         :ok <- validate_format(manifest),
+         :ok <- validate_manifest_limits(manifest),
+         :ok <- validate_all_pdfs(file_map),
+         {:ok, verified?} <- verify_integrity(manifest, file_map),
+         {:ok, event} <- do_import(user, manifest, file_map) do
+      {:ok, event, %{verified: verified?}}
     else
       {:error, reason} -> {:error, reason}
     end
   end
 
-  defp validate_zip_entries(entries) do
-    Enum.reduce_while(entries, {:ok, {%{}, 0}}, fn {name_charlist, bin}, {:ok, {acc, total}} ->
-      name = to_string(name_charlist)
-      new_total = total + byte_size(bin)
+  defp inspect_zip_table(zip_charlist) do
+    case :zip.table(zip_charlist) do
+      {:ok, entries} ->
+        file_entries = Enum.filter(entries, &(elem(&1, 0) == :zip_file))
 
-      cond do
-        String.starts_with?(name, "/") or String.contains?(name, "..") ->
-          {:halt, {:error, :invalid_zip_path}}
+        if length(file_entries) > @max_zip_entries do
+          {:error, :too_many_entries}
+        else
+          Enum.reduce_while(file_entries, {:ok, 0}, fn {:zip_file, name_charlist, info, _, _, _},
+                                                       {:ok, total} ->
+            name = to_string(name_charlist)
+            size = elem(info, 1)
+            new_total = total + size
 
-        new_total > @max_uncompressed_bytes ->
-          {:halt, {:error, :bundle_too_large}}
+            cond do
+              not Regex.match?(@allowed_entry_regex, name) ->
+                {:halt, {:error, :invalid_zip_entry}}
 
-        true ->
-          {:cont, {:ok, {Map.put(acc, name, bin), new_total}}}
-      end
-    end)
-    |> case do
-      {:ok, {map, _total}} -> {:ok, map}
-      err -> err
+              name == "workshop.json" and size > @max_manifest_bytes ->
+                {:halt, {:error, :manifest_too_large}}
+
+              String.ends_with?(name, ".pdf") and size > @max_pdf_bytes ->
+                {:halt, {:error, :pdf_too_large}}
+
+              new_total > @max_uncompressed_bytes ->
+                {:halt, {:error, :bundle_too_large}}
+
+              true ->
+                {:cont, {:ok, new_total}}
+            end
+          end)
+          |> case do
+            {:ok, _} -> :ok
+            err -> err
+          end
+        end
+
+      {:error, _} ->
+        {:error, :invalid_zip}
     end
   end
+
+  defp validate_zip_entries(entries) do
+    if length(entries) > @max_zip_entries do
+      {:error, :too_many_entries}
+    else
+      Enum.reduce_while(entries, {:ok, {%{}, 0}}, fn {name_charlist, bin}, {:ok, {acc, total}} ->
+        name = to_string(name_charlist)
+        size = byte_size(bin)
+        new_total = total + size
+
+        cond do
+          String.starts_with?(name, "/") or String.contains?(name, "..") or
+              not Regex.match?(@allowed_entry_regex, name) ->
+            {:halt, {:error, :invalid_zip_entry}}
+
+          name == "workshop.json" and size > @max_manifest_bytes ->
+            {:halt, {:error, :manifest_too_large}}
+
+          String.ends_with?(name, ".pdf") and size > @max_pdf_bytes ->
+            {:halt, {:error, :pdf_too_large}}
+
+          new_total > @max_uncompressed_bytes ->
+            {:halt, {:error, :bundle_too_large}}
+
+          true ->
+            {:cont, {:ok, {Map.put(acc, name, bin), new_total}}}
+        end
+      end)
+      |> case do
+        {:ok, {map, _total}} -> {:ok, map}
+        err -> err
+      end
+    end
+  end
+
+  defp decode_manifest(json) do
+    case Jason.decode(json) do
+      {:ok, map} when is_map(map) -> {:ok, map}
+      _ -> {:error, :invalid_manifest}
+    end
+  end
+
+  defp validate_manifest_limits(manifest) do
+    checks = [
+      {manifest["polls"], @max_interactions_per_type},
+      {manifest["forms"], @max_interactions_per_type},
+      {manifest["embeds"], @max_interactions_per_type},
+      {manifest["quizzes"], @max_interactions_per_type},
+      {manifest["word_clouds"], @max_interactions_per_type},
+      {manifest["breakouts"], @max_breakouts},
+      {manifest["materials"], @max_materials}
+    ]
+
+    if Enum.all?(checks, fn {list, max} ->
+         is_nil(list) or (is_list(list) and length(list) <= max)
+       end) do
+      :ok
+    else
+      {:error, :too_many_items}
+    end
+  end
+
+  defp validate_all_pdfs(file_map) do
+    file_map
+    |> Enum.filter(fn {name, _} -> String.ends_with?(name, ".pdf") end)
+    |> Enum.reduce_while(:ok, fn {_name, bin}, :ok ->
+      case validate_pdf_binary(bin) do
+        :ok -> {:cont, :ok}
+        err -> {:halt, err}
+      end
+    end)
+  end
+
+  defp validate_pdf_binary(bin) when is_binary(bin) do
+    cond do
+      byte_size(bin) == 0 or byte_size(bin) > @max_pdf_bytes ->
+        {:error, :invalid_pdf}
+
+      not String.starts_with?(bin, "%PDF-") ->
+        {:error, :invalid_pdf}
+
+      not String.contains?(bin, "%%EOF") ->
+        {:error, :invalid_pdf}
+
+      Regex.match?(@dangerous_pdf_regex, bin) ->
+        {:error, :unsafe_pdf_content}
+
+      true ->
+        :ok
+    end
+  end
+
+  defp verify_integrity(manifest, file_map) do
+    with :ok <- verify_checksums(manifest["checksums"], file_map) do
+      verify_signature(manifest)
+    end
+  end
+
+  defp verify_checksums(nil, _file_map), do: :ok
+
+  defp verify_checksums(checksums, file_map) when is_map(checksums) do
+    pdf_files =
+      file_map
+      |> Enum.filter(fn {name, _} -> String.ends_with?(name, ".pdf") end)
+
+    all_match? =
+      Enum.all?(pdf_files, fn {name, bin} ->
+        case Map.get(checksums, name) do
+          expected when is_binary(expected) ->
+            Plug.Crypto.secure_compare(sha256_hex(bin), String.downcase(expected))
+
+          _ ->
+            false
+        end
+      end)
+
+    if all_match?, do: :ok, else: {:error, :checksum_mismatch}
+  end
+
+  defp verify_checksums(_, _), do: {:error, :checksum_mismatch}
+
+  defp verify_signature(%{"signature" => sig} = manifest) when is_binary(sig) and sig != "" do
+    expected = sign_manifest(Map.delete(manifest, "signature"))
+
+    if Plug.Crypto.secure_compare(expected, String.downcase(sig)) do
+      {:ok, true}
+    else
+      {:error, :invalid_signature}
+    end
+  end
+
+  defp verify_signature(_) do
+    if require_signed_bundles?() do
+      {:error, :unsigned_bundle}
+    else
+      {:ok, false}
+    end
+  end
+
+  defp require_signed_bundles? do
+    System.get_env("REQUIRE_SIGNED_BUNDLES") in ["true", "1", "yes"]
+  end
+
+  defp sha256_hex(bin) do
+    :crypto.hash(:sha256, bin) |> Base.encode16(case: :lower)
+  end
+
+  defp sign_manifest(manifest) do
+    payload = manifest |> Map.delete("signature") |> canonical_json()
+    :crypto.mac(:hmac, :sha256, signing_key(), payload) |> Base.encode16(case: :lower)
+  end
+
+  defp signing_key do
+    secret =
+      Application.get_env(:claper, ClaperWeb.Endpoint)[:secret_key_base] ||
+        System.get_env("SECRET_KEY_BASE") ||
+        "fallback-dev-key"
+
+    :crypto.hash(:sha256, @signature_domain <> ":" <> secret)
+  end
+
+  defp canonical_json(value) when is_map(value) do
+    pairs =
+      value
+      |> Enum.map(fn {k, v} -> {to_string(k), v} end)
+      |> Enum.sort_by(&elem(&1, 0))
+      |> Enum.map(fn {k, v} -> Jason.encode!(k) <> ":" <> canonical_json(v) end)
+
+    "{" <> Enum.join(pairs, ",") <> "}"
+  end
+
+  defp canonical_json(value) when is_list(value) do
+    "[" <> Enum.map_join(value, ",", &canonical_json/1) <> "]"
+  end
+
+  defp canonical_json(value), do: Jason.encode!(value)
 
   defp fetch_entry(file_map, key) do
     case Map.fetch(file_map, key) do
@@ -580,7 +803,7 @@ defmodule Claper.WorkshopBundle do
   end
 
   defp import_embeds(pf, embeds) do
-    for e <- embeds do
+    for e <- embeds, safe_embed_url?(e["link"]) do
       attrs = %{
         "presentation_file_id" => pf.id,
         "title" => e["title"],
@@ -594,6 +817,42 @@ defmodule Claper.WorkshopBundle do
         {:ok, created} -> set_slide_order(created, e["slide_order"])
         _ -> :ok
       end
+    end
+  end
+
+  defp safe_embed_url?(url) when is_binary(url) do
+    case URI.parse(String.trim(url)) do
+      %URI{scheme: scheme, host: host}
+      when scheme in ["http", "https"] and is_binary(host) and host != "" ->
+        not private_or_local_host?(host)
+
+      _ ->
+        false
+    end
+  end
+
+  defp safe_embed_url?(_), do: false
+
+  defp private_or_local_host?(host) do
+    down = String.downcase(host)
+
+    cond do
+      down in ["localhost", "0.0.0.0"] or String.ends_with?(down, ".local") or
+          String.ends_with?(down, ".internal") ->
+        true
+
+      true ->
+        case :inet.parse_address(String.to_charlist(down)) do
+          {:ok, {127, _, _, _}} -> true
+          {:ok, {10, _, _, _}} -> true
+          {:ok, {192, 168, _, _}} -> true
+          {:ok, {169, 254, _, _}} -> true
+          {:ok, {172, b, _, _}} when b >= 16 and b <= 31 -> true
+          {:ok, {0, 0, 0, 0, 0, 0, 0, 1}} -> true
+          {:ok, {a, _, _, _, _, _, _, _}} when a >= 0xFC00 and a <= 0xFDFF -> true
+          {:ok, {a, _, _, _, _, _, _, _}} when a >= 0xFE80 and a <= 0xFEBF -> true
+          _ -> false
+        end
     end
   end
 

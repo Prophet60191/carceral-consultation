@@ -79,31 +79,47 @@ defmodule ClaperWeb.EventLive.Index do
 
   @impl true
   def handle_event("import-bundle", _params, %{assigns: %{current_user: current_user}} = socket) do
-    results =
-      consume_uploaded_entries(socket, :bundle, fn %{path: path}, _entry ->
-        {:ok, Claper.WorkshopBundle.import_zip(current_user, path)}
-      end)
-
-    case results do
-      [{:ok, event}] ->
-        {:noreply,
-         socket
-         |> assign(:show_import_modal, false)
-         |> put_flash(:info, gettext("Imported \"%{name}\"", name: event.name))
-         |> refresh_events()}
-
-      [{:error, reason}] ->
+    case Claper.RateLimit.hit("import:user:#{current_user.id}", :timer.hours(1), 10) do
+      {:deny, _} ->
         {:noreply,
          socket
          |> assign(:show_import_modal, false)
          |> put_flash(
            :error,
-           gettext("Could not import bundle: %{reason}", reason: inspect(reason))
+           gettext("Too many imports in the last hour. Please wait before trying again.")
          )}
 
-      _ ->
-        {:noreply,
-         put_flash(socket, :error, gettext("Please choose a .zip workshop bundle first."))}
+      {:allow, _} ->
+        results =
+          consume_uploaded_entries(socket, :bundle, fn %{path: path}, _entry ->
+            {:ok, Claper.WorkshopBundle.import_zip(current_user, path)}
+          end)
+
+        case results do
+          [{:ok, event, %{verified: verified?}}] ->
+            audit(socket, "event.imported", event)
+
+            msg =
+              if verified?,
+                do: gettext("Imported \"%{name}\" (verified bundle)", name: event.name),
+                else: gettext("Imported \"%{name}\" (unverified bundle)", name: event.name)
+
+            {:noreply,
+             socket
+             |> assign(:show_import_modal, false)
+             |> put_flash(:info, msg)
+             |> refresh_events()}
+
+          [{:error, reason}] ->
+            {:noreply,
+             socket
+             |> assign(:show_import_modal, false)
+             |> put_flash(:error, import_error_message(reason))}
+
+          _ ->
+            {:noreply,
+             put_flash(socket, :error, gettext("Please choose a .zip workshop bundle first."))}
+        end
     end
   end
 
@@ -316,11 +332,62 @@ defmodule ClaperWeb.EventLive.Index do
     |> load_events()
   end
 
-  # Audit Log (docs/SECURITY.md): an owner deleting or ending their event
+  # Audit Log (docs/SECURITY.md): an owner deleting, ending or importing an event
   defp audit(socket, action, event) do
     ClaperWeb.AuditContext.record(socket, action,
       resource: {"event", event.id},
       metadata: %{event_name: event.name, code: event.code}
     )
   end
+
+  defp import_error_message(:invalid_zip),
+    do: gettext("Could not read that file as a .zip archive.")
+
+  defp import_error_message(:invalid_zip_entry),
+    do:
+      gettext(
+        "Import blocked: the archive contains unexpected or disallowed files. Only workshop.json, slides.pdf, and materials PDFs are allowed."
+      )
+
+  defp import_error_message(:too_many_entries),
+    do: gettext("Import blocked: the archive contains too many files.")
+
+  defp import_error_message(:bundle_too_large),
+    do: gettext("Import blocked: uncompressed archive exceeds the 80 MB limit.")
+
+  defp import_error_message(:manifest_too_large),
+    do: gettext("Import blocked: workshop.json exceeds the 2 MB limit.")
+
+  defp import_error_message(:pdf_too_large),
+    do: gettext("Import blocked: a PDF inside the bundle exceeds the 25 MB limit.")
+
+  defp import_error_message(:invalid_pdf),
+    do: gettext("Import blocked: a PDF inside the bundle is invalid or corrupted.")
+
+  defp import_error_message(:unsafe_pdf_content),
+    do:
+      gettext(
+        "Import blocked: a PDF inside the bundle contains disallowed active scripts or actions."
+      )
+
+  defp import_error_message(:checksum_mismatch),
+    do: gettext("Import blocked: a file inside the bundle failed SHA-256 integrity verification.")
+
+  defp import_error_message(:invalid_signature),
+    do:
+      gettext(
+        "Import blocked: the bundle signature is invalid (the file may have been modified)."
+      )
+
+  defp import_error_message(:unsigned_bundle),
+    do: gettext("Import blocked: this server requires signed workshop bundles.")
+
+  defp import_error_message(:too_many_items),
+    do: gettext("Import blocked: the bundle exceeds the maximum allowed number of interactions.")
+
+  defp import_error_message(:unsupported_bundle_format),
+    do: gettext("Unsupported workshop bundle version.")
+
+  defp import_error_message(_),
+    do: gettext("Could not import that workshop bundle.")
 end

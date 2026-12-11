@@ -280,7 +280,61 @@ defmodule ClaperWeb.Landing do
           </div>
         </div>
 
-        <footer class="landing-showcase-cta mt-20">
+        <section class="landing-story mt-20" aria-labelledby="story-heading">
+          <div class="max-w-2xl">
+            <p class="landing-eyebrow">{gettext("Under the hood")}</p>
+            <h3 id="story-heading" class="mt-2 text-2xl font-bold text-base-content sm:text-3xl">
+              {gettext("Built on open source, redesigned for real workshops.")}
+            </h3>
+            <p class="mt-3 text-base leading-7 text-muted">
+              {gettext("This platform began as")}
+              <a
+                href="https://github.com/ClaperCo/Claper"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-base-content underline underline-offset-4 hover:opacity-80"
+              >
+                Claper
+              </a>{gettext(", an open-source audience-response tool (AGPL-3.0). Jose rebuilt the interface and extended the software to fit the realities of live teaching, law-school clinics, and community workshops.")}
+            </p>
+          </div>
+
+          <dl class="landing-story-grid mt-8">
+            <div class="landing-story-item">
+              <dt class="text-base font-semibold text-base-content">
+                {gettext("Redesigned for calm & clarity")}
+              </dt>
+              <dd class="mt-2 text-sm leading-6 text-muted">
+                {gettext("Replaced the original layout with a warm, high-contrast editorial interface in light and dark themes, phone-first controls, and zero account friction for attendees.")}
+              </dd>
+            </div>
+            <div class="landing-story-item">
+              <dt class="text-base font-semibold text-base-content">
+                {gettext("Extended beyond simple polls")}
+              </dt>
+              <dd class="mt-2 text-sm leading-6 text-muted">
+                {gettext("Added structured breakout groups and case-study packets, live word clouds, anonymous Q&A moderation, live captions, take-home reading materials, and signed portable workshop bundles.")}
+              </dd>
+            </div>
+            <div class="landing-story-item">
+              <dt class="text-base font-semibold text-base-content">
+                {gettext("Self-hosted & privacy-first")}
+              </dt>
+              <dd class="mt-2 text-sm leading-6 text-muted">
+                {gettext("Hosted directly on Carceral Consultation infrastructure—no third-party trackers, no ads, and no attendee data sold or kept beyond the session.")}
+              </dd>
+            </div>
+          </dl>
+
+          <p class="mt-6 text-sm">
+            <a href="/about" class="inline-flex items-center gap-1.5 font-medium text-base-content underline-offset-4 hover:underline">
+              <span>{gettext("Read about the open-source license & source code")}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        </section>
+
+        <footer class="landing-showcase-cta mt-12">
           <div>
             <h3 class="text-2xl font-bold text-base-content sm:text-3xl">
               {gettext("Ready to join a session or host one?")}

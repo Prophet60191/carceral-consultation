@@ -4,9 +4,28 @@
      ClaperWeb.Privacy and the Brand page, so the page stays true for any copy. --%>
 <main class="min-h-screen bg-base-100 px-4 py-10 sm:py-16">
   <div class="mx-auto flex max-w-2xl flex-col gap-6">
-    <a href={~p"/"} class="self-start">
-      <ClaperWeb.Wordmark.mark size={:md} class="text-base-content" />
-    </a>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <a href={~p"/"} class="self-start">
+        <ClaperWeb.Wordmark.mark size={:md} class="text-base-content" />
+      </a>
+      <a href={~p"/"} class="btn btn-ghost btn-sm">
+        <svg
+          class="size-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+        {gettext("Back")}
+      </a>
+    </div>
 
     <section class="panel flex flex-col gap-3 p-6" id="privacy-intro">
       <h1 class="text-2xl font-bold text-base-content">{gettext("Privacy")}</h1>

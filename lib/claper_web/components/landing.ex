@@ -48,6 +48,7 @@ defmodule ClaperWeb.Landing do
       )
 
     ~H"""
+    <div class="landing-page">
     <div class="landing" data-landing-root data-landing-initial={@initial}>
       <%!-- Over the photo: drawn in its (dark) theme --%>
       <nav
@@ -102,7 +103,14 @@ defmodule ClaperWeb.Landing do
           <p class="landing-photo-extra text-base leading-7 text-base-content lg:text-lg lg:leading-8">
             {@description}
           </p>
-          <p class="landing-photo-extra flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <p class="landing-photo-extra flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <a
+              href="#see-the-app"
+              class="inline-flex items-center gap-1.5 font-medium text-base-content underline-offset-4 hover:underline"
+            >
+              <span>{gettext("See the app")}</span>
+              <span aria-hidden="true">↓</span>
+            </a>
             <a
               href="/about"
               class="text-muted underline-offset-4 hover:text-base-content hover:underline"
@@ -166,6 +174,157 @@ defmodule ClaperWeb.Landing do
           </div>
         </div>
       </section>
+    </div>
+
+    <section id="see-the-app" class="landing-showcase" aria-labelledby="showcase-heading">
+      <div class="landing-showcase-inner">
+        <header class="max-w-2xl">
+          <p class="landing-eyebrow">{gettext("Inside a live session")}</p>
+          <h2 id="showcase-heading" class="mt-3 text-3xl font-bold tracking-tight text-base-content sm:text-4xl lg:text-5xl">
+            {gettext("Built for rooms where everyone participates.")}
+          </h2>
+          <p class="mt-4 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            {gettext("Participants join from their phones with a room code—no download, no account required. Follow the slides live, vote in real time, and ask the questions people hesitate to say out loud.")}
+          </p>
+        </header>
+
+        <div class="mt-14 space-y-16 lg:mt-20 lg:space-y-24">
+          <article class="landing-feature">
+            <div class="landing-feature-copy">
+              <p class="landing-eyebrow">{gettext("01 · Live polls")}</p>
+              <h3 class="mt-2 text-2xl font-bold text-base-content sm:text-3xl">
+                {gettext("Gauge the room in seconds.")}
+              </h3>
+              <p class="mt-3 text-base leading-7 text-muted">
+                {gettext("Launch a question right over the current slide. Attendees tap their answer on their phone while the percentages update live on screen.")}
+              </p>
+            </div>
+            <figure class="landing-frame">
+              <img
+                src={~p"/images/landing/poll-desktop.webp"}
+                alt={gettext("Live poll overlay on a workshop slide showing real-time audience percentages")}
+                width="1024"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </article>
+
+          <article class="landing-feature landing-feature-reverse">
+            <div class="landing-feature-copy">
+              <p class="landing-eyebrow">{gettext("02 · Word clouds")}</p>
+              <h3 class="mt-2 text-2xl font-bold text-base-content sm:text-3xl">
+                {gettext("Surface the language in the room.")}
+              </h3>
+              <p class="mt-3 text-base leading-7 text-muted">
+                {gettext("Invite a word or short phrase from every seat. Shared themes grow in real time so the conversation starts from what the audience actually thinks.")}
+              </p>
+            </div>
+            <figure class="landing-frame">
+              <img
+                src={~p"/images/landing/wordcloud-desktop.webp"}
+                alt={gettext("Live audience word cloud displaying weighted responses over a workshop slide")}
+                width="1024"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </article>
+
+          <div class="landing-phones-grid">
+            <article class="landing-phone-card">
+              <figure class="landing-phone-frame">
+                <img
+                  src={~p"/images/landing/quiz-mobile.webp"}
+                  alt={gettext("Mobile attendee view of an interactive multiple-choice workshop quiz")}
+                  width="473"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="mt-6">
+                <p class="landing-eyebrow">{gettext("03 · Knowledge checks")}</p>
+                <h3 class="mt-2 text-xl font-bold text-base-content sm:text-2xl">
+                  {gettext("Quizzes & guided exercises")}
+                </h3>
+                <p class="mt-2 text-base leading-7 text-muted">
+                  {gettext("Turn dense legal and policy material into active discussion with multiple-choice checks, case studies, and breakout prompts.")}
+                </p>
+              </div>
+            </article>
+
+            <article class="landing-phone-card">
+              <figure class="landing-phone-frame">
+                <img
+                  src={~p"/images/landing/qa-mobile.webp"}
+                  alt={gettext("Mobile attendee view of the anonymous live Q&A stream with pinned and upvoted questions")}
+                  width="473"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="mt-6">
+                <p class="landing-eyebrow">{gettext("04 · Anonymous Q&A")}</p>
+                <h3 class="mt-2 text-xl font-bold text-base-content sm:text-2xl">
+                  {gettext("Every seat has a voice")}
+                </h3>
+                <p class="mt-2 text-base leading-7 text-muted">
+                  {gettext("Participants submit questions anonymously or by name, upvote peers, and send live reactions—so quiet rooms open up.")}
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="landing-showcase-cta mt-20">
+          <div>
+            <h3 class="text-2xl font-bold text-base-content sm:text-3xl">
+              {gettext("Ready to join a session or host one?")}
+            </h3>
+            <p class="mt-2 text-base text-muted">
+              {gettext("Enter a room code to join right now, or explore presentations and workshops.")}
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button
+              type="button"
+              data-landing-open="join"
+              aria-controls="landing-panel"
+              class="btn btn-primary"
+            >
+              {gettext("Join event")}
+            </button>
+            <a
+              href="https://carceralconsultation.com/speaking"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              {gettext("Book a workshop")}
+            </a>
+          </div>
+        </footer>
+
+        <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted">
+          <span>Carceral Consultation</span>
+          <div class="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="https://carceralconsultation.com" class="hover:text-base-content hover:underline underline-offset-4">
+              carceralconsultation.com
+            </a>
+            <a href="/about" class="hover:text-base-content hover:underline underline-offset-4">
+              {gettext("About this app")}
+            </a>
+            <a href={ClaperWeb.Privacy.url()} class="hover:text-base-content hover:underline underline-offset-4">
+              {gettext("Privacy")}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
     </div>
     """
   end

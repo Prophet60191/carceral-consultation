@@ -43,6 +43,10 @@ function show(panel, { focus = true } = {}) {
 }
 
 function open(panel) {
+  if (window.scrollY > 10) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  }
   if (panelFromLocation(landing()) === panel) return show(panel);
   history.pushState({ landing: panel }, "", HASHES[panel]);
   show(panel);

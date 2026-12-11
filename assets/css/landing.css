@@ -263,6 +263,10 @@ html:not([data-landing]) .landing:is([data-landing-initial="join"], [data-landin
     gap: 3.5rem;
   }
 
+  .landing-feature-reverse {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  }
+
   .landing-feature-reverse .landing-feature-copy {
     order: 2;
   }

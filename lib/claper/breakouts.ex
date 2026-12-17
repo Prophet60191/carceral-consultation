@@ -44,20 +44,29 @@ defmodule Claper.Breakouts do
     end
   end
 
+  @doc "An event's breakouts in slide order, with `running` set like on a slide."
   def list_breakouts(presentation_file_id) do
     from(b in Breakout,
       where: b.presentation_file_id == ^presentation_file_id,
       order_by: [asc: b.position, asc: b.id]
     )
+    |> with_running()
     |> Repo.all()
   end
 
   @doc "Breakouts on a slide, with `running` set when one of them is under way."
   def list_breakouts_at_position(presentation_file_id, position) do
     from(b in Breakout,
-      as: :breakout,
       where: b.presentation_file_id == ^presentation_file_id and b.position == ^position,
-      order_by: [asc: b.id],
+      order_by: [asc: b.id]
+    )
+    |> with_running()
+    |> Repo.all()
+  end
+
+  defp with_running(query) do
+    from(b in query,
+      as: :breakout,
       select_merge: %{
         running:
           exists(
@@ -66,7 +75,6 @@ defmodule Claper.Breakouts do
           )
       }
     )
-    |> Repo.all()
   end
 
   @doc "The breakout under way in an event (by its presentation), with its run, or nil."

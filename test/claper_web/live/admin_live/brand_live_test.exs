@@ -69,6 +69,23 @@ defmodule ClaperWeb.AdminLive.BrandLiveTest do
     refute signin =~ "Carceral"
   end
 
+  test "the landing page links to the organization's website only when it's set" do
+    page = build_conn() |> get(~p"/users/log_in") |> html_response(200)
+    refute page =~ "Book a workshop"
+
+    Application.put_env(:claper, ClaperWeb.Landing,
+      website_url: "https://example.org",
+      booking_url: "https://example.org/workshops"
+    )
+
+    on_exit(fn -> Application.delete_env(:claper, ClaperWeb.Landing) end)
+
+    page = build_conn() |> get(~p"/users/log_in") |> html_response(200)
+    assert page =~ ~s(href="https://example.org")
+    assert page =~ ~s(href="https://example.org/workshops")
+    assert page =~ "Book a workshop"
+  end
+
   test "an administrator sets the privacy contact; a wrong address is refused", %{conn: conn} do
     {conn, _admin} = admin_conn(conn)
     {:ok, view, _html} = live(conn, ~p"/admin/brand")

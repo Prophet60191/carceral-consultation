@@ -8,6 +8,7 @@
 #   Cloudflare tunnel arrives from (the gateway, 10.89.40.1) never changes:
 #   REMOTE_IP_PROXIES trusts exactly that address (docs/SECURITY.md).
 # - Both containers come back after a reboot.
+# - The landing page links to the organization's own website.
 services:
   db:
     restart: unless-stopped
@@ -15,6 +16,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
   app:
     restart: unless-stopped
+    environment:
+      WEBSITE_URL: https://carceralconsultation.com
+      BOOKING_URL: https://carceralconsultation.com/speaking
 
 networks:
   claper-net:

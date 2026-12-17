@@ -481,7 +481,7 @@ defmodule ClaperWeb.EventLiveTest do
   describe "Manage" do
     setup [:register_and_log_in_user, :create_event]
 
-    test "Reorder lists this slide's interactions and saves a new order", %{
+    test "dragging an interaction saves the slide's new order", %{
       conn: conn,
       presentation_file: presentation_file
     } do
@@ -490,46 +490,46 @@ defmodule ClaperWeb.EventLiveTest do
       second = Claper.PollsFixtures.poll_fixture(Map.put(on, :title, "Second poll"))
 
       {:ok, manage_live, _html} = live(conn, ~p"/e/#{presentation_file.event.code}/manage")
-      refute has_element?(manage_live, "#reorder-modal")
+      assert listed_before?(manage_live, "First poll", "Second poll")
 
-      manage_live |> element("#open-reorder") |> render_click()
-      assert has_element?(manage_live, "#reorder-modal li:nth-child(1)", "First poll")
+      # What the InteractionList hook sends on drop
+      render_hook(manage_live, "reorder-interactions", %{
+        "position" => 0,
+        "keys" => [
+          %{"type" => "poll", "id" => second.id},
+          %{"type" => "poll", "id" => first.id}
+        ]
+      })
 
-      # Cancel leaves the order alone.
-      manage_live
-      |> element("#reorder-poll-#{second.id} button[phx-value-dir=up]")
-      |> render_click()
-
-      assert has_element?(manage_live, "#reorder-modal li:nth-child(1)", "Second poll")
-      manage_live |> element("#reorder-modal .modal-box button", "Cancel") |> render_click()
-      refute has_element?(manage_live, "#reorder-modal")
-      assert Claper.Polls.get_poll!(first.id).slide_order == nil
-
-      # Save keeps it, and the list follows.
-      manage_live |> element("#open-reorder") |> render_click()
-
-      manage_live
-      |> element("#reorder-poll-#{second.id} button[phx-value-dir=up]")
-      |> render_click()
-
-      manage_live |> element("#reorder-save") |> render_click()
-      refute has_element?(manage_live, "#reorder-modal")
       assert Claper.Polls.get_poll!(second.id).slide_order == 0
       assert Claper.Polls.get_poll!(first.id).slide_order == 1
-
-      html = manage_live |> element("#interaction-drag-list") |> render()
-      [before, _] = String.split(html, "First poll", parts: 2)
-      assert before =~ "Second poll"
+      assert listed_before?(manage_live, "Second poll", "First poll")
     end
 
-    test "Reorder is unavailable with fewer than two interactions", %{
+    test "a drop from an out-of-date list changes nothing", %{
       conn: conn,
       presentation_file: presentation_file
     } do
+      on = %{presentation_file_id: presentation_file.id, position: 0, enabled: false}
+      first = Claper.PollsFixtures.poll_fixture(Map.put(on, :title, "First poll"))
+      second = Claper.PollsFixtures.poll_fixture(Map.put(on, :title, "Second poll"))
+
       {:ok, manage_live, _html} = live(conn, ~p"/e/#{presentation_file.event.code}/manage")
-      assert manage_live |> element("#open-reorder") |> render() =~ "disabled"
-      render_click(manage_live, "open-reorder", %{})
-      refute has_element?(manage_live, "#reorder-modal")
+
+      render_hook(manage_live, "reorder-interactions", %{
+        "position" => 0,
+        "keys" => [%{"type" => "poll", "id" => second.id}]
+      })
+
+      assert Claper.Polls.get_poll!(first.id).slide_order == nil
+      assert Claper.Polls.get_poll!(second.id).slide_order == nil
+      assert listed_before?(manage_live, "First poll", "Second poll")
+    end
+
+    defp listed_before?(view, one, other) do
+      html = view |> element("#interaction-drag-list") |> render()
+      [before, _] = String.split(html, other, parts: 2)
+      before =~ one
     end
 
     test "the header copies the attendees' link and the code, with one button style", %{

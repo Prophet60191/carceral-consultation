@@ -351,10 +351,7 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
             >
               {interaction.title}
             </button>
-            <span
-              :if={!@has_slides}
-              class="truncate text-sm font-medium text-base-content"
-            >
+            <span :if={!@has_slides} class="truncate text-sm font-medium text-base-content">
               {interaction.title}
             </span>
             <span class="truncate text-xs text-muted">

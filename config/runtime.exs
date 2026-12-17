@@ -310,6 +310,12 @@ config :claper, :mail,
   # Empty: emails come from the brand's name (Claper.Branding.mail_from/0)
   from_name: get_var_from_path_or_env(config_dir, "MAIL_FROM_NAME", nil)
 
+# The organization's own website and its page for booking a workshop, linked
+# from the landing page. Unset: no link.
+config :claper, ClaperWeb.Landing,
+  website_url: get_var_from_path_or_env(config_dir, "WEBSITE_URL", nil),
+  booking_url: get_var_from_path_or_env(config_dir, "BOOKING_URL", nil)
+
 config :claper, ClaperWeb.MailboxGuard,
   username: get_var_from_path_or_env(config_dir, "MAILBOX_USER", nil),
   password: get_var_from_path_or_env(config_dir, "MAILBOX_PASSWORD", nil),

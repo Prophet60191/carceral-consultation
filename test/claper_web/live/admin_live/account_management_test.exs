@@ -51,6 +51,16 @@ defmodule ClaperWeb.AdminLive.AccountManagementTest do
     token
   end
 
+  # Past the 15 minutes that count as a recent sign-in
+  defp signed_in_an_hour_ago(user) do
+    at = NaiveDateTime.utc_now() |> NaiveDateTime.add(-3600) |> NaiveDateTime.truncate(:second)
+
+    Repo.update_all(
+      from(t in Accounts.UserToken, where: t.user_id == ^user.id and t.context == "session"),
+      set: [inserted_at: at]
+    )
+  end
+
   defp invite(attrs \\ %{}) do
     attrs =
       Map.merge(
@@ -170,6 +180,48 @@ defmodule ClaperWeb.AdminLive.AccountManagementTest do
 
       assert Administration.get_invited_user(old_token) == nil
       assert [_] = logs("admin.invitation_resent")
+    end
+
+    test "doesn't ask for the password again, however long ago the sign-in was",
+         %{conn: conn, admin: admin} do
+      signed_in_an_hour_ago(admin)
+      email = unique_user_email()
+      {:ok, view, _} = live(conn, ~p"/admin/users/new")
+
+      view
+      |> form("#user-form", %{
+        "user" => %{
+          "first_name" => "Ada",
+          "last_name" => "Lovelace",
+          "email" => email,
+          "role_id" => role_id("user")
+        }
+      })
+      |> render_submit()
+
+      user = Accounts.get_user_by_email(email)
+      assert Administration.invitation_pending?(user)
+
+      {:ok, view, _} = live(conn, ~p"/admin/users/#{user}")
+      view |> element("#resend-invitation") |> render_click()
+      assert [_] = logs("admin.invitation_resent")
+    end
+
+    test "editing and other account changes still ask", %{conn: conn, admin: admin} do
+      target = confirmed_user_fixture()
+      signed_in_an_hour_ago(admin)
+
+      assert {:error, {:redirect, %{to: to}}} = live(conn, ~p"/admin/users/#{target}/edit")
+      assert to =~ "/users/confirm_password"
+
+      for event <- ["disable", "delete", "send_reset", "reset_two_factor"] do
+        {:ok, view, _} = live(conn, ~p"/admin/users/#{target}")
+
+        assert {:error, {:redirect, %{to: to}}} = render_hook(view, event, %{"id" => target.id})
+        assert to =~ "/users/confirm_password"
+      end
+
+      assert Accounts.get_user!(target.id).deleted_at == nil
     end
   end
 

@@ -9,7 +9,8 @@ defmodule ClaperWeb.AdminLive.UserLive.FormComponent do
     (`Claper.Accounts.Administration.check/3`) and signs the person out
     everywhere. A new email address is confirmed by its owner first (for
     an invitation nobody accepted yet, it's corrected and re-sent).
-  - Saving needs a recent sign-in, and every change goes to the Audit Log.
+  - Saving an edit needs a recent sign-in; inviting doesn't. Every change
+    goes to the Audit Log.
   """
   use ClaperWeb, :live_component
 
@@ -141,17 +142,16 @@ defmodule ClaperWeb.AdminLive.UserLive.FormComponent do
     {:noreply, assign_form(socket, changeset)}
   end
 
+  def handle_event("save", %{"user" => user_params}, %{assigns: %{action: :new}} = socket),
+    do: save_user(socket, :new, user_params)
+
   def handle_event("save", %{"user" => user_params}, socket) do
     # Needs a recent sign-in (docs/SECURITY.md); the form may have been open
     # a long time
     if ClaperWeb.UserAuth.recently_signed_in?(socket.assigns[:signed_in_at]) do
       save_user(socket, socket.assigns.action, user_params)
     else
-      return_to =
-        if socket.assigns.action == :edit,
-          do: ~p"/admin/users/#{socket.assigns.user}/edit",
-          else: ~p"/admin/users/new"
-
+      return_to = ~p"/admin/users/#{socket.assigns.user}/edit"
       {:noreply, redirect(socket, to: ClaperWeb.UserAuth.confirm_password_path(return_to))}
     end
   end

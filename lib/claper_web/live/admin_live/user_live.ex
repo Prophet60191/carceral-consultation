@@ -21,8 +21,8 @@ defmodule ClaperWeb.AdminLive.UserLive do
 
   @impl true
   def handle_params(params, url, socket) do
-    # Creating and editing accounts need a recent sign-in (docs/SECURITY.md)
-    if socket.assigns.live_action in [:new, :edit] and not UserAuth.recently_signed_in?(socket) do
+    # Editing accounts needs a recent sign-in; inviting doesn't (docs/SECURITY.md)
+    if socket.assigns.live_action == :edit and not UserAuth.recently_signed_in?(socket) do
       {:noreply, redirect(socket, to: UserAuth.confirm_password_path(URI.parse(url).path))}
     else
       {:noreply, apply_action(socket, socket.assigns.live_action, params)}
@@ -121,13 +121,13 @@ defmodule ClaperWeb.AdminLive.UserLive do
     with_recent_sign_in(socket, id, fn -> delete_user(socket, id) end)
   end
 
+  # Like inviting, sending an invitation again needs no recent sign-in
+  def handle_event("resend_invitation", %{"id" => id}, socket) do
+    account_action(socket, "resend_invitation", Accounts.get_user!(id))
+  end
+
   def handle_event(action, %{"id" => id}, socket)
-      when action in [
-             "resend_invitation",
-             "send_reset",
-             "sign_out_everywhere",
-             "reset_two_factor"
-           ] do
+      when action in ["send_reset", "sign_out_everywhere", "reset_two_factor"] do
     with_recent_sign_in(socket, id, fn ->
       account_action(socket, action, Accounts.get_user!(id))
     end)

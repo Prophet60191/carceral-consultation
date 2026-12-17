@@ -106,8 +106,12 @@ session and ends the old one. Those actions are:
 - changing the email address, and deleting the account
 - turning two-step sign-in on or off, and making new backup codes (so
   someone at a computer left signed in can't attach their own phone)
-- administrators creating, editing, disabling, enabling or deleting
-  accounts, and changing the two-step requirement
+- administrators editing, disabling, enabling or deleting accounts, and
+  changing the two-step requirement
+
+Inviting someone, or sending an invitation again, doesn't ask
+(Jose, 2026-12-17), whichever role the invitation is for. Invitations are
+still for administrators only, and each one is in the Audit Log.
 
 The check is `ClaperWeb.UserAuth.recently_signed_in?/1`, based on when the
 session's token was made.
@@ -241,7 +245,8 @@ Admin › Users (`Claper.Accounts.Administration`):
     simply corrected and the invitation re-sent.
 - **Each user's page shows** role, status (Invited, Active, Disabled),
   two-step sign-in (On, Off, or Needed), last sign-in and open sessions.
-- All of these need a recent sign-in and are written to the Audit Log.
+- All of these except inviting (and sending an invitation again) need a
+  recent sign-in. All are written to the Audit Log.
 
 ## Audit Log
 

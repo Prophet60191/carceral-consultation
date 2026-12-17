@@ -66,10 +66,12 @@
         &times;
       </button>
       <h2 id="reorder-title" class="text-lg font-bold text-base-content">
-        {gettext("Reorder interactions")}
+        {if @event.presentation_file.length > 0,
+          do: gettext("Reorder slide %{n}", n: @reorder_position + 1),
+          else: gettext("Reorder interactions")}
       </h2>
       <p class="mt-1 text-sm text-muted">
-        {gettext("Slide %{n}. Move each one up or down, then save.", n: @state.position + 1)}
+        {gettext("Move each one up or down, then save.")}
       </p>
 
       <ol class="mt-4 flex flex-col gap-2">
@@ -88,7 +90,7 @@
           <div class="flex shrink-0 items-center gap-1">
             <button
               type="button"
-              class="btn btn-ghost btn-square btn-sm"
+              class="btn btn-ghost btn-square size-11"
               phx-click="reorder-move"
               phx-value-index={i}
               phx-value-dir="up"
@@ -99,7 +101,7 @@
             </button>
             <button
               type="button"
-              class="btn btn-ghost btn-square btn-sm"
+              class="btn btn-ghost btn-square size-11"
               phx-click="reorder-move"
               phx-value-index={i}
               phx-value-dir="down"
@@ -661,6 +663,7 @@
             interactions={if @show_all_interactions, do: @all_interactions, else: @interactions}
             show_all_interactions={@show_all_interactions}
             current_position={@state.position}
+            slide_interaction_count={length(@interactions)}
             has_slides={@event.presentation_file.length > 0}
             event_code={@event.code}
             transcription_config={@transcription_config}

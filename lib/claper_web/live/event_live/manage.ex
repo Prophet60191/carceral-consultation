@@ -75,7 +75,7 @@ defmodule ClaperWeb.EventLive.Manage do
       socket
       |> assign(:interaction_modal, false)
       |> assign(:settings_modal, false)
-      |> assign(:reorder, nil)
+      |> assign(reorder: nil, reorder_position: 0)
       |> assign(:attendees_nb, Presence.attendee_count(event.uuid))
       |> assign(:event, event)
       |> assign(:sort_questions_by, "date")
@@ -1391,11 +1391,14 @@ defmodule ClaperWeb.EventLive.Manage do
   end
 
   # Reorder (Jose, 2026-11-14): a dialog listing this slide's interactions.
-  # The new order lives in `:reorder` until Save; Cancel drops it.
+  # The new order lives in `:reorder` until Save; Cancel drops it. It stays on
+  # the slide it was opened for, even if the live slide changes meanwhile.
   @impl true
   def handle_event("open-reorder", _params, %{assigns: %{interactions: interactions}} = socket)
       when length(interactions) > 1,
-      do: {:noreply, assign(socket, :reorder, interactions)}
+      do:
+        {:noreply,
+         assign(socket, reorder: interactions, reorder_position: socket.assigns.state.position)}
 
   def handle_event("open-reorder", _params, socket), do: {:noreply, socket}
 
@@ -1422,12 +1425,13 @@ defmodule ClaperWeb.EventLive.Manage do
   def handle_event(
         "reorder-save",
         _params,
-        %{assigns: %{reorder: list, event: event, state: state}} = socket
+        %{assigns: %{reorder: list, reorder_position: position, event: event, state: state}} =
+          socket
       )
       when is_list(list) do
     keys = Enum.map(list, &{Claper.Interactions.type_key(&1), &1.id})
 
-    case Claper.Interactions.reorder(event, state.position, keys) do
+    case Claper.Interactions.reorder(event, position, keys) do
       {:ok, _interactions} ->
         {:noreply,
          socket
@@ -1435,10 +1439,12 @@ defmodule ClaperWeb.EventLive.Manage do
          |> interactions_at_position(state.position)}
 
       {:error, :mismatch} ->
+        {:ok, current} = Claper.Interactions.get_interactions_at_position(event, position)
+
         {:noreply,
          socket
          |> interactions_at_position(state.position)
-         |> then(&assign(&1, :reorder, &1.assigns.interactions))
+         |> assign(:reorder, current)
          |> put_flash(
            :error,
            gettext("This slide's interactions changed meanwhile. Here is the current list.")

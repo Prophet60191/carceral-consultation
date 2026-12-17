@@ -250,6 +250,37 @@ defmodule ClaperWeb.EventLive.ManageInteractionListComponent do
             </svg>
           </:option>
         </ClaperWeb.Component.Combobox.combobox>
+        <%!-- Reorder the current slide with arrows: dragging needs a mouse
+             (Jose, 2026-12-17). The manage page owns the dialog. --%>
+        <button
+          type="button"
+          id="open-reorder"
+          phx-click="open-reorder"
+          disabled={@slide_interaction_count < 2}
+          aria-label={gettext("Reorder")}
+          data-tooltip={
+            if @slide_interaction_count < 2,
+              do: gettext("Add a second interaction to this slide to reorder."),
+              else: gettext("Change the order of this slide's interactions.")
+          }
+          class="btn btn-outline btn-square shrink-0"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="size-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3 7.5 7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5"
+            />
+          </svg>
+        </button>
       </div>
 
       <div

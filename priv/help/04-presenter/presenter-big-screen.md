@@ -24,7 +24,7 @@ Keep the Manage screen on your laptop so you can control slides, interactions, a
 
 Before you click **Start event** (and whenever **Show join instructions** `Q` is turned on), Presenter view displays the **Join screen**:
 
-- Your organization's brand lockup, large QR code, join address, `#CODE`, and start-time countdown.
+- Your organization's brand lockup (or, if **Show the brand at the top** is turned off in the [intro page builder](/help/intros-building#how-do-i-customize-the-brand-header-and-banner), your event's custom banner or event name), large QR code, join address, `#CODE`, and start-time countdown.
 - If your [intro page](/help/intros-interactions-and-preview) includes answerable interactions (polls, quizzes, word clouds, or forms), the screen splits into **two even halves**: the join column on the left and a **Live results** carousel on the right that cycles through each intro interaction every 12 seconds.
 
 ## How do slides, messages, and overlays appear during the event?

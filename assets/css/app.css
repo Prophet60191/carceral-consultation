@@ -540,6 +540,24 @@ html.cc-captions-collapsed #caption-panel [data-caption-collapsed-bar] {
   max-width: 90vw;
   margin-bottom: 1vmin;
 }
+.join-banner {
+  height: clamp(4.5rem, 15vmin, 11rem);
+  aspect-ratio: 2 / 1;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-md);
+}
+.join-event-title {
+  font-size: clamp(1.35rem, 4.4vmin, 3.75rem);
+  line-height: 1.15;
+  max-width: 90vw;
+}
+.join-screen:has(.join-banner) .join-qr {
+  width: 34vmin;
+  height: 34vmin;
+}
 .join-lead {
   font-size: clamp(1rem, 3.6vmin, 3.5rem);
   line-height: 1.2;

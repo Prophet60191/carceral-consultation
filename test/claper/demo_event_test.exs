@@ -112,16 +112,24 @@ defmodule Claper.DemoEventTest do
     assert html =~ "Duplicate"
     refute html =~ ~p"/events/#{demo.uuid}/edit"
 
-    # Facilitator can open Manage screen and Intro builder
+    # Facilitator can open Manage screen, Presenter view, and Intro builder
     {:ok, _manage_view, manage_html} =
       conn |> log_in_user(facilitator) |> live(~p"/e/#{demo.code}/manage")
 
     assert manage_html =~ demo.name
+    assert manage_html =~ ~p"/e/#{demo.code}/intro/preview"
+
+    {:ok, _presenter_view, presenter_html} =
+      conn |> log_in_user(facilitator) |> live(~p"/e/#{demo.code}/presenter")
+
+    assert presenter_html =~ "id=\"join-banner\""
+    refute presenter_html =~ "join-brand"
 
     {:ok, _intro_view, intro_html} =
       conn |> log_in_user(facilitator) |> live(~p"/e/#{demo.code}/intro")
 
     assert intro_html =~ "Welcome to the Northstar Civic Lab Demo"
+    assert intro_html =~ "id=\"view-intro-top\""
 
     # Duplicating creates a non-demo copy owned by the facilitator
     {:ok, copy} = Events.duplicate_event(facilitator.id, demo.uuid)

@@ -580,6 +580,7 @@
     <div class="flex shrink-0 items-center gap-2">
       <%!-- The intro page participants see until the event starts (docs/INTRO.md) --%>
       <.edit_intro_button event={@event} class="hidden md:inline-flex" />
+      <.view_intro_button event={@event} class="hidden md:inline-flex" />
       <%!-- Start event / Back to intro (docs/INTRO.md) --%>
       <.start_button state={@state} class="hidden md:inline-flex" />
       <%!-- hidden on a wrapper: the group's own inline-flex would override it --%>
@@ -606,6 +607,7 @@
     </div>
     <.start_button state={@state} class="shrink-0" />
     <.edit_intro_button event={@event} class="shrink-0" />
+    <.view_intro_button event={@event} class="shrink-0" />
     <.settings_button class="shrink-0" />
   </div>
   

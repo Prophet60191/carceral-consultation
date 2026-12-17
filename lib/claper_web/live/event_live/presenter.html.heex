@@ -32,7 +32,22 @@
       (!@state.started and @intro_results != []) && "join-split"
     ]}>
       <div class="join-col">
-        <ClaperWeb.Wordmark.lockup class="brand-lockup-lg join-brand" />
+        <%= if @intro_page.show_brand do %>
+          <ClaperWeb.Wordmark.lockup class="brand-lockup-lg join-brand" />
+        <% else %>
+          <%= if @intro_page.banner_src do %>
+            <img
+              id="join-banner"
+              src={@intro_page.banner_src}
+              alt={@intro_page.banner_alt || @event.name}
+              class="join-banner"
+            />
+          <% else %>
+            <h1 id="join-event-title" class="join-event-title font-bold text-base-content">
+              {@event.name}
+            </h1>
+          <% end %>
+        <% end %>
         <span class="join-lead font-semibold">
           {gettext("Scan to interact in real-time")}
         </span>

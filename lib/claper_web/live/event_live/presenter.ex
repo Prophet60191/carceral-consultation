@@ -580,10 +580,14 @@ defmodule ClaperWeb.EventLive.Presenter do
   end
 
   # Live results of the intro page's interactions, shown beside the join
-  # screen before the start (decisions 13-15).
+  # screen before the start (decisions 13-15), plus the intro page's own
+  # show_brand/banner settings so the join screen reflects event branding.
   defp assign_intro_results(socket, event) do
     page = Claper.Intro.ensure_event_page(event)
-    assign(socket, :intro_results, Claper.Intro.results(page))
+
+    socket
+    |> assign(:intro_page, page)
+    |> assign(:intro_results, Claper.Intro.results(page))
   end
 
   @impl true

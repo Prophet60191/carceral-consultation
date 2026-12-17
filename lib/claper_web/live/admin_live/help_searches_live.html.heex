@@ -1,0 +1,83 @@
+<div class="mb-6">
+  <ClaperWeb.AdminBar.bar
+    title={gettext("Help searches")}
+    user={@current_user}
+    return_event={@return_event}
+    active_tab={@active_tab}
+  />
+</div>
+
+<div class="card">
+  <div class="card-body min-w-0">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <h2 class="card-title">{gettext("Unanswered searches")}</h2>
+        <span class="badge badge-secondary">{length(@misses)}</span>
+      </div>
+      <.link navigate={~p"/help"} class="btn btn-outline btn-sm">
+        {gettext("Open Help")}
+      </.link>
+    </div>
+
+    <p class="text-sm text-muted">
+      {gettext(
+        "What facilitators and administrators typed into Help and got nothing back. Use this list to spot missing guides or everyday words to add as keywords, then clear each entry once addressed."
+      )}
+    </p>
+
+    <div
+      :if={@misses == []}
+      id="help-searches-empty"
+      class="rounded-box border border-line bg-base-100 p-6 text-center"
+    >
+      <p class="text-sm font-medium text-base-content">
+        {gettext("Nothing has come up empty lately.")}
+      </p>
+      <p class="mt-1 text-sm text-muted">
+        {gettext("When a Help search returns no guides, the query will appear here.")}
+      </p>
+    </div>
+
+    <ul
+      :if={@misses != []}
+      id="help-searches-list"
+      class="mt-2 flex flex-col divide-y divide-line rounded-box border border-line bg-base-100"
+    >
+      <li
+        :for={miss <- @misses}
+        id={"search-miss-#{miss.id}"}
+        class="flex flex-wrap items-center justify-between gap-3 p-3"
+      >
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-medium text-base-content">&ldquo;{miss.query}&rdquo;</span>
+            <span class="badge badge-secondary">&times;{miss.count}</span>
+            <span :if={area_label(miss.area)} class="badge badge-outline">
+              {area_label(miss.area)}
+            </span>
+          </div>
+          <p class="mt-1 text-xs text-muted">
+            {gettext("Last searched")}
+            <span
+              id={"miss-time-#{miss.id}"}
+              phx-hook="LocalDate"
+              data-iso={DateTime.to_iso8601(miss.last_seen_at)}
+            >
+              {Calendar.strftime(miss.last_seen_at, "%Y-%m-%d %H:%M UTC")}
+            </span>
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm"
+          phx-click="dismiss"
+          phx-value-id={miss.id}
+          aria-label={gettext("Clear %{query}", query: miss.query)}
+        >
+          {gettext("Clear")}
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>

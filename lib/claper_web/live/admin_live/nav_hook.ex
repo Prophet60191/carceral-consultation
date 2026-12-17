@@ -24,5 +24,6 @@ defmodule ClaperWeb.AdminLive.NavHook do
   defp active_tab(ClaperWeb.AdminLive.LtiPlatformLive), do: :lti_platforms
   defp active_tab(ClaperWeb.AdminLive.BrandLive), do: :brand
   defp active_tab(ClaperWeb.AdminLive.SettingsLive), do: :settings
+  defp active_tab(ClaperWeb.AdminLive.HelpSearchesLive), do: :help_searches
   defp active_tab(_), do: nil
 end

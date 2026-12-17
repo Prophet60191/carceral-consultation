@@ -1,3 +1,11 @@
 <ClaperWeb.Toast.toaster flash={@flash} />
 
 {@inner_content}
+
+<.live_component
+  :if={assigns[:help_panel_enabled] && assigns[:current_user]}
+  module={ClaperWeb.HelpLive.PanelComponent}
+  id="help-panel"
+  user={@current_user}
+  area={@help_area}
+/>

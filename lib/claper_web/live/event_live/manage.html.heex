@@ -588,10 +588,12 @@
       </div>
       <%!-- Settings: in this bar from 768px until the settings sidebar appears at 1280px; below 768px in the row under it --%>
       <.settings_button class="hidden md:inline-flex xl:hidden" />
-      <span class="hidden lg:block">
+      <span class="hidden lg:flex items-center gap-2">
+        <ClaperWeb.AppHeader.help_button compact />
         <ClaperWeb.AppHeader.account_menu user={@current_user} from={@event.uuid} />
       </span>
-      <span class="lg:hidden">
+      <span class="flex items-center gap-2 lg:hidden">
+        <ClaperWeb.AppHeader.help_button compact />
         <ClaperWeb.AppHeader.account_menu user={@current_user} from={@event.uuid} compact />
       </span>
     </div>

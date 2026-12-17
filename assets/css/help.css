@@ -1,0 +1,239 @@
+/*
+  Help drawer and handbook styles (docs/HELP.md).
+  All colors come strictly from theme-config.css roles so dark ("carceral")
+  and light ("carceral-light") themes stay crisp and readable.
+*/
+
+@layer components {
+  .help-panel-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background-color: color-mix(in srgb, var(--color-scrim) 45%, transparent);
+  }
+
+  .help-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 26rem;
+    background-color: var(--color-base-200);
+    border-left: 1px solid var(--color-line-strong);
+    box-shadow: var(--shadow-2xl);
+    color: var(--color-base-content);
+  }
+
+  .help-panel-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 3.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    background-color: var(--color-base-200);
+  }
+
+  .help-panel-body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+    padding: 1rem;
+    scroll-padding-top: 1rem;
+  }
+
+  .help-list {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background-color: var(--color-base-100);
+  }
+
+  .help-list > li + li {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .help-guide-row,
+  .help-hit-row {
+    align-items: flex-start;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0;
+    white-space: normal;
+  }
+
+  .help-nav-active {
+    background-color: var(--color-selected);
+    color: var(--color-base-content);
+    font-weight: 600;
+  }
+
+  .help-inline-toc {
+    padding: 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background-color: var(--color-base-100);
+  }
+
+  .help-empty {
+    padding: 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background-color: var(--color-base-100);
+  }
+
+  /* ---- Readable guide typography (works in narrow drawer and full page) ---- */
+
+  .help-prose {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-base-content);
+  }
+
+  .help-prose > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .help-prose h2 {
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--color-base-content);
+    scroll-margin-top: 5rem;
+  }
+
+  .help-prose h2:first-child {
+    margin-top: 0.25rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .help-prose h3 {
+    margin-top: 1.125rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: var(--color-base-content);
+    scroll-margin-top: 5rem;
+  }
+
+  .help-prose p {
+    color: var(--color-base-content);
+  }
+
+  .help-prose strong {
+    font-weight: 700;
+    color: var(--color-base-content);
+  }
+
+  .help-prose ul,
+  .help-prose ol {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .help-prose ul {
+    list-style-type: disc;
+  }
+
+  .help-prose ol {
+    list-style-type: decimal;
+  }
+
+  .help-prose a {
+    color: var(--color-info);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .help-prose a:hover {
+    color: var(--color-info-hover);
+  }
+
+  .help-prose hr {
+    margin-block: 1.25rem;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .help-callout {
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--color-line);
+    border-left: 3px solid var(--color-info);
+    border-radius: 0.5rem;
+    background-color: var(--color-base-100);
+    font-size: 0.875rem;
+    color: var(--color-base-content);
+  }
+
+  .help-kbd {
+    display: inline-block;
+    padding: 0.0625rem 0.375rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0.25rem;
+    background-color: var(--color-base-300);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: var(--color-base-content);
+  }
+
+  .help-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+  }
+
+  .help-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: left;
+  }
+
+  .help-prose th,
+  .help-prose td {
+    padding: 0.5rem 0.625rem;
+    border-bottom: 1px solid var(--color-line);
+    vertical-align: top;
+  }
+
+  .help-prose th {
+    background-color: var(--color-base-300);
+    font-weight: 600;
+    color: var(--color-base-content);
+  }
+
+  .help-prose tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .help-section-highlight {
+    animation: help-highlight-pulse 1.6s ease-out;
+    border-radius: 0.375rem;
+  }
+}
+
+@keyframes help-highlight-pulse {
+  0% {
+    background-color: color-mix(in srgb, var(--color-info) 25%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}

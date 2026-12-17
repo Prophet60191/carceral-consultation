@@ -46,10 +46,12 @@ defmodule ClaperWeb.AdminBar do
       <div :if={@actions != []} data-actions="bar" class="hidden items-center gap-2 sm:flex">
         {render_slot(@actions)}
       </div>
-      <span class="hidden lg:block">
+      <span class="hidden lg:flex items-center gap-2">
+        <ClaperWeb.AppHeader.help_button />
         <ClaperWeb.AppHeader.account_menu user={@user} from={@return_event && @return_event.uuid} />
       </span>
-      <span class="lg:hidden">
+      <span class="flex items-center gap-2 lg:hidden">
+        <ClaperWeb.AppHeader.help_button compact />
         <ClaperWeb.AppHeader.account_menu
           user={@user}
           from={@return_event && @return_event.uuid}

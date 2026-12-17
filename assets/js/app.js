@@ -32,6 +32,7 @@ import { PdfViewer } from "./pdf_viewer";
 import { ManagePages } from "./manage_pages";
 import { PostLongPress } from "./post_long_press";
 import { Combobox } from "./combobox";
+import { HelpPanel, HelpPage } from "./help_panel";
 import "./admin-charts.js";
 
 // Get supported locales from backend configuration or fallback to default list
@@ -71,6 +72,9 @@ Hooks.ManagePages = ManagePages;
 Hooks.PostLongPress = PostLongPress;
 // The "Add" combobox (assets/js/combobox.js, ClaperWeb.Component.Combobox)
 Hooks.Combobox = Combobox;
+// Contextual Help drawer and full /help handbook (assets/js/help_panel.js, docs/HELP.md)
+Hooks.HelpPanel = HelpPanel;
+Hooks.HelpPage = HelpPage;
 // Format UTC server timestamps in the viewer's timezone after LiveView mounts.
 Hooks.LocalDate = {
   mounted() {

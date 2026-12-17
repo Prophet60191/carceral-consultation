@@ -1,0 +1,297 @@
+<ClaperWeb.AppHeader.header user={@current_user} title={gettext("Help")} show_help={false}>
+  <:actions>
+    <.link navigate={~p"/events"} class="btn btn-outline btn-lg">
+      {gettext("My events")}
+    </.link>
+  </:actions>
+</ClaperWeb.AppHeader.header>
+
+<div
+  id="help-page"
+  phx-hook="HelpPage"
+  data-miss-query={
+    if searching?(@query) and @hits == [] and @chapter_filter in [nil, ""] and
+         String.length(String.trim(@query)) >= 3,
+      do: String.trim(@query),
+      else: ""
+  }
+  class="w-full px-4 pb-24 lg:px-6 xl:px-12"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3 py-4">
+    <ClaperWeb.Breadcrumbs.trail items={
+      if @guide do
+        [
+          ClaperWeb.Breadcrumbs.origin(@return_event),
+          {gettext("Help"), ~p"/help"},
+          {@guide.title, nil}
+        ]
+      else
+        [
+          ClaperWeb.Breadcrumbs.origin(@return_event),
+          {gettext("Help"), nil}
+        ]
+      end
+    } />
+
+    <button
+      type="button"
+      class="btn btn-outline btn-sm lg:hidden"
+      phx-click="toggle_mobile_nav"
+      aria-expanded={to_string(@mobile_nav_open)}
+    >
+      {if @mobile_nav_open, do: gettext("Hide chapters"), else: gettext("Browse chapters")}
+    </button>
+  </div>
+
+  <%!-- Search bar + chapter filter --%>
+  <section class="panel mb-6">
+    <form
+      id="help-search-form"
+      phx-change="search"
+      phx-submit="search"
+      class="flex flex-col gap-3 p-2 sm:flex-row sm:items-center"
+    >
+      <label class="input min-w-0 flex-1">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="size-4 shrink-0 text-muted"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path stroke-linecap="round" d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          name="query"
+          value={@query}
+          placeholder={gettext("Search every page, feature, and function...")}
+          aria-label={gettext("Search help")}
+          autocomplete="off"
+          phx-debounce="200"
+          data-help-page-search
+        />
+        <button
+          :if={@query != ""}
+          type="button"
+          class="pressable text-muted"
+          phx-click="clear_search"
+          aria-label={gettext("Clear search")}
+        >
+          &times;
+        </button>
+      </label>
+
+      <select
+        name="chapter"
+        class="select sm:w-60"
+        aria-label={gettext("Filter by chapter")}
+        data-help-chapter-filter
+      >
+        <option value="" selected={@chapter_filter == ""}>{gettext("All chapters")}</option>
+        <option
+          :for={item <- @chapters}
+          value={item.chapter.id}
+          selected={@chapter_filter == item.chapter.id}
+        >
+          {item.chapter.title}
+        </option>
+      </select>
+    </form>
+
+    <%!-- Live search results dropdown block --%>
+    <div :if={searching?(@query)} class="border-t border-line p-2" data-help-page-results>
+      <%= if @hits == [] do %>
+        <div class="help-empty">
+          <p class="text-sm font-medium text-base-content">
+            {gettext("No guide matches \"%{query}\".", query: String.trim(@query))}
+          </p>
+          <p class="mt-1 text-xs text-muted">
+            {gettext(
+              "Try another term or clear the chapter filter to search across all guides."
+            )}
+          </p>
+        </div>
+      <% else %>
+        <p class="mb-2 px-1 text-xs font-medium text-muted">
+          {ngettext("1 matching section", "%{count} matching sections", length(@hits || []))}
+        </p>
+        <ul class="help-list">
+          <li :for={hit <- @hits || []}>
+            <.link
+              navigate={hit_href(hit)}
+              class="menu-item help-hit-row w-full text-left"
+              data-help-page-hit={hit.guide_slug}
+            >
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-medium text-base-content">{hit.guide_title}</span>
+                  <span class="flex items-center gap-1.5">
+                    <span :if={hit.audience == :admin} class="badge badge-outline">
+                      {gettext("Admin only")}
+                    </span>
+                    <span class="text-xs text-muted">{hit.chapter_title}</span>
+                  </span>
+                </div>
+                <p
+                  :if={hit.section_heading}
+                  class="mt-0.5 text-xs font-medium text-info"
+                  data-help-page-hit-section={hit.section_id}
+                >
+                  &crarr; {hit.section_heading}
+                </p>
+                <p :if={hit.snippet} class="mt-0.5 line-clamp-2 text-xs text-muted">
+                  {hit.snippet}
+                </p>
+              </div>
+            </.link>
+          </li>
+        </ul>
+      <% end %>
+    </div>
+  </section>
+
+  <%!-- Main 3-column handbook layout --%>
+  <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_14rem]">
+    <%!-- Left chapter sidebar --%>
+    <aside class={["panel", !@mobile_nav_open && "hidden lg:flex"]}>
+      <nav aria-label={gettext("Help chapters")} class="flex flex-col gap-4 p-2">
+        <div :for={item <- @chapters}>
+          <div class="mb-1 flex items-center justify-between gap-2 px-2">
+            <span class="text-xs font-semibold uppercase tracking-wide text-muted">
+              {item.chapter.title}
+            </span>
+            <span :if={item.chapter.audience == :admin} class="badge badge-outline">
+              {gettext("Admin")}
+            </span>
+          </div>
+          <ul class="flex flex-col gap-0.5">
+            <li :for={g <- item.guides}>
+              <.link
+                patch={~p"/help/#{g.slug}"}
+                class={[
+                  "menu-item w-full text-left",
+                  @guide && @guide.slug == g.slug && "help-nav-active"
+                ]}
+              >
+                <span class="truncate text-sm">{g.title}</span>
+              </.link>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <%!-- Center content column --%>
+    <main class="min-w-0">
+      <%= if @guide do %>
+        <article class="panel p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide text-muted">
+                {@guide.chapter_title}
+              </p>
+              <h1 class="mt-1 text-2xl font-bold text-base-content">{@guide.title}</h1>
+              <p class="mt-1 text-sm text-muted">{@guide.summary}</p>
+            </div>
+            <span :if={@guide.audience == :admin} class="badge badge-outline">
+              {gettext("Admin only")}
+            </span>
+          </div>
+
+          <div class="help-prose mt-4" data-help-article={@guide.slug}>
+            {raw(@guide.html)}
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+            <div>
+              <.link
+                :if={@prev_guide}
+                patch={~p"/help/#{@prev_guide.slug}"}
+                class="btn btn-outline btn-sm"
+              >
+                &larr; {@prev_guide.title}
+              </.link>
+            </div>
+            <div>
+              <.link
+                :if={@next_guide}
+                patch={~p"/help/#{@next_guide.slug}"}
+                class="btn btn-outline btn-sm"
+              >
+                {@next_guide.title} &rarr;
+              </.link>
+            </div>
+          </div>
+        </article>
+      <% else %>
+        <div class="flex flex-col gap-6">
+          <section
+            :for={item <- @chapters}
+            id={"chapter-#{item.chapter.id}"}
+            class="panel"
+            data-help-index-chapter={item.chapter.id}
+          >
+            <div class="panel-header justify-between">
+              <div class="min-w-0">
+                <h2 class="text-base font-semibold text-base-content">{item.chapter.title}</h2>
+                <p class="text-xs text-muted">{item.chapter.description}</p>
+              </div>
+              <span :if={item.chapter.audience == :admin} class="badge badge-outline">
+                {gettext("Admin only")}
+              </span>
+            </div>
+
+            <div class="p-2">
+              <div :for={group <- item.sections} class="mb-3 last:mb-0">
+                <p :if={group.name} class="mb-1 px-2 text-xs font-semibold text-muted">
+                  {group.name}
+                </p>
+                <ul class="help-list">
+                  <li :for={g <- group.guides}>
+                    <.link
+                      patch={~p"/help/#{g.slug}"}
+                      class="menu-item help-guide-row w-full text-left"
+                      data-help-index-guide={g.slug}
+                    >
+                      <div class="min-w-0 flex-1">
+                        <span class="block text-sm font-medium text-base-content">{g.title}</span>
+                        <span class="block text-xs text-muted">{g.summary}</span>
+                      </div>
+                    </.link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      <% end %>
+    </main>
+
+    <%!-- Right sticky "On this page" outline (desktop xl+) --%>
+    <aside
+      :if={@guide && @guide.outline != []}
+      class="panel sticky top-20 hidden xl:flex"
+      aria-label={gettext("On this page")}
+    >
+      <div class="p-2">
+        <p class="mb-2 px-2 text-xs font-semibold uppercase tracking-wide text-muted">
+          {gettext("On this page")}
+        </p>
+        <ul class="flex flex-col gap-0.5">
+          <li :for={item <- @guide.outline}>
+            <a
+              href={"#" <> item.id}
+              class={["menu-item w-full text-left", item.level == 3 && "pl-5"]}
+            >
+              <span class="truncate text-xs">{item.heading}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>

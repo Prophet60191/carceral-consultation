@@ -56,6 +56,7 @@ defmodule ClaperWeb.LayoutView do
   defp admin_section_label(:lti_platforms), do: gettext("LTI Platforms")
   defp admin_section_label(:brand), do: gettext("Brand")
   defp admin_section_label(:settings), do: gettext("Settings")
+  defp admin_section_label(:help_searches), do: gettext("Help searches")
 
   def get_section_path(conn) do
     section = Enum.at(conn.path_info, 1)

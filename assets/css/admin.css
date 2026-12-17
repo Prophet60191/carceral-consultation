@@ -4,6 +4,7 @@
 @import './panels.css';
 @import './badges.css';
 @import './fields.css';
+@import './help.css';
 @plugin "daisyui" {
   themes: carceral --default, carceral-light;
   /* Buttons, switches, badges, cards and form fields are ours (buttons.css, badges.css, panels.css, fields.css), not daisyUI's */

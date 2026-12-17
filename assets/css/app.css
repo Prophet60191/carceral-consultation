@@ -13,6 +13,7 @@
 @import './room.css';
 @import './manage_pages.css';
 @import './combobox.css';
+@import './help.css';
 
 @plugin "daisyui" {
   themes: carceral --default, carceral-light;

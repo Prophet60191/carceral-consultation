@@ -8,8 +8,9 @@ defmodule ClaperWeb.AppHeader do
   correctly when you move between pages. Each page passes its own title and
   fills the `search` and `actions` slots with whatever it needs.
 
-  The account button says "Admin" for administrators, otherwise the person's
-  name. The bar stays pinned to the top while the page scrolls.
+  The account button shows the signed-in person's first name (falling back to
+  their display name or email), and its menu includes "Admin" only for
+  administrators. The bar stays pinned to the top while the page scrolls.
   """
   use Phoenix.Component
   use Gettext, backend: ClaperWeb.Gettext
@@ -17,6 +18,7 @@ defmodule ClaperWeb.AppHeader do
 
   attr :user, :map, required: true
   attr :title, :string, required: true
+  attr :show_help, :boolean, default: true
   slot :search, doc: "desktop search box (optional)"
   slot :actions, doc: "desktop controls shown between the search and the account button"
 
@@ -26,16 +28,19 @@ defmodule ClaperWeb.AppHeader do
   def header(assigns) do
     ~H"""
     <%!-- Phone: title, the page's phone controls if any (Jose, 2026-11-16:
-         My events' tabs), account button. Other controls sit in the page. --%>
+         My events' tabs), help button, account button. Other controls sit in the page. --%>
     <div class="lg:hidden app-bar sticky top-0 z-30 justify-between gap-2 px-4">
       <h1 class="app-bar-title min-w-0 truncate capitalize">{@title}</h1>
       <div :if={@phone_actions != []} class="app-bar-phone-actions flex shrink-0 items-center">
         {render_slot(@phone_actions)}
       </div>
-      <.account_menu user={@user} compact />
+      <div class="flex shrink-0 items-center gap-2">
+        <.help_button :if={@show_help} compact />
+        <.account_menu user={@user} compact />
+      </div>
     </div>
 
-    <%!-- Desktop: title, search, page controls, account button, in that order. --%>
+    <%!-- Desktop: title, search, page controls, help button, account button, in that order. --%>
     <div class="hidden lg:flex app-bar sticky top-0 z-30 px-6 xl:px-12">
       <h1 class="app-bar-title capitalize shrink-0">{@title}</h1>
       <div :if={@search != []} class="flex-1 min-w-0 max-w-md">
@@ -45,8 +50,42 @@ defmodule ClaperWeb.AppHeader do
       <div :if={@actions != []} class="flex items-center gap-2 shrink-0">
         {render_slot(@actions)}
       </div>
+      <.help_button :if={@show_help} />
       <.account_menu user={@user} />
     </div>
+    """
+  end
+
+  attr :compact, :boolean, default: false
+
+  @doc """
+  Opens the contextual Help drawer (`ClaperWeb.HelpLive.PanelComponent`).
+  """
+  def help_button(assigns) do
+    ~H"""
+    <button
+      type="button"
+      phx-click="open"
+      phx-target="#help-panel"
+      aria-label={gettext("Open help")}
+      data-help-button={if @compact, do: "compact", else: "bar"}
+      class={["btn btn-outline shrink-0", if(@compact, do: "btn-circle btn-lg", else: "btn-lg")]}
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        class="size-4"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+        <path stroke-linecap="round" d="M12 17h.01" />
+      </svg>
+      <span :if={!@compact}>{gettext("Help")}</span>
+    </button>
     """
   end
 
@@ -85,8 +124,8 @@ defmodule ClaperWeb.AppHeader do
             clip-rule="evenodd"
           />
         </svg>
-        <span :if={!@compact}>
-          {if @admin?, do: gettext("Admin"), else: Claper.Accounts.User.display_name(@user)}
+        <span :if={!@compact} data-account-button-label>
+          {account_label(@user)}
         </span>
       </div>
       <div
@@ -99,6 +138,7 @@ defmodule ClaperWeb.AppHeader do
           <li><a href={~p"/intros"}>{gettext("Intro library")}</a></li>
           <li><a href={with_from(~p"/users/settings", @from)}>{gettext("My account")}</a></li>
           <li :if={@admin?}><a href={with_from(~p"/admin", @from)}>{gettext("Admin")}</a></li>
+          <li><a href={with_from(~p"/help", @from)}>{gettext("Help")}</a></li>
           <li><a href={~p"/about"}>{gettext("About this app")}</a></li>
         </ul>
         <%!-- Theme switcher, above Logout --%>
@@ -119,6 +159,15 @@ defmodule ClaperWeb.AppHeader do
     </div>
     """
   end
+
+  defp account_label(%{first_name: first} = user) when is_binary(first) do
+    case String.trim(first) do
+      "" -> Claper.Accounts.User.display_name(user)
+      name -> name
+    end
+  end
+
+  defp account_label(user), do: Claper.Accounts.User.display_name(user)
 
   # ?from=<event uuid> from an event; ?from=events otherwise (clears it)
   defp with_from(path, nil), do: path <> "?from=events"

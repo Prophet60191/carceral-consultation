@@ -110,7 +110,7 @@ defmodule ClaperWeb.Router do
 
   live_session :user,
     root_layout: {ClaperWeb.LayoutView, :user},
-    on_mount: [ClaperWeb.TwoFactorHook, ClaperWeb.AuditContext],
+    on_mount: [ClaperWeb.TwoFactorHook, ClaperWeb.AuditContext, ClaperWeb.HelpHook],
     session: {ClaperWeb.AuditContext, :user_live_session, []} do
     scope "/", ClaperWeb do
       pipe_through([:browser, :require_authenticated_user])
@@ -152,11 +152,20 @@ defmodule ClaperWeb.Router do
       live("/users/settings/set/password", UserSettingsLive.Show, :set_password)
       live("/users/settings/two_factor", UserSettingsLive.TwoFactor, :show)
       live("/users/settings/security", UserSettingsLive.Security, :show)
+
+      # Built-in Help guide for facilitators and administrators (docs/HELP.md)
+      live("/help", HelpLive.Index, :index)
+      live("/help/:slug", HelpLive.Index, :show)
     end
   end
 
   live_session :presenter,
-    on_mount: [ClaperWeb.UserLiveAuth, ClaperWeb.TwoFactorHook, ClaperWeb.AuditContext],
+    on_mount: [
+      ClaperWeb.UserLiveAuth,
+      ClaperWeb.TwoFactorHook,
+      ClaperWeb.AuditContext,
+      ClaperWeb.HelpHook
+    ],
     session: {ClaperWeb.ClientIp, :live_session, []} do
     scope "/", ClaperWeb do
       pipe_through([:browser, :require_authenticated_user])
@@ -287,7 +296,7 @@ defmodule ClaperWeb.Router do
   # Admin panel routes - LiveView implementation
   live_session :admin,
     root_layout: {ClaperWeb.LayoutView, :admin},
-    on_mount: [ClaperWeb.TwoFactorHook, ClaperWeb.AuditContext],
+    on_mount: [ClaperWeb.TwoFactorHook, ClaperWeb.AuditContext, ClaperWeb.HelpHook],
     session: {ClaperWeb.AuditContext, :live_session, []} do
     scope "/admin", ClaperWeb.AdminLive do
       pipe_through [:browser, :require_authenticated_user, :admin_required]
@@ -316,6 +325,7 @@ defmodule ClaperWeb.Router do
 
       live "/brand", BrandLive, :index
       live "/settings", SettingsLive, :index
+      live "/help_searches", HelpSearchesLive, :index
     end
   end
 end

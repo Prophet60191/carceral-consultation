@@ -54,6 +54,9 @@ defmodule Claper.Events.Event do
     field :take_home_until, :naive_datetime
     field :take_home_slides, :boolean, default: false
     field :slides_downloads, :integer, default: 0
+    # Demo events are accessible to all signed-in facilitators and admins
+    # for hands-on learning (cannot be ended or deleted by non-admins).
+    field :is_demo, :boolean, default: false
 
     has_many :posts, Claper.Posts.Post
     has_many :leaders, Claper.Events.ActivityLeader, on_replace: :delete
@@ -93,6 +96,12 @@ defmodule Claper.Events.Event do
     |> validate_length(:code, min: 5, max: 10)
     |> validate_length(:name, min: 5, max: 50)
     |> put_change(:uuid, Ecto.UUID.generate())
+  end
+
+  def demo_changeset(event, attrs) do
+    event
+    |> create_changeset(attrs)
+    |> cast(attrs, [:is_demo, :take_home_slides])
   end
 
   def downcase_code(changeset) do

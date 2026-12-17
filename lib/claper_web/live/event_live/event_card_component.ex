@@ -15,6 +15,7 @@ defmodule ClaperWeb.EventLive.EventCardComponent do
     assigns =
       assigns
       |> assign_new(:is_leader, fn -> false end)
+      |> assign_new(:can_duplicate_only, fn -> false end)
       |> assign_new(:view_mode, fn -> "grid" end)
       |> assign(:thumbnail_url, get_thumbnail_url(assigns.event))
 
@@ -51,7 +52,13 @@ defmodule ClaperWeb.EventLive.EventCardComponent do
               <.date_line event={@event} id={@id} />
             </div>
           </div>
-          <.more_menu id={@id} event={@event} is_leader={@is_leader} myself={@myself} />
+          <.more_menu
+            id={@id}
+            event={@event}
+            is_leader={@is_leader}
+            can_duplicate_only={@can_duplicate_only}
+            myself={@myself}
+          />
         </div>
         <div class="mt-auto">
           <.actions id={@id} event={@event} is_leader={@is_leader} stretch />
@@ -78,7 +85,13 @@ defmodule ClaperWeb.EventLive.EventCardComponent do
         </div>
         <div class="ml-auto flex items-center gap-2">
           <.actions id={@id} event={@event} is_leader={@is_leader} align="right" />
-          <.more_menu id={@id} event={@event} is_leader={@is_leader} myself={@myself} />
+          <.more_menu
+            id={@id}
+            event={@event}
+            is_leader={@is_leader}
+            can_duplicate_only={@can_duplicate_only}
+            myself={@myself}
+          />
         </div>
       </div>
     </div>
@@ -98,7 +111,13 @@ defmodule ClaperWeb.EventLive.EventCardComponent do
           <div class="min-w-0 flex-1 py-0.5">
             <.name_row event={@event} />
           </div>
-          <.more_menu id={@id} event={@event} is_leader={@is_leader} myself={@myself} />
+          <.more_menu
+            id={@id}
+            event={@event}
+            is_leader={@is_leader}
+            can_duplicate_only={@can_duplicate_only}
+            myself={@myself}
+          />
         </div>
         <.actions id={@id} event={@event} is_leader={@is_leader} stretch />
       </div>
@@ -144,6 +163,7 @@ defmodule ClaperWeb.EventLive.EventCardComponent do
     <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
       <h3 class="max-w-full truncate font-semibold text-base-content">{@event.name}</h3>
       <ClaperWeb.Component.Badge.event_code code={@event.code} />
+      <span :if={@event.is_demo} class="badge badge-info">{gettext("Demo")}</span>
       <.status_badge event={@event} />
       <.lti_badge :if={@event.lti_resource} />
     </div>
@@ -284,11 +304,12 @@ defmodule ClaperWeb.EventLive.EventCardComponent do
   attr :id, :string, required: true
   attr :event, :map, required: true
   attr :is_leader, :boolean, default: false
+  attr :can_duplicate_only, :boolean, default: false
   attr :myself, :any, required: true
 
   defp more_menu(assigns) do
     ~H"""
-    <div :if={not @is_leader} class="relative shrink-0">
+    <div :if={not @is_leader or @can_duplicate_only} class="relative shrink-0">
       <button
         type="button"
         aria-label={gettext("More options")}
@@ -318,7 +339,23 @@ defmodule ClaperWeb.EventLive.EventCardComponent do
   defp render_dropdown_menu(assigns) do
     ~H"""
     <ul class="w-full">
-      <%= if !Event.finished?(@event) && not @is_leader do %>
+      <%= if @can_duplicate_only do %>
+        <li>
+          <button phx-value-id={@event.uuid} phx-click="duplicate" class="menu-item">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="w-5 h-5"
+            >
+              <path d="M7 3.5A1.5 1.5 0 0 1 8.5 2h3.879a1.5 1.5 0 0 1 1.06.44l3.122 3.12A1.5 1.5 0 0 1 17 6.622V12.5a1.5 1.5 0 0 1-1.5 1.5h-1v-3.379a3 3 0 0 0-.879-2.121L10.5 5.379A3 3 0 0 0 8.379 4.5H7v-1Z" />
+              <path d="M4.5 6A1.5 1.5 0 0 0 3 7.5v9A1.5 1.5 0 0 0 4.5 18h7a1.5 1.5 0 0 0 1.5-1.5v-5.879a1.5 1.5 0 0 0-.44-1.06L9.44 6.439A1.5 1.5 0 0 0 8.378 6H4.5Z" />
+            </svg>
+            {gettext("Duplicate")}
+          </button>
+        </li>
+      <% end %>
+      <%= if !Event.finished?(@event) && not @is_leader && not @can_duplicate_only do %>
         <li>
           <.link patch={~p"/events/#{@event.uuid}/edit"} class="menu-item">
             <svg
@@ -363,7 +400,7 @@ defmodule ClaperWeb.EventLive.EventCardComponent do
         </li>
       <% end %>
 
-      <%= if Event.finished?(@event) && not @is_leader do %>
+      <%= if Event.finished?(@event) && not @is_leader && not @can_duplicate_only do %>
         <li>
           <button phx-value-id={@event.uuid} phx-click="duplicate" class="menu-item">
             <svg

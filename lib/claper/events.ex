@@ -83,8 +83,8 @@ defmodule Claper.Events do
 
     query =
       from(e in Event,
-        where: e.user_id == ^user_id and is_nil(e.expired_at),
-        order_by: [desc: e.id]
+        where: (e.user_id == ^user_id or e.is_demo == true) and is_nil(e.expired_at),
+        order_by: [asc: e.is_demo, desc: e.id]
       )
       |> apply_search(search)
 
@@ -409,7 +409,7 @@ defmodule Claper.Events do
   def can_manage?(nil, _event), do: false
 
   def can_manage?(%Accounts.User{} = user, %Event{} = event) do
-    event.user_id == user.id or led_by?(user.email, event) or
+    event.is_demo == true or event.user_id == user.id or led_by?(user.email, event) or
       Accounts.user_has_role?(user, "admin")
   end
 
@@ -691,7 +691,7 @@ defmodule Claper.Events do
   defp inactive_events_query(inactive_since) do
     from(e in Event,
       as: :event,
-      where: is_nil(e.expired_at),
+      where: is_nil(e.expired_at) and e.is_demo == false,
       where:
         fragment("GREATEST(?, ?, ?)", e.last_active_at, e.updated_at, e.started_at) <
           type(^inactive_since, :naive_datetime),
@@ -846,7 +846,7 @@ defmodule Claper.Events do
   """
   def duplicate_event(user_id, event_uuid) do
     original =
-      get_user_event!(user_id, event_uuid,
+      get_duplicable_event!(user_id, event_uuid,
         presentation_file: [
           presentation_state: [],
           polls: [:poll_opts],
@@ -859,7 +859,9 @@ defmodule Claper.Events do
 
     multi =
       Ecto.Multi.new()
-      |> Ecto.Multi.run(:event, fn _repo, changes -> duplicate_event_attrs(original, changes) end)
+      |> Ecto.Multi.run(:event, fn _repo, changes ->
+        duplicate_event_attrs(original, user_id, changes)
+      end)
       |> Ecto.Multi.run(:presentation_file, fn _repo, changes ->
         duplicate_presentation_file(original, changes)
       end)
@@ -892,7 +894,15 @@ defmodule Claper.Events do
     end
   end
 
-  defp duplicate_event_attrs(original, _changes) do
+  defp get_duplicable_event!(user_id, event_uuid, preload) do
+    from(e in Event,
+      where: e.uuid == ^event_uuid and (e.user_id == ^user_id or e.is_demo == true)
+    )
+    |> Repo.one!()
+    |> Repo.preload(preload)
+  end
+
+  defp duplicate_event_attrs(original, target_user_id, _changes) do
     code =
       for _ <- 1..5,
           into: "",
@@ -908,8 +918,10 @@ defmodule Claper.Events do
         :expired_at,
         :materials,
         :take_home_until,
-        :slides_downloads
+        :slides_downloads,
+        :is_demo
       ])
+      |> Map.put(:user_id, target_user_id)
       |> Map.put(:leaders, [])
       |> Map.put(:code, "#{code}")
       |> Map.put(:name, duplicate_event_name(original.name))

@@ -106,6 +106,20 @@ defmodule Claper.Release do
     end
   end
 
+  @doc """
+  Creates (or resets, with `reset: true`) the shared Northstar Civic Lab demo
+  event accessible to every signed-in facilitator and administrator. Run on
+  the server while the app is running:
+
+      bin/claper rpc 'Claper.Release.seed_demo_event()'
+      bin/claper rpc 'Claper.Release.seed_demo_event(reset: true)'
+  """
+  def seed_demo_event(opts \\ []) do
+    {:ok, event} = Claper.DemoEvent.ensure!(opts)
+    IO.puts("Demo event ready: #{event.name} (code: #{String.upcase(event.code)})")
+    {:ok, event}
+  end
+
   def rollback(repo, version) do
     load_app()
     {:ok, _, _} = Ecto.Migrator.with_repo(repo, &Ecto.Migrator.run(&1, :down, to: version))

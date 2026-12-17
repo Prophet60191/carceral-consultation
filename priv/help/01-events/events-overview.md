@@ -37,6 +37,14 @@ Use the controls in the top bar to switch between events quickly:
 - To reuse an event's slides, intro page, materials, and interactions for a future session, open the **More options** (`⋮`) menu and choose **Duplicate**. Attendee responses and chat messages are never copied.
 - Ended events cannot be edited, but you can still **Duplicate** or **Export** them.
 
+## How do I explore the built-in Demo event?
+
+Events marked with a **Demo** badge on **My events** are shared interactive sample workshops available to every signed-in facilitator and administrator.
+
+- Click **Open** on the demo event to explore a pre-built Manage screen, intro page, live interactions, breakout groups, handouts, and Presenter view.
+- Open **More options** (`⋮`) and click **Duplicate** to copy the demo into your own account if you want a private sandbox to edit freely.
+- Only administrators can edit, end, or delete a shared Demo event.
+
 ## How do I end or delete an event?
 
 - **End event** — on a live event card, click **End event** and confirm **End this event?**. Attendees can no longer join or submit responses, their phones switch to your [take-home materials page](/help/interactions-materials#how-does-the-take-home-page-work) (if configured), and the event moves to the **Done** tab. Ending an event cannot be undone.
